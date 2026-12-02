@@ -11,13 +11,13 @@ const socialLinks = [
   {
     name: "Instagram",
     href: "https://www.instagram.com/agungjaya_aluminiumm?igsh=MWJ0NHhpenRtNXJ0",
-    ariaLabel: "Kunjungi Instagram Agung Jaya Aluminium",
+    ariaLabel: "Kunjungi Instagram Agungjaya Aluminium",
     icon: "instagram",
   },
   {
     name: "TikTok",
     href: "https://www.tiktok.com/@agungjaya_aluminium",
-    ariaLabel: "Kunjungi TikTok Agung Jaya Aluminium",
+    ariaLabel: "Kunjungi TikTok Agungjaya Aluminium",
     icon: "tiktok",
   },
 ] as const;
@@ -37,21 +37,18 @@ const socialLinks = [
         Hunian Rapi &amp; Presisi Berawal di Sini
       </h2>
       <p class="mt-3 sm:mt-4 text-base sm:text-lg leading-relaxed text-heading-3">
-        Konsultasikan kebutuhan pintu, jendela, partisi kaca, atau kitchen set bersama tim Agung Jaya Aluminium sekarang.
+        Konsultasikan kebutuhan pintu, jendela, partisi kaca, atau kitchen set bersama tim Agungjaya Aluminium sekarang.
       </p>
 
-      <div class="mt-9 sm:mt-10 flex justify-center">
+      <div class="mt-9 sm:mt-10 flex flex-wrap items-center justify-center gap-3">
         <a
-          href="https://wa.me/6282261018391?text=Halo%20Agung%20Jaya%20Aluminium,%20saya%20ingin%20menjadwalkan%20konsultasi%20gratis."
+          href="https://wa.me/6282261018391?text=Halo%20Agungjaya%20Aluminium,%20saya%20ingin%20konsultasi%20mengenai%20pembuatan%20dan%20pemasangan%20produk%20aluminium%20dan%20kaca."
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#172554] px-8 py-3.5 text-[0.9375rem] leading-none font-semibold text-white transition-colors hover:bg-[#172554]/90 active:bg-[#172554]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] dark:bg-[#FBBF24] dark:text-[#172554] dark:hover:bg-[#FBBF24]/90 dark:active:bg-[#FBBF24]/80 dark:focus-visible:outline-[#FBBF24]"
+          class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#172554] px-7 py-3.5 text-[0.9375rem] leading-none font-semibold text-white transition-colors hover:bg-[#172554]/90 active:bg-[#172554]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] dark:bg-[#FBBF24] dark:text-[#172554] dark:hover:bg-[#FBBF24]/90 dark:active:bg-[#FBBF24]/80 dark:focus-visible:outline-[#FBBF24]"
         >
           Jadwalkan konsultasi gratis
         </a>
-      </div>
-
-      <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
         {
           socialLinks.map((social) => (
             <a
@@ -59,7 +56,7 @@ const socialLinks = [
               target="_blank"
               rel="noopener noreferrer"
               aria-label={social.ariaLabel}
-              class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#172554] bg-white px-5 py-2.5 text-sm font-semibold text-[#172554] transition-colors hover:bg-[#172554] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] dark:border-[#FBBF24] dark:bg-[#111827] dark:text-[#FBBF24] dark:hover:bg-[#FBBF24] dark:hover:text-[#172554] dark:focus-visible:outline-[#FBBF24]"
+              class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#172554] bg-white px-6 py-3 text-[0.9375rem] leading-none font-semibold text-[#172554] transition-colors hover:bg-[#172554] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] dark:border-[#FBBF24] dark:bg-[#111827] dark:text-[#FBBF24] dark:hover:bg-[#FBBF24] dark:hover:text-[#172554] dark:focus-visible:outline-[#FBBF24]"
             >
               {social.icon === "instagram" && (
                 <svg
