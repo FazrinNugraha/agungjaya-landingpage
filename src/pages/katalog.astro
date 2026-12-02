@@ -152,7 +152,7 @@ const optimizedProducts = await Promise.all(
             </p>
           </div>
           <a
-            href="https://wa.me/6282261018391?text=Halo%20Agung%20Jaya%20Aluminium,%20saya%20ingin%20konsultasi%20model%20custom%20dari%20halaman%20katalog."
+            href="https://wa.me/6282261018391?text=Halo%20Agungjaya%20Aluminium,%20saya%20ingin%20konsultasi%20model%20custom%20dari%20halaman%20katalog."
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#FBBF24] px-7 py-3 text-[0.9375rem] leading-none font-semibold text-[#172554] transition-colors hover:bg-[#FBBF24]/90 active:bg-[#FBBF24]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] dark:focus-visible:outline-[#FBBF24]"
@@ -168,59 +168,62 @@ const optimizedProducts = await Promise.all(
     id="catalog-modal"
     {...({ closedby: "any" } as Record<string, string>)}
     aria-labelledby="catalog-modal-title"
-    class="m-auto w-[calc(100%-2rem)] max-w-2xl rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1120] p-0 text-heading-1 shadow-2xl backdrop:bg-slate-950/75 overflow-hidden"
+    class="m-auto w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-4xl max-h-[92dvh] rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1120] p-0 text-heading-1 shadow-2xl backdrop:bg-slate-950/75 overflow-hidden"
   >
-    <div class="flex flex-col">
-      <div class="relative aspect-[4/3] w-full bg-slate-100 dark:bg-slate-900">
+    <div class="relative grid grid-cols-1 md:grid-cols-12 max-h-[92dvh] overflow-y-auto md:overflow-hidden">
+      <button
+        type="button"
+        id="catalog-modal-close"
+        aria-label="Tutup detail produk"
+        class="absolute top-3 right-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#172554] bg-white/95 text-[#172554] shadow-sm transition-colors hover:bg-[#172554] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] dark:border-[#FBBF24] dark:bg-[#0B1120]/95 dark:text-[#FBBF24] dark:hover:bg-[#FBBF24] dark:hover:text-[#172554] dark:focus-visible:outline-[#FBBF24]"
+      >
+        <svg
+          class="w-5 h-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+
+      <div class="md:col-span-7 bg-slate-100 dark:bg-slate-900 flex items-center justify-center p-3 sm:p-5">
         <img
           id="catalog-modal-img"
           src=""
           alt=""
           width={800}
           height={600}
-          class="w-full h-full object-cover"
+          class="w-auto h-auto max-w-full max-h-[60dvh] md:max-h-[82dvh] object-contain rounded-lg"
         />
-        <button
-          type="button"
-          id="catalog-modal-close"
-          aria-label="Tutup detail produk"
-          class="absolute top-3 right-3 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#172554] bg-white/95 text-[#172554] shadow-sm transition-colors hover:bg-[#172554] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] dark:border-[#FBBF24] dark:bg-[#0B1120]/95 dark:text-[#FBBF24] dark:hover:bg-[#FBBF24] dark:hover:text-[#172554] dark:focus-visible:outline-[#FBBF24]"
-        >
-          <svg
-            class="w-5 h-5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M18 6 6 18"></path>
-            <path d="m6 6 12 12"></path>
-          </svg>
-        </button>
       </div>
 
-      <div class="p-6 sm:p-7 space-y-4">
-        <div class="space-y-1.5">
+      <div class="md:col-span-5 flex flex-col justify-between p-6 sm:p-7 md:pt-14 space-y-5 md:overflow-y-auto">
+        <div class="space-y-4">
+          <div class="space-y-1.5">
+            <p
+              id="catalog-modal-meta"
+              class="text-sm font-semibold text-[#172554] dark:text-[#FBBF24]"
+            >
+            </p>
+            <h2
+              id="catalog-modal-title"
+              class="text-heading-1 font-bold text-2xl sm:text-3xl leading-snug tracking-[-0.015em]"
+            >
+            </h2>
+          </div>
+
           <p
-            id="catalog-modal-meta"
-            class="text-sm font-semibold text-[#172554] dark:text-[#FBBF24]"
+            id="catalog-modal-desc"
+            class="text-heading-3 text-sm sm:text-base leading-[1.65]"
           >
           </p>
-          <h2
-            id="catalog-modal-title"
-            class="text-heading-1 font-bold text-2xl sm:text-3xl leading-snug tracking-[-0.015em]"
-          >
-          </h2>
         </div>
-
-        <p
-          id="catalog-modal-desc"
-          class="text-heading-3 text-sm sm:text-base leading-[1.65]"
-        >
-        </p>
 
         <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
           <button
@@ -288,7 +291,7 @@ const optimizedProducts = await Promise.all(
 
       if (modalWa instanceof HTMLAnchorElement) {
         const message = encodeURIComponent(
-          `Halo Agung Jaya Aluminium, saya tertarik dengan produk "${title}" (${category} - ${finish}). Mohon info estimasi harga dan survei lokasi.`
+          `Halo Agungjaya Aluminium, saya tertarik dengan produk "${title}" (${category} - ${finish}). Mohon info estimasi harga dan survei lokasi.`
         );
         modalWa.href = `https://wa.me/6282261018391?text=${message}`;
       }
