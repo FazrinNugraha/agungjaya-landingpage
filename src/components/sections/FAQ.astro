@@ -15,13 +15,13 @@ export interface Props {
   className?: string;
 }
 
-const { className } = Astro.props;
+const { className = "" } = Astro.props;
 ---
 
-<section id="faq" class={`reveal ${className}`}>
+<section id="faq" aria-labelledby="faq-title" class={`reveal ${className}`.trim()}>
   <Container className="">
-    <div class="text-center  max-w-3xl mx-auto">
-      <Title> Pertanyaan Yang <GradiantText>Sering Ditanyakan</GradiantText></Title>
+    <div class="text-center max-w-3xl mx-auto">
+      <Title id="faq-title">Pertanyaan Yang <GradiantText>Sering Ditanyakan</GradiantText></Title>
     </div>
 
     <div
@@ -34,7 +34,7 @@ const { className } = Astro.props;
               <details class="group" name="faq">
                 <summary class="flex justify-between items-center font-medium cursor-pointer list-none text-heading-1">
                   <span>{faq.question}</span>
-                  <span class="transition group-open:rotate-180 ">
+                  <span class="transition group-open:rotate-180" aria-hidden="true">
                     <svg
                       fill="none"
                       height="24"
@@ -45,6 +45,7 @@ const { className } = Astro.props;
                       stroke-width="1.5"
                       viewBox="0 0 24 24"
                       width="24"
+                      aria-hidden="true"
                     >
                       <path d="M6 9l6 6 6-6" />
                     </svg>
@@ -53,11 +54,6 @@ const { className } = Astro.props;
                 <Paragraph className="mt-3 group-open:animate-fadeIn">
                   {faq.answer}
                 </Paragraph>
-                <!-- 
-                <p class="text-neutral-600 mt-3 group-open:animate-fadeIn">
-                  {faq.answer}
-                </p>
-              -->
               </details>
             </div>
           );
@@ -66,3 +62,32 @@ const { className } = Astro.props;
     </div>
   </Container>
 </section>
+
+<script>
+  if (!Object.hasOwn(HTMLDetailsElement.prototype, "name")) {
+    document.addEventListener(
+      "toggle",
+      (event) => {
+        const details = event.target;
+        if (
+          !(details instanceof HTMLDetailsElement) ||
+          !details.open ||
+          !details.hasAttribute("name")
+        ) {
+          return;
+        }
+
+        const groupName = details.getAttribute("name") ?? "";
+        if (!groupName) return;
+
+        const escaped = CSS.escape(groupName);
+        for (const other of document.querySelectorAll(`details[name="${escaped}"]`)) {
+          if (other instanceof HTMLDetailsElement && other !== details) {
+            other.open = false;
+          }
+        }
+      },
+      { capture: true }
+    );
+  }
+</script>

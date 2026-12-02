@@ -4,19 +4,21 @@ import Hero from "../components/sections/Hero.astro";
 import StatsOverview from "../components/sections/StatsOverview.astro";
 import WhoWeAre from "../components/sections/WhoWeAre.astro";
 import Industries from "../components/sections/Industries.astro";
-import Products from "../components/sections/Products.astro";
+import OrderFlow from "../components/sections/OrderFlow.astro";
 import FAQ from "../components/sections/FAQ.astro";
+import LocationMap from "../components/sections/LocationMap.astro";
 import CTA from "../components/sections/CTA.astro";
 ---
 
-<Layout title="Katalog Produk Aluminium & Kaca Jakarta">
-  <main class="flex flex-col overflow-x-clip">
-    <Hero className="py-10 md:py-16" />
-    <WhoWeAre className="py-16 md:py-24" />
-    <Industries className="py-16 md:py-24" />
-    <StatsOverview />
-    <Products className="py-16 md:py-24" />
-    <FAQ className="py-16 md:py-24" />
-    <CTA className="py-16 md:py-24" />
+<Layout title="Katalog Produk Aluminium & Kaca Jakarta" preloadHero={true}>
+  <main id="main-content" tabindex="-1" class="flex flex-col overflow-x-clip focus:outline-none">
+    <Hero />
+    <Industries className="py-8 sm:py-10 lg:py-12" />
+    <WhoWeAre className="py-8 sm:py-10 lg:py-12" />
+    <StatsOverview className="py-8 sm:py-10 lg:py-12" />
+    <OrderFlow className="py-8 sm:py-10 lg:py-12" />
+    <FAQ className="py-8 sm:py-10 lg:py-12" />
+    <LocationMap className="py-8 sm:py-10 lg:py-12" />
+    <CTA className="py-16 sm:py-20 lg:py-28" />
   </main>
 </Layout>
