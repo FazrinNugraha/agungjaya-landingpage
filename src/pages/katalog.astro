@@ -1,0 +1,338 @@
+---
+import { getImage } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import Container from "../components/shared/Container.astro";
+import { products } from "../utils/data";
+
+const optimizedProducts = await Promise.all(
+  products.map(async (item) => {
+    if (!item.image) {
+      return {
+        ...item,
+        imageUrl: "",
+        imageWidth: 800,
+        imageHeight: 600,
+      };
+    }
+
+    const optimized = await getImage({
+      src: item.image,
+      width: 800,
+      format: "webp",
+      quality: 75,
+    });
+
+    return {
+      ...item,
+      imageUrl: optimized.src,
+      imageWidth: Number(optimized.attributes.width ?? 800),
+      imageHeight: Number(optimized.attributes.height ?? 600),
+    };
+  })
+);
+---
+
+<Layout title="Katalog Portofolio Aluminium & Kaca">
+  <main id="main-content" tabindex="-1" class="pt-24 sm:pt-28 lg:pt-32 pb-8 sm:pb-10 lg:pb-12 focus:outline-none">
+    <Container>
+      <div class="space-y-8 sm:space-y-10">
+        <div class="space-y-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+          <a
+            href="/"
+            class="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#172554] dark:text-[#FBBF24] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] dark:focus-visible:outline-[#FBBF24] rounded-md"
+          >
+            <svg
+              class="w-4 h-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+            <span>Kembali ke Beranda</span>
+          </a>
+
+          <div class="max-w-2xl space-y-3">
+            <h1
+              class="text-heading-1 font-bold text-3xl sm:text-5xl leading-[1.08] tracking-[-0.025em]"
+            >
+              Katalog <span class="text-[#FBBF24]">Portofolio</span>
+            </h1>
+            <p class="text-heading-3 text-base sm:text-lg leading-[1.6]">
+              Koleksi hasil pengerjaan kusen, pintu, jendela, partisi kaca, dan kitchen set aluminium untuk hunian maupun ruang usaha di Jabodetabek.
+            </p>
+          </div>
+        </div>
+
+        <div
+          id="catalog-grid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10"
+        >
+          {
+            optimizedProducts.map((item, index) => (
+              <article data-catalog-item class="flex flex-col">
+                <button
+                  type="button"
+                  data-open-modal
+                  data-title={item.title}
+                  data-category={item.categoryLabel}
+                  data-finish={item.finish}
+                  data-description={item.description}
+                  data-image={item.imageUrl}
+                  data-width={item.imageWidth}
+                  data-height={item.imageHeight}
+                  class="group w-full text-left flex flex-col gap-3.5 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#172554] dark:focus-visible:outline-[#FBBF24]"
+                >
+                  <div class="w-full aspect-[4/3] overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                    {
+                      item.imageUrl ? (
+                        <img
+                          src={item.imageUrl}
+                          alt={`${item.title} - ${item.categoryLabel}`}
+                          width={item.imageWidth}
+                          height={item.imageHeight}
+                          loading={index < 3 ? "eager" : "lazy"}
+                          decoding="async"
+                          class="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                        />
+                      ) : (
+                        <div class="w-full h-full flex items-center justify-center text-sm font-medium text-heading-3 px-4 text-center">
+                          Foto segera hadir
+                        </div>
+                      )
+                    }
+                  </div>
+
+                  <div class="space-y-1.5 px-0.5">
+                    <h2 class="text-heading-1 font-bold text-lg sm:text-xl leading-snug tracking-[-0.01em] group-hover:text-[#172554] group-hover:underline underline-offset-4 dark:group-hover:text-[#FBBF24] transition-colors">
+                      {item.title}
+                    </h2>
+                    <p class="text-sm font-semibold text-[#172554] dark:text-[#FBBF24]">
+                      {item.categoryLabel} &middot; {item.finish}
+                    </p>
+                    <p class="text-sm text-heading-3 leading-[1.55] line-clamp-2">
+                      {item.description}
+                    </p>
+                    <span class="inline-flex items-center gap-1.5 pt-1 text-sm font-semibold text-heading-1 group-hover:text-[#172554] dark:group-hover:text-[#FBBF24] transition-colors">
+                      <span>Lihat Detail</span>
+                      <svg
+                        class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                      </svg>
+                    </span>
+                  </div>
+                </button>
+              </article>
+            ))
+          }
+        </div>
+
+        <div
+          class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0B1120] p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"
+        >
+          <div class="max-w-2xl space-y-2">
+            <h2 class="text-heading-1 font-bold text-2xl sm:text-3xl tracking-[-0.015em]">
+              Butuh Ukuran atau Model Custom?
+            </h2>
+            <p class="text-heading-3 text-sm sm:text-base leading-[1.6]">
+              Kirimkan foto referensi atau jadwalkan survei lokasi di Jabodetabek untuk menyesuaikan dimensi, warna, dan merek profil aluminium.
+            </p>
+          </div>
+          <a
+            href="https://wa.me/6282261018391?text=Halo%20Agung%20Jaya%20Aluminium,%20saya%20ingin%20konsultasi%20model%20custom%20dari%20halaman%20katalog."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#FBBF24] px-7 py-3 text-[0.9375rem] leading-none font-semibold text-[#172554] transition-colors hover:bg-[#FBBF24]/90 active:bg-[#FBBF24]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] dark:focus-visible:outline-[#FBBF24]"
+          >
+            <span>Konsultasi Desain Custom</span>
+          </a>
+        </div>
+      </div>
+    </Container>
+  </main>
+
+  <dialog
+    id="catalog-modal"
+    {...({ closedby: "any" } as Record<string, string>)}
+    aria-labelledby="catalog-modal-title"
+    class="m-auto w-[calc(100%-2rem)] max-w-2xl rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1120] p-0 text-heading-1 shadow-2xl backdrop:bg-slate-950/75 overflow-hidden"
+  >
+    <div class="flex flex-col">
+      <div class="relative aspect-[4/3] w-full bg-slate-100 dark:bg-slate-900">
+        <img
+          id="catalog-modal-img"
+          src=""
+          alt=""
+          width={800}
+          height={600}
+          class="w-full h-full object-cover"
+        />
+        <button
+          type="button"
+          id="catalog-modal-close"
+          aria-label="Tutup detail produk"
+          class="absolute top-3 right-3 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#172554] bg-white/95 text-[#172554] shadow-sm transition-colors hover:bg-[#172554] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] dark:border-[#FBBF24] dark:bg-[#0B1120]/95 dark:text-[#FBBF24] dark:hover:bg-[#FBBF24] dark:hover:text-[#172554] dark:focus-visible:outline-[#FBBF24]"
+        >
+          <svg
+            class="w-5 h-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-7 space-y-4">
+        <div class="space-y-1.5">
+          <p
+            id="catalog-modal-meta"
+            class="text-sm font-semibold text-[#172554] dark:text-[#FBBF24]"
+          >
+          </p>
+          <h2
+            id="catalog-modal-title"
+            class="text-heading-1 font-bold text-2xl sm:text-3xl leading-snug tracking-[-0.015em]"
+          >
+          </h2>
+        </div>
+
+        <p
+          id="catalog-modal-desc"
+          class="text-heading-3 text-sm sm:text-base leading-[1.65]"
+        >
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
+          <button
+            type="button"
+            id="catalog-modal-close-text"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#172554] bg-white px-5 py-2 text-sm font-semibold text-[#172554] transition-colors hover:bg-[#172554] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] dark:border-[#FBBF24] dark:bg-[#0B1120] dark:text-[#FBBF24] dark:hover:bg-[#FBBF24] dark:hover:text-[#172554] dark:focus-visible:outline-[#FBBF24]"
+          >
+            Tutup
+          </button>
+          <a
+            id="catalog-modal-wa"
+            href="https://wa.me/6282261018391"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#FBBF24] px-6 py-3 text-sm font-semibold text-[#172554] transition-colors hover:bg-[#FBBF24]/90 active:bg-[#FBBF24]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] dark:focus-visible:outline-[#FBBF24]"
+          >
+            Tanya Produk Ini via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</Layout>
+
+<script is:inline>
+  (() => {
+    const modal = document.getElementById("catalog-modal");
+    const modalImg = document.getElementById("catalog-modal-img");
+    const modalMeta = document.getElementById("catalog-modal-meta");
+    const modalTitle = document.getElementById("catalog-modal-title");
+    const modalDesc = document.getElementById("catalog-modal-desc");
+    const modalWa = document.getElementById("catalog-modal-wa");
+    const closeBtn = document.getElementById("catalog-modal-close");
+    const closeTextBtn = document.getElementById("catalog-modal-close-text");
+    let lastTrigger = null;
+
+    const openProductModal = (trigger) => {
+      if (!(modal instanceof HTMLDialogElement)) return;
+      lastTrigger = trigger;
+
+      const title = trigger.getAttribute("data-title") || "";
+      const category = trigger.getAttribute("data-category") || "";
+      const finish = trigger.getAttribute("data-finish") || "";
+      const description = trigger.getAttribute("data-description") || "";
+      const image = trigger.getAttribute("data-image") || "";
+      const width = trigger.getAttribute("data-width") || "800";
+      const height = trigger.getAttribute("data-height") || "600";
+
+      if (modalTitle) modalTitle.textContent = title;
+      if (modalMeta) modalMeta.textContent = `${category} · ${finish}`;
+      if (modalDesc) modalDesc.textContent = description;
+
+      if (modalImg instanceof HTMLImageElement) {
+        if (image) {
+          modalImg.src = image;
+          modalImg.alt = `${title} - ${category}`;
+          modalImg.width = Number(width);
+          modalImg.height = Number(height);
+          modalImg.hidden = false;
+        } else {
+          modalImg.removeAttribute("src");
+          modalImg.hidden = true;
+        }
+      }
+
+      if (modalWa instanceof HTMLAnchorElement) {
+        const message = encodeURIComponent(
+          `Halo Agung Jaya Aluminium, saya tertarik dengan produk "${title}" (${category} - ${finish}). Mohon info estimasi harga dan survei lokasi.`
+        );
+        modalWa.href = `https://wa.me/6282261018391?text=${message}`;
+      }
+
+      modal.showModal();
+    };
+
+    document.querySelectorAll("[data-open-modal]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        openProductModal(trigger);
+      });
+    });
+
+    const closeProductModal = () => {
+      if (modal instanceof HTMLDialogElement && modal.open) {
+        modal.close();
+      }
+    };
+
+    if (closeBtn) closeBtn.addEventListener("click", closeProductModal);
+    if (closeTextBtn) closeTextBtn.addEventListener("click", closeProductModal);
+
+    if (modal instanceof HTMLDialogElement) {
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        modal.addEventListener("click", (event) => {
+          if (event.target !== modal) return;
+          const rect = modal.getBoundingClientRect();
+          const isDialogContent =
+            rect.top <= event.clientY &&
+            event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX &&
+            event.clientX <= rect.left + rect.width;
+          if (!isDialogContent) {
+            closeProductModal();
+          }
+        });
+      }
+
+      modal.addEventListener("close", () => {
+        if (lastTrigger instanceof HTMLElement) {
+          lastTrigger.focus();
+          lastTrigger = null;
+        }
+      });
+    }
+  })();
+</script>

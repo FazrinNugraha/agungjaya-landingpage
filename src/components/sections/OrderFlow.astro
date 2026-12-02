@@ -1,0 +1,248 @@
+---
+import Container from "../shared/Container.astro";
+
+export interface Props {
+  className?: string;
+}
+
+const { className = "" } = Astro.props;
+
+const orderSteps = [
+  {
+    number: "01",
+    title: "Konsultasi Model",
+    description:
+      "Sampaikan kebutuhan ruang, perkiraan ukuran, atau kirim foto referensi model lewat WhatsApp.",
+    icon: "chat",
+    colClass: "lg:col-span-2",
+    progressClass: "w-[20%]",
+    hasConnector: true,
+    isFinal: false,
+  },
+  {
+    number: "02",
+    title: "Estimasi & Merek",
+    description:
+      "Terima perkiraan rincian harga beserta pilihan merek profil seperti YKK, Alexindo, Inkalum, atau Dacon.",
+    icon: "file",
+    colClass: "lg:col-span-2",
+    progressClass: "w-[40%]",
+    hasConnector: true,
+    isFinal: false,
+  },
+  {
+    number: "03",
+    title: "Survei Lokasi",
+    description:
+      "Tim kami datang mengukur dimensi bukaan dan kondisi lapangan secara presisi di area Jabodetabek.",
+    icon: "ruler",
+    colClass: "lg:col-span-2",
+    progressClass: "w-[60%]",
+    hasConnector: false,
+    isFinal: false,
+  },
+  {
+    number: "04",
+    title: "DP & Perakitan",
+    description:
+      "Setelah rincian disepakati dan DP dibayarkan, unit dirakit rapi di workshop dalam 2-3 hari kerja.",
+    icon: "wrench",
+    colClass: "lg:col-span-2 lg:col-start-2",
+    progressClass: "w-[80%]",
+    hasConnector: true,
+    isFinal: false,
+  },
+  {
+    number: "05",
+    title: "Pasang & Pelunasan",
+    description:
+      "Pemasangan di lokasi umumnya selesai 1 hari hingga presisi, lalu pelunasan dilakukan setelah selesai.",
+    icon: "check",
+    colClass: "md:col-span-2 lg:col-span-2 lg:col-start-4",
+    progressClass: "w-full",
+    hasConnector: false,
+    isFinal: true,
+  },
+] as const;
+---
+
+<section
+  id="alur"
+  aria-labelledby="order-flow-title"
+  class={`bg-[#F8FAFC] dark:bg-[#0B1120] border-y border-slate-200/80 dark:border-slate-800 ${className}`.trim()}
+>
+  <Container>
+    <div class="max-w-2xl reveal">
+      <h2
+        id="order-flow-title"
+        class="text-[clamp(1.625rem,2.2vw+0.9rem,2.5rem)] leading-[1.18] font-semibold tracking-[-0.015em] text-heading-1"
+      >
+        Cara Kerja <span class="text-[#FBBF24]">Agung Jaya</span>
+      </h2>
+      <p class="mt-2.5 text-base lg:text-lg leading-relaxed text-heading-3">
+        5 langkah mudah dari konsultasi awal hingga terpasang rapi di lokasi Anda.
+      </p>
+    </div>
+
+    <ol
+      class="mt-8 lg:mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 lg:gap-x-8 lg:gap-y-8 reveal"
+    >
+      {
+        orderSteps.map((step) => (
+          <li class={`relative ${step.colClass}`}>
+            <div
+              class={`md:h-full flex flex-col overflow-hidden rounded-2xl border bg-white dark:bg-[#111827] ${
+                step.isFinal
+                  ? "border-[#FBBF24] dark:border-[#FBBF24]"
+                  : "border-slate-200 dark:border-slate-800"
+              }`}
+            >
+              <div class="h-1 w-full bg-slate-100 dark:bg-slate-800">
+                <span
+                  aria-hidden="true"
+                  class={`block h-full bg-[#FBBF24] ${step.progressClass}`}
+                />
+              </div>
+
+              <div class="flex-1 p-6 sm:p-7">
+                <div class="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100 dark:border-slate-800">
+                  <span class="inline-flex items-center gap-2">
+                    <span class="text-2xl font-bold leading-none tracking-[-0.02em] tabular-nums text-[#172554] dark:text-[#FBBF24]">
+                      {step.number}
+                    </span>
+                    <span aria-hidden="true" class="h-2 w-2 rounded-full bg-[#FBBF24]" />
+                  </span>
+
+                  {step.icon === "chat" && (
+                    <svg
+                      class="w-5 h-5 text-[#172554] dark:text-[#FBBF24] shrink-0"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                  )}
+                  {step.icon === "ruler" && (
+                    <svg
+                      class="w-5 h-5 text-[#172554] dark:text-[#FBBF24] shrink-0"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M21.3 8.7 15.3 2.7a1 1 0 0 0-1.4 0L2.7 13.9a1 1 0 0 0 0 1.4l6 6a1 1 0 0 0 1.4 0L21.3 10.1a1 1 0 0 0 0-1.4Z" />
+                      <path d="m7.5 10.5 2 2" />
+                      <path d="m10.5 7.5 2 2" />
+                      <path d="m13.5 4.5 2 2" />
+                    </svg>
+                  )}
+                  {step.icon === "file" && (
+                    <svg
+                      class="w-5 h-5 text-[#172554] dark:text-[#FBBF24] shrink-0"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <line x1="8" y1="13" x2="16" y2="13" />
+                      <line x1="8" y1="17" x2="13" y2="17" />
+                    </svg>
+                  )}
+                  {step.icon === "wrench" && (
+                    <svg
+                      class="w-5 h-5 text-[#172554] dark:text-[#FBBF24] shrink-0"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                    </svg>
+                  )}
+                  {step.icon === "check" && (
+                    <svg
+                      class="w-5 h-5 text-[#172554] dark:text-[#FBBF24] shrink-0"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                      <polyline points="22 4 12 14.01 9 11.01" />
+                    </svg>
+                  )}
+                </div>
+
+                <h3 class="text-lg sm:text-[1.1875rem] font-semibold leading-snug tracking-[-0.01em] text-heading-1">
+                  {step.title}
+                </h3>
+                <p class="mt-2 text-sm sm:text-[0.9375rem] leading-[1.6] text-heading-3">
+                  {step.description}
+                </p>
+              </div>
+            </div>
+
+            {!step.isFinal && (
+              <div
+                aria-hidden="true"
+                class="flex md:hidden flex-col items-center pt-3 pointer-events-none"
+              >
+                <span class="w-[2px] h-4 bg-[#FBBF24]" />
+                <svg
+                  class="w-3.5 h-3.5 -mt-1 text-[#172554] dark:text-[#FBBF24] shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </div>
+            )}
+
+            {step.hasConnector && (
+              <div
+                aria-hidden="true"
+                class="hidden lg:flex items-center absolute top-1/2 -right-8 w-8 -translate-y-1/2 px-1 pointer-events-none"
+              >
+                <span class="h-[2px] flex-1 bg-[#FBBF24]" />
+                <svg
+                  class="w-4 h-4 -ml-1.5 text-[#172554] dark:text-[#FBBF24] shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.25"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </div>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </Container>
+</section>
