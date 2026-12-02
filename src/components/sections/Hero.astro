@@ -9,64 +9,191 @@ export interface Props {
   className?: string;
 }
 
-const { className } = Astro.props;
+const { className = "" } = Astro.props;
 const heroDesktop = await getHeroDesktopImage();
 const heroMobile = await getHeroMobileImage();
+
+const stats = [
+  { target: 20, suffix: "+", unit: "Tahun", detail: "Pengalaman lapangan" },
+  { target: 150, suffix: "+", unit: "Proyek", detail: "Rumah & ruko selesai" },
+  { target: 25, suffix: "+", unit: "Model", detail: "Pintu, jendela & kitchen set" },
+];
 ---
 
-<section class={`relative pt-18 lg:pt-36 ${className}`}>
-  <Container className={"flex flex-col-reverse lg:flex-row gap-10 lg:gap-12"}>
-    <div
-      class="relative flex flex-col items-center text-center lg:text-left lg:py-7 xl:py-8
-        lg:items-start lg:max-w-none max-w-3xl mx-auto lg:mx-0 lg:flex-1 lg:w-1/2"
-    >
-      <h1
-        class="text-3xl/tight sm:text-4xl/tight md:text-5xl/tight xl:text-6xl/tight
-             font-bold text-heading-1"
-      >
-       Ucapkan Selamat Tinggal pada Rayap 
-        <br /> <span class="text-primary-text">dan Kusen Keropos.</span>
-      </h1>
-      <p class="text-heading-3 text-lg md:text-xl leading-relaxed max-w-xl mt-8">
-       Hadirkan kenyamanan keluarga melalui produk aluminium yang memadukan desain elegan dan material tahan lama, dengan jaminan pemasangan pintu, jendela, hingga kitchen set yang rapi dan presisi agar rumah Anda tetap kokoh tanpa perlu renovasi berulang kali.
-      </p>
+<section aria-labelledby="hero-title" class={className}>
+  <div
+    class="relative isolate flex w-full min-h-[540px] sm:min-h-[600px] md:min-h-[660px] lg:min-h-[100dvh] flex-col justify-end overflow-hidden bg-[#091224]"
+  >
+    <picture class="pointer-events-none absolute inset-0 -z-20 block h-full w-full">
+      <source
+        media="(max-width: 1023px)"
+        srcset={heroMobile.srcSet.attribute}
+        sizes="100vw"
+        type="image/webp"
+      />
+      <img
+        src={heroDesktop.src}
+        srcset={heroDesktop.srcSet.attribute}
+        sizes="100vw"
+        alt="Bengkel Agung Jaya Aluminium di Pondok Bambu, Jakarta Timur, tempat perakitan kusen dan pintu aluminium"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        width="1280"
+        height="1280"
+        class="block h-full w-full object-cover object-[50%_46%] lg:object-[50%_36%]"
+      />
+    </picture>
 
-      <div class="mt-10 flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start w-full">
-        <a href="#products" class="inline-flex items-center justify-center w-full sm:w-max px-8 py-3.5 rounded-full bg-primary text-white text-base font-semibold hover:bg-opacity-90 hover:shadow-secondary/20 transition-all shadow-lg shadow-primary/20">
-          Lihat Hasil Produk
-          <svg class="w-5 h-5 ml-2 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-        </a>
-        <a href="#cta" class="inline-flex items-center justify-center w-full sm:w-max px-8 py-3.5 rounded-full border-2 border-box-border text-heading-1 text-base font-semibold hover:border-secondary hover:text-secondary hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
-          Konsultasi Gratis
-          <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-        </a>
+    {/* Scrim ensures WCAG AA text contrast across bright photo regions (R-01, R-25). */}
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 -z-10 lg:hidden bg-[linear-gradient(to_top,rgba(9,18,36,0.96)_0%,rgba(9,18,36,0.86)_52%,rgba(9,18,36,0.32)_80%,rgba(9,18,36,0.18)_100%)]"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 -z-10 hidden lg:block bg-[linear-gradient(to_top,rgba(9,18,36,0.95)_0%,rgba(9,18,36,0.82)_38%,rgba(9,18,36,0.28)_68%,rgba(9,18,36,0.22)_100%)]"
+    ></div>
+
+    <Container className="pt-20 pb-8 sm:pt-28 sm:pb-12 lg:pt-36 lg:pb-14">
+      <div class="grid grid-cols-1 gap-6 md:gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
+        <div class="max-w-3xl lg:col-span-7 lg:max-w-none">
+          <h1
+            id="hero-title"
+            class="text-[clamp(2rem,3.8vw+0.9rem,3.5rem)] leading-[1.08] font-semibold tracking-[-0.02em] text-white"
+          >
+            Kusen, Pintu &amp; Partisi Aluminium Presisi dari Bengkel Sendiri.
+          </h1>
+        </div>
+
+        <div class="max-w-md lg:col-span-4 lg:col-start-9 lg:max-w-none">
+          <p class="text-base lg:text-lg leading-relaxed text-slate-100">
+            Diukur, dirakit, dan dipasang langsung oleh tim bengkel Pondok Bambu
+            untuk rumah dan ruko se-Jabodetabek.
+          </p>
+
+          <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a
+              href="https://wa.me/6282261018391"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[#FBBF24] px-6 py-3 text-[0.9375rem] leading-none font-bold text-[#172554] transition-colors hover:bg-[#FBBF24]/90 active:bg-[#FBBF24]/80 focus-visible:!outline-[#FBBF24]"
+            >
+              Konsultasi via WhatsApp
+            </a>
+            <a
+              href="/katalog"
+              class="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-white/75 bg-[#172554]/80 px-6 py-3 text-[0.9375rem] leading-none font-semibold text-white transition-colors hover:bg-[#172554] active:bg-[#172554]/90 focus-visible:!outline-white"
+            >
+              Lihat Katalog
+            </a>
+          </div>
+        </div>
       </div>
-    </div>
+    </Container>
+  </div>
 
-    <div
-      class="flex flex-1 w-full lg:w-1/2 lg:h-auto relative lg:max-w-none lg:mx-0 mx-auto max-w-3xl"
-    >
-      <picture class="block w-full">
-        <source
-          media="(max-width: 1023px)"
-          srcset={heroMobile.srcSet.attribute}
-          sizes="(max-width: 600px) 88vw, 92vw"
-          type="image/webp"
-        >
-        <img
-          src={heroDesktop.src}
-          srcset={heroDesktop.srcSet.attribute}
-          sizes="(min-width: 1024px) 50vw, (max-width: 600px) 88vw, 92vw"
-          alt="Agung Jaya Aluminium"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-          width="960"
-          height="1280"
-          class="lg:absolute lg:w-full lg:h-full rounded-3xl object-cover aspect-square lg:aspect-auto w-full shadow-xl shadow-slate-200/50 dark:shadow-slate-900/50"
-        >
-      </picture>
-    </div>
-  </Container>
+  <div
+    data-hero-stats
+    class="border-b border-slate-200 dark:border-slate-800 bg-body"
+  >
+    <Container>
+      <dl
+        class="grid grid-cols-2 gap-x-6 gap-y-4 py-5 sm:py-6 lg:grid-cols-4 lg:gap-0 lg:py-0 lg:divide-x divide-slate-200 dark:divide-slate-800"
+      >
+        {
+          stats.map((stat) => (
+            <div class="py-0 lg:py-5 lg:px-6 lg:first:pl-0 lg:last:pr-0">
+              <dt class="text-[1.375rem] sm:text-2xl lg:text-[1.75rem] leading-[1.15] font-bold tracking-[-0.02em] tabular-nums text-heading-1">
+                <span class="sr-only">
+                  {stat.target}{stat.suffix} {stat.unit}
+                </span>
+                <span aria-hidden="true">
+                  <span
+                    data-hero-counter
+                    data-target={stat.target}
+                    data-suffix={stat.suffix}
+                  >{stat.target}{stat.suffix}</span>{" "}
+                  {stat.unit}
+                </span>
+              </dt>
+              <dd class="mt-1 text-sm leading-normal text-heading-3">{stat.detail}</dd>
+            </div>
+          ))
+        }
+        <div class="py-0 lg:py-5 lg:px-6 lg:first:pl-0 lg:last:pr-0">
+          <dt class="text-[1.375rem] sm:text-2xl lg:text-[1.75rem] leading-[1.15] font-bold tracking-[-0.02em] tabular-nums text-heading-1">
+            <span class="sr-only">
+              12k+ Followers
+            </span>
+            <span aria-hidden="true">
+              <span
+                data-hero-counter
+                data-target="12"
+                data-suffix="k+"
+              >12k+</span>{" "}
+              Followers
+            </span>
+          </dt>
+          <dd class="mt-1 text-sm leading-normal text-heading-3">
+            <a
+              href="https://www.tiktok.com/@agungjaya_aluminium"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[44px] -my-2.5 items-center font-semibold text-primary-text underline underline-offset-4 hover:opacity-80 dark:text-[#FBBF24]"
+            >
+              agungjaya_aluminiumm
+            </a>
+          </dd>
+        </div>
+      </dl>
+    </Container>
+  </div>
 </section>
 
+<script>
+  const strip = document.querySelector<HTMLElement>("[data-hero-stats]");
+  const counters = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-hero-counter]")
+  );
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (strip && counters.length && !reduceMotion && "IntersectionObserver" in window) {
+    const duration = 1100;
+
+    const runCounters = () => {
+      const start = performance.now();
+
+      const step = (now: number) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+
+        counters.forEach((el) => {
+          const target = Number(el.dataset.target ?? "0");
+          const suffix = el.dataset.suffix ?? "";
+          el.textContent = `${Math.round(target * eased)}${suffix}`;
+        });
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        }
+      };
+
+      requestAnimationFrame(step);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          runCounters();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(strip);
+  }
+</script>
