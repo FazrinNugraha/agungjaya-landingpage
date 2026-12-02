@@ -91,6 +91,10 @@ h3 {
 
 [data-nav-overlay][data-is-visible="true"] {
   visibility: visible;
+  display: block;
+}
+
+[data-navbar][data-nav-open="true"] {
   display: flex;
 }
 
@@ -131,6 +135,15 @@ h3 {
 .carousel-track {
   overscroll-behavior-x: contain;
   touch-action: manipulation;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Modal dialog: contain scrolling instead of locking the body */

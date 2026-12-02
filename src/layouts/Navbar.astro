@@ -33,20 +33,21 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 
 <header class="fixed inset-x-0 top-0 z-50 py-3 lg:py-6 lg:pt-4 lg:pb-0 transition-all duration-300 bg-white dark:bg-slate-900 lg:bg-transparent lg:dark:bg-transparent">
   <Container>
-    <nav aria-label="Utama" class="w-full flex justify-between items-center gap-6 relative lg:px-6 lg:py-3 lg:bg-white/80 lg:dark:bg-slate-900/80 lg:backdrop-blur-xl lg:rounded-[2rem] lg:shadow-[0_8px_30px_rgb(0,0,0,0.04)] lg:dark:shadow-none lg:border lg:border-slate-200/60 lg:dark:border-slate-800/60">
+    <nav aria-label="Utama" class="w-full flex justify-between items-center gap-3 sm:gap-6 lg:gap-3 xl:gap-5 relative lg:px-5 xl:px-6 lg:py-3 lg:bg-white/80 lg:dark:bg-slate-900/80 lg:backdrop-blur-xl lg:rounded-[2rem] lg:shadow-[0_8px_30px_rgb(0,0,0,0.04)] lg:dark:shadow-none lg:border lg:border-slate-200/60 lg:dark:border-slate-800/60">
       <!-- logo -->
-      <div class="min-w-max inline-flex relative">
-        <a href="/" class="relative flex items-center gap-3">
+      <div class="min-w-0 sm:min-w-max lg:shrink-0 inline-flex relative z-10">
+        <a href="/" class="relative flex min-w-0 items-center gap-2 sm:gap-3">
           <Image
             src={logoAgungJaya}
-            alt="Logo Agung Jaya Aluminium"
+            alt="Logo Agungjaya Aluminium"
             width={120}
             height={82}
             loading="eager"
-            class="h-8 sm:h-9 w-auto object-contain shrink-0"
+            class="h-7 sm:h-8 xl:h-9 w-auto object-contain shrink-0"
           />
-          <div class="inline-flex text-base sm:text-sm font-bold text-heading-1 tracking-wide">
-            AGUNGJAYA ALUMINIUM
+          <div class="inline-flex min-w-0 items-baseline gap-1 text-[0.75rem] font-bold text-heading-1 tracking-wide sm:text-sm">
+            <span class="whitespace-nowrap">AGUNGJAYA</span>
+            <span class="hidden min-[370px]:inline whitespace-nowrap">ALUMINIUM</span>
           </div>
         </a>
       </div>
@@ -54,16 +55,17 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
       <div
         data-nav-overlay
         aria-hidden="true"
-        class="fixed hidden inset-0 lg:!hidden bg-white/50 dark:bg-slate-900/50 backdrop-blur-xl"
+        class="fixed inset-0 z-0 hidden bg-white/60 backdrop-blur-xl dark:bg-slate-900/60 lg:!hidden"
       >
       </div>
       <div
         id="primary-navigation"
         data-navbar
-        class="flex h-0 overflow-hidden lg:!h-auto lg:scale-y-100 duration-300 ease-linear flex-col gap-y-6 gap-x-4 lg:flex-row w-full lg:justify-between lg:items-center absolute lg:relative top-full lg:top-0 bg-body lg:bg-transparent border-x border-x-box-border lg:border-x-0"
+        data-nav-open="false"
+        class="absolute inset-x-0 top-full z-10 mt-2 hidden max-h-[calc(100svh-5.5rem)] flex-col overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-slate-900 lg:relative lg:inset-auto lg:top-0 lg:mt-0 lg:flex lg:h-auto lg:max-h-none lg:flex-1 lg:min-w-0 lg:flex-row lg:items-center lg:justify-between lg:gap-x-3 xl:gap-x-4 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:shadow-none lg:dark:bg-transparent"
       >
         <ul
-          class="border-t border-box-border lg:border-t-0 px-6 lg:px-0 pt-6 lg:pt-0 flex flex-col lg:flex-row gap-y-4 gap-x-3 text-lg text-heading-2 w-full lg:justify-center lg:items-center"
+          class="flex w-full flex-col gap-y-1 border-t border-box-border px-3 pt-3 text-base text-heading-2 lg:w-auto lg:flex-1 lg:flex-row lg:items-center lg:justify-center lg:gap-x-1 xl:gap-x-3 lg:gap-y-0 lg:border-t-0 lg:px-0 lg:pt-0 lg:text-[0.9375rem] xl:text-lg"
         >
           {
             navItems.map((item) => {
@@ -79,24 +81,24 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
         </ul>
 
         <div
-          class="lg:min-w-max flex items-center sm:w-max w-full pb-6 lg:pb-0 border-b border-box-bg lg:border-0 px-6 lg:px-0"
+          class="flex w-full items-center px-3 pb-3 lg:w-max lg:min-w-max lg:shrink-0 lg:border-0 lg:p-0"
         >
           <BtnLink
             text="Hubungi Kami"
             href="/#cta"
-            className="flex justify-center w-full sm:w-max"
+            className="flex w-full justify-center whitespace-nowrap lg:w-max"
             variant="primary"
           />
         </div>
       </div>
 
-      <div class="min-w-max flex items-center gap-x-2 sm:gap-x-3">
+      <div class="min-w-max shrink-0 flex items-center gap-x-1 sm:gap-x-3">
         <button
           type="button"
           data-switch-theme
           aria-label="Aktifkan tema gelap"
           aria-pressed="false"
-          class="outline-none flex relative text-heading-2 rounded-xl p-2 sm:p-2.5 border border-slate-200/50 dark:border-slate-700/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all"
+          class="relative z-20 outline-none flex h-11 w-11 items-center justify-center text-heading-2 rounded-xl border border-slate-200/50 dark:border-slate-700/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all lg:p-2.5"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -138,7 +140,7 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
           aria-expanded="false"
           aria-controls="primary-navigation"
           aria-label="Buka menu navigasi"
-          class="lg:hidden lg:invisible outline-none w-7 h-auto flex flex-col relative"
+          class="lg:hidden lg:invisible relative z-20 outline-none h-11 w-11 flex flex-col items-center justify-center gap-1"
         >
           <span
             id="line1"
@@ -146,11 +148,11 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
           ></span>
           <span
             id="line2"
-            class="w-6 origin-center mt-1 h-0.5 rounded-ful bg-heading-2 transition-all duration-300 ease-linear"
+            class="w-6 origin-center h-0.5 rounded-full bg-heading-2 transition-all duration-300 ease-linear"
           ></span>
           <span
             id="line3"
-            class="w-6 mt-1 h-0.5 rounded-ful bg-heading-2 transition-all duration-300 ease-linear"
+            class="w-6 h-0.5 rounded-full bg-heading-2 transition-all duration-300 ease-linear"
           ></span>
         </button>
       </div>

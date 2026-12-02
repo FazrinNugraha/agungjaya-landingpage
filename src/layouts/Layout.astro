@@ -37,14 +37,14 @@ const ogImageAsset = await getImage({
   quality: 75,
 });
 const ogImage = new URL(ogImageAsset.src, site).href;
-const pageTitle = `${title} | Agung Jaya Aluminium`;
+const pageTitle = `${title} | Agungjaya Aluminium`;
 const description =
-  "Agung Jaya Aluminium adalah jasa pembuatan dan pemasangan pintu, jendela, partisi kaca, dan kitchen set aluminium di Jakarta Timur. Melayani Jabodetabek dengan hasil presisi dan material tahan lama.";
+  "Agungjaya Aluminium adalah jasa pembuatan dan pemasangan pintu, jendela, partisi kaca, dan kitchen set aluminium di Jakarta Timur. Melayani Jabodetabek dengan hasil presisi dan material tahan lama.";
 
 const businessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  name: "Agung Jaya Aluminium",
+  name: "Agungjaya Aluminium",
   description,
   url: site.href,
   image: ogImage,
@@ -119,14 +119,14 @@ const businessSchema = {
     <meta name="robots" content="index,follow" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="id_ID" />
-    <meta property="og:site_name" content="Agung Jaya Aluminium" />
+    <meta property="og:site_name" content="Agungjaya Aluminium" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Produk aluminium Agung Jaya" />
+    <meta property="og:image:alt" content="Produk aluminium Agungjaya" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
@@ -206,7 +206,7 @@ const businessSchema = {
     <slot />
     <Footer />
     <a
-      href="https://wa.me/6282261018391?text=Halo%20Agung%20Jaya%20Aluminium,%20saya%20ingin%20konsultasi%20produk%20aluminium%20dan%20kaca."
+      href="https://wa.me/6282261018391?text=Halo%20Agungjaya%20Aluminium,%20saya%20ingin%20konsultasi%20produk%20aluminium%20dan%20kaca."
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Konsultasi via WhatsApp"
@@ -309,8 +309,8 @@ const businessSchema = {
       toggleMenu.setAttribute("aria-expanded", "false");
       toggleMenu.setAttribute("aria-label", "Buka menu navigasi");
       overlayNav.setAttribute("data-is-visible", "false");
+      navbar.setAttribute("data-nav-open", "false");
       document.body.classList.remove("!overflow-y-hidden");
-      navbar.style.height = "0px";
       setNavInert(!desktopNav.matches);
       if (restoreFocus) toggleMenu.focus();
     };
@@ -321,16 +321,16 @@ const businessSchema = {
       toggleMenu.setAttribute("aria-expanded", "true");
       toggleMenu.setAttribute("aria-label", "Tutup menu navigasi");
       overlayNav.setAttribute("data-is-visible", "true");
+      navbar.setAttribute("data-nav-open", "true");
       document.body.classList.add("!overflow-y-hidden");
       setNavInert(false);
-      navbar.style.height = `${navbar.scrollHeight}px`;
       navbar.querySelector<HTMLAnchorElement>("a")?.focus();
     };
 
     const syncNavForViewport = () => {
       if (!toggleMenu || !navbar || !overlayNav) return;
       if (desktopNav.matches) {
-        navbar.style.height = "";
+        navbar.removeAttribute("data-nav-open");
         setNavInert(false);
         toggleMenu.setAttribute("data-open-nav", "false");
         toggleMenu.setAttribute("aria-expanded", "false");
@@ -342,7 +342,7 @@ const businessSchema = {
 
       const isOpen = toggleMenu.getAttribute("data-open-nav") === "true";
       if (!isOpen) {
-        navbar.style.height = "0px";
+        navbar.setAttribute("data-nav-open", "false");
         setNavInert(true);
       }
     };
