@@ -1,12 +1,17 @@
 ---
-export interface Props{
-    href:string,
-    text:string,
+export interface Props {
+  href: string;
+  text: string;
+  isCurrent?: boolean;
 }
-const {href, text} = Astro.props
+const { href, text, isCurrent = false } = Astro.props;
 ---
 <li>
-    <a href={href} class="block w-full text-center lg:text-left duration-300 font-medium ease-linear text-slate-700 dark:text-slate-200 hover:text-primary-text hover:bg-slate-100 dark:hover:bg-slate-800 py-2 sm:py-2.5 px-4 rounded-xl transition-all">
+  <a
+    href={href}
+    aria-current={isCurrent ? "page" : undefined}
+    class="block w-full text-center lg:text-left duration-300 font-medium ease-linear text-slate-700 dark:text-slate-200 hover:text-primary-text hover:bg-slate-100 dark:hover:bg-slate-800 py-2 sm:py-2.5 px-4 rounded-xl transition-all"
+  >
     {text}
-    </a>
+  </a>
 </li>

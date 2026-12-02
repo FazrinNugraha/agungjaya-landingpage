@@ -3,41 +3,48 @@ import Container from "../components/shared/Container.astro";
 import Navitem from "../components/shared/Navitem.astro";
 import BtnLink from "../components/shared/BtnLink.astro";
 import { Image } from "astro:assets";
-import logoAgungJaya from "../assets/images/logoAGUNGJAYA.jpeg";
+import logoAgungJaya from "../assets/images/logo-agungjaya.png";
 
 const navItems = [
   {
-    href: "#top",
+    href: "/",
     text: "Beranda",
   },
   {
-    href: "#about",
+    href: "/#about",
     text: "Tentang Kami",
   },
   {
-    href: "#products",
-    text: "Produk",
+    href: "/katalog",
+    text: "Katalog",
   },
   {
-    href: "#faq",
+    href: "/#faq",
     text: "FAQ",
   },
   {
-    href: "#cta",
+    href: "/#cta",
     text: "Kontak",
   },
 ];
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 ---
 
 <header class="fixed inset-x-0 top-0 z-50 py-3 lg:py-6 lg:pt-4 lg:pb-0 transition-all duration-300 bg-white dark:bg-slate-900 lg:bg-transparent lg:dark:bg-transparent">
   <Container>
-    <nav class="w-full flex justify-between items-center gap-6 relative lg:px-6 lg:py-3 lg:bg-white/80 lg:dark:bg-slate-900/80 lg:backdrop-blur-xl lg:rounded-[2rem] lg:shadow-[0_8px_30px_rgb(0,0,0,0.04)] lg:dark:shadow-none lg:border lg:border-slate-200/60 lg:dark:border-slate-800/60">
+    <nav aria-label="Utama" class="w-full flex justify-between items-center gap-6 relative lg:px-6 lg:py-3 lg:bg-white/80 lg:dark:bg-slate-900/80 lg:backdrop-blur-xl lg:rounded-[2rem] lg:shadow-[0_8px_30px_rgb(0,0,0,0.04)] lg:dark:shadow-none lg:border lg:border-slate-200/60 lg:dark:border-slate-800/60">
       <!-- logo -->
       <div class="min-w-max inline-flex relative">
         <a href="/" class="relative flex items-center gap-3">
-          <div class="relative h-10 sm:h-12 w-auto overflow-hidden flex rounded-lg shadow-sm border border-box-border/50">
-            <Image src={logoAgungJaya} alt="Logo Agung Jaya" width={200} height={200} loading="eager" class="w-auto h-full object-contain" />
-          </div>
+          <Image
+            src={logoAgungJaya}
+            alt="Logo Agung Jaya Aluminium"
+            width={120}
+            height={82}
+            loading="eager"
+            class="h-8 sm:h-9 w-auto object-contain shrink-0"
+          />
           <div class="inline-flex text-base sm:text-sm font-bold text-heading-1 tracking-wide">
             AGUNGJAYA ALUMINIUM
           </div>
@@ -60,7 +67,13 @@ const navItems = [
         >
           {
             navItems.map((item) => {
-              return <Navitem {...item} />;
+              const isCurrent =
+                item.href === "/"
+                  ? currentPath === "/"
+                  : item.href === "/katalog"
+                    ? currentPath === "/katalog"
+                    : false;
+              return <Navitem {...item} isCurrent={isCurrent} />;
             })
           }
         </ul>
@@ -70,7 +83,7 @@ const navItems = [
         >
           <BtnLink
             text="Hubungi Kami"
-            href="#cta"
+            href="/#cta"
             className="flex justify-center w-full sm:w-max"
             variant="primary"
           />
@@ -91,6 +104,7 @@ const navItems = [
             viewBox="0 0 24 24"
             stroke-width="1.5"
             stroke="currentColor"
+            aria-hidden="true"
             class="w-6 h-6 dark:flex hidden"
           >
             <path
@@ -105,6 +119,7 @@ const navItems = [
             viewBox="0 0 24 24"
             stroke-width="1.5"
             stroke="currentColor"
+            aria-hidden="true"
             class="w-6 h-6 dark:hidden"
           >
             <path
