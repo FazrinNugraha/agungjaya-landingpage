@@ -1,13 +1,15 @@
 ---
 export interface Props {
   className?: string;
+  id?: string;
 }
 
-const { className } = Astro.props;
+const { className = "", id } = Astro.props;
 ---
 
 <h2
-  class=`text-heading-1 font-semibold text-2xl sm:text-3xl md:text-4xl ${className}`
+  id={id}
+  class={`text-[clamp(1.625rem,2.2vw+0.9rem,2.5rem)] leading-[1.18] font-semibold tracking-[-0.015em] text-heading-1 ${className}`.trim()}
 >
   <slot />
 </h2>

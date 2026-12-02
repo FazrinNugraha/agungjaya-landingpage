@@ -9,7 +9,7 @@ export default {
         "box-bg": "rgb(var(--color-box))",
         "box-shadow": "rgb(var(--box-sd))",
         "box-border": "rgb(var(--box-border))",
-        primary: "#1d4ed8",
+        primary: "#172554",
         "primary-text": "rgb(var(--primary-text) / <alpha-value>)",
         secondary: "#fbbf24",
         "heading-1": "rgb(var(--heading-1))",

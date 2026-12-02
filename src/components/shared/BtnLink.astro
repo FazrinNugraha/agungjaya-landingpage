@@ -1,34 +1,22 @@
 ---
-export interface Props{
-    href:string,
-    text:string,
-    className?:string,
-    variant:"primary"|"secondary"
+export interface Props {
+  href: string;
+  text: string;
+  className?: string;
+  variant: "primary" | "secondary";
 }
 
-const {href, text,className, variant} = Astro.props
+const { href, text, className = "", variant } = Astro.props;
 
-const getThemeStyle = (variant:"primary"|"secondary")=>{
-    if (variant === "primary") {
-        return "bg-primary border-transparent relative after:bg-[#172554] hover:border-[#172554]"
-    }
-    return "text-primary-text"
-}
-
-const getTextColor = (variant:"primary"|"secondary") =>{
-    if (variant === "primary") {
-        return "text-white"
-    }
-    return "text-primary-text"
-}
-
-
+const variantStyles =
+  variant === "primary"
+    ? "bg-[#172554] text-white border-transparent hover:bg-[#172554]/90 active:bg-[#172554]/80 dark:bg-[#FBBF24] dark:text-[#172554] dark:hover:bg-[#FBBF24]/90 dark:active:bg-[#FBBF24]/80"
+    : "border-[#172554] text-[#172554] hover:bg-[#172554] hover:text-white dark:border-[#FBBF24] dark:text-[#FBBF24] dark:hover:bg-[#FBBF24] dark:hover:text-[#172554]";
 ---
 
-<a href={href} class={`px-6 py-3 rounded-full outline-none relative overflow-hidden border duration-300 ease-linear
-                    after:absolute after:inset-x-0 after:aspect-square after:scale-0 after:opacity-70 after:origin-center after:duration-300 after:ease-linear after:rounded-full after:top-0 after:left-0 after:bg-[#172554]
-                    ${getThemeStyle(variant)} hover:after:opacity-100 hover:after:scale-[2.5] ${className}`}>
-    <span class={`relative ${getTextColor(variant)} z-10`}>
-        {text}
-    </span>
+<a
+  href={href}
+  class={`inline-flex min-h-[44px] items-center justify-center px-6 py-2.5 rounded-full font-semibold border transition-colors ${variantStyles} ${className}`.trim()}
+>
+  {text}
 </a>

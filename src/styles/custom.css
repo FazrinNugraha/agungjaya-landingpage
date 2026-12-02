@@ -1,9 +1,9 @@
 @font-face {
-  font-family: "Raleway";
+  font-family: "Urbanist";
   font-style: normal;
-  font-weight: 300 700;
-  font-display: optional;
-  src: url("/fonts/raleway-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/urbanist-latin.woff2") format("woff2");
 }
 
 :root {
@@ -15,7 +15,7 @@
   --heading-1: 23 37 84;
   --heading-2: 31 41 55;
   --heading-3: 55 65 81;
-  --primary-text: 29 78 216;
+  --primary-text: 23 37 84;
 
   color-scheme: light dark;
 }
@@ -37,7 +37,7 @@ html:has(> head > meta[name="color-scheme"][content="light"]) {
   --heading-1: 255 255 255;
   --heading-2: 243 244 246;
   --heading-3: 209 213 219;
-  --primary-text: 96 165 250;
+  --primary-text: 251 191 36;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -48,7 +48,7 @@ html:has(> head > meta[name="color-scheme"][content="light"]) {
 
 body {
   padding-top: 60px;
-  font-family: "Raleway", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Urbanist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 @media (min-width: 1024px) {
@@ -155,4 +155,42 @@ dialog::backdrop {
     background: none;
     -webkit-text-fill-color: CanvasText;
   }
+}
+
+/* Progressive cross-document view transitions */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* Smooth native accordion sizing while keeping closed answers searchable */
+details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Defer off-screen rendering cost strictly below the initial fold */
+#keunggulan,
+#alur,
+#faq,
+#lokasi,
+#cta,
+footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 480px;
 }
