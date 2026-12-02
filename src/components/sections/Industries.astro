@@ -1,5 +1,10 @@
 ---
+import { Image } from "astro:assets";
 import Container from "../shared/Container.astro";
+import pintuSlidingImg from "../../assets/products/sliding-swing-4pintu.webp";
+import kitchenSetImg from "../../assets/products/kitchen-set.webp";
+import pintuLipatImg from "../../assets/products/pintu-lipat.webp";
+import partisiKacaImg from "../../assets/products/pintu-partisikaca.webp";
 
 export interface Props {
   className?: string;
@@ -8,10 +13,46 @@ export interface Props {
 const { className = "" } = Astro.props;
 
 const models = [
-  { id: "pintu-sliding", title: "Pintu Sliding", href: "/katalog" },
-  { id: "kitchen-set", title: "Kitchen Set", href: "/katalog" },
-  { id: "pintu-lipat", title: "Pintu Lipat", href: "/katalog" },
-  { id: "partisi-kaca", title: "Partisi Kaca", href: "/katalog" },
+  {
+    id: "pintu-sliding",
+    title: "Pintu Sliding",
+    href: "/katalog",
+    image: pintuSlidingImg,
+    alt: "Pintu Sliding aluminium 4 daun putih karya Agungjaya Aluminium",
+    width: 900,
+    height: 1200,
+    position: "object-[center_55%]",
+  },
+  {
+    id: "kitchen-set",
+    title: "Kitchen Set",
+    href: "/katalog",
+    image: kitchenSetImg,
+    alt: "Kitchen Set aluminium hitam glossy karya Agungjaya Aluminium",
+    width: 900,
+    height: 2003,
+    position: "object-[center_45%]",
+  },
+  {
+    id: "pintu-lipat",
+    title: "Pintu Lipat",
+    href: "/katalog",
+    image: pintuLipatImg,
+    alt: "Pintu Lipat aluminium hitam matte karya Agungjaya Aluminium",
+    width: 900,
+    height: 900,
+    position: "object-center",
+  },
+  {
+    id: "partisi-kaca",
+    title: "Partisi Kaca",
+    href: "/katalog",
+    image: partisiKacaImg,
+    alt: "Partisi Kaca buram rangka aluminium karya Agungjaya Aluminium",
+    width: 900,
+    height: 1195,
+    position: "object-[center_62%]",
+  },
 ];
 ---
 
@@ -25,23 +66,40 @@ const models = [
         Setiap <span class="text-[#FBBF24] font-semibold">Pengerjaan Menyesuaikan Ruang</span> dan Kebutuhan Anda
       </h2>
       <p class="mt-3 sm:mt-4 max-w-2xl text-base lg:text-lg leading-relaxed text-heading-3">
-        Bersama tim bengkel berpengalaman di Pondok Bambu, Agung Jaya memastikan
-        setiap kusen, pintu, dan partisi aluminium dibuat sesuai ukuran serta
-        karakter ruangan Anda. Setiap sambungan dirakit rapi agar kokoh dipakai
-        bertahun-tahun.
+        Bersama tim profesional dan berpengalaman, Agungjaya memastikan setiap
+        kusen, pintu, dan partisi aluminium memiliki ukuran serta karakter yang
+        sesuai dengan ruang Anda. Setiap detail dikerjakan dengan teliti,
+        menghasilkan hunian yang rapi dan kokoh bertahun-tahun.
       </p>
     </div>
 
-    <div class="mt-8 lg:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+    <div
+      class="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 scroll-pl-5 no-scrollbar lg:mt-10 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-0"
+    >
       {
         models.map((item) => (
           <a
             href={item.href}
             aria-label={`Lihat contoh ${item.title}`}
-            class="group relative block aspect-[3/2] w-full overflow-hidden rounded-xl bg-[#E5E5E5] dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 transition-colors hover:border-primary/50"
+            class="group relative block aspect-[4/3] w-[78vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 transition-colors hover:border-[#172554]/50 dark:hover:border-[#FBBF24]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] dark:focus-visible:outline-[#FBBF24] lg:w-auto lg:max-w-none"
           >
-            <span class="sr-only">Placeholder foto {item.title}</span>
-            <span class="absolute bottom-3 left-3 sm:bottom-3.5 sm:left-3.5 inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#172554]/90 px-5 py-2 text-[0.9375rem] leading-none font-semibold text-white backdrop-blur-sm transition-colors group-hover:bg-[#172554]">
+            <Image
+              src={item.image}
+              alt={item.alt}
+              width={item.width}
+              height={item.height}
+              format="webp"
+              quality={78}
+              loading="lazy"
+              decoding="async"
+              class={`block h-full w-full object-cover ${item.position} transition-transform duration-300 ease-out group-hover:scale-[1.04]`}
+            />
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#172554]/55 via-[#172554]/15 to-transparent"
+            >
+            </div>
+            <span class="absolute bottom-3 left-3 sm:bottom-3.5 sm:left-3.5 z-10 inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#172554]/95 px-5 py-2 text-[0.9375rem] leading-none font-semibold text-white backdrop-blur-sm transition-colors group-hover:bg-[#172554]">
               <span>{item.title}</span>
               <svg
                 class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
