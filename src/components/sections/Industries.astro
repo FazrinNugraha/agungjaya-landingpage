@@ -7,340 +7,68 @@ export interface Props {
 
 const { className = "" } = Astro.props;
 
-interface SectorItem {
-  id: string;
-  title: string;
-  description: string;
-  icon: string;
-}
-
-const sectors: SectorItem[] = [
-  {
-    id: "residential",
-    title: "Residensial & Hunian",
-    description:
-      "Kusen pintu aluminium anti-rayap, jendela geser kedap suara, partisi minimalis, serta kitchen set tahan air untuk hunian modern keluarga.",
-    icon: "home",
-  },
-  {
-    id: "office",
-    title: "Perkantoran & Korporasi",
-    description:
-      "Sekat partisi kaca tempered frameless, pintu floor hinge otomatis, dan ruang meeting kedap suara untuk menciptakan atmosfer kerja profesional.",
-    icon: "building",
-  },
-  {
-    id: "commercial",
-    title: "Ruko & Area Komersial",
-    description:
-      "Kusen kokoh tahan benturan, etalase kaca display pamer, dan folding door aluminium berdaya tahan tinggi untuk operasional bisnis.",
-    icon: "store",
-  },
-  {
-    id: "culinary",
-    title: "Restoran, Kafe & F&B",
-    description:
-      "Pintu lipat kaca bukaan lebar untuk konsep semi-outdoor, sekat transparan estetik, dan jendela servis pesanan yang elegan dan fungsional.",
-    icon: "cafe",
-  },
-  {
-    id: "healthcare",
-    title: "Fasilitas Kesehatan & Medis",
-    description:
-      "Pintu geser higienis, partisi kaca kedap debu, dan material aluminium anti-korosi yang mudah disterilisasi sesuai standar kebersihan klinik.",
-    icon: "medical",
-  },
-  {
-    id: "hospitality",
-    title: "Perhotelan & Villa Mewah",
-    description:
-      "Pintu geser balkon panorama kedap suara, shower box kaca tempered, dan aksen arsitektural aluminium mewah tahan cuaca lembap.",
-    icon: "hotel",
-  },
+const models = [
+  { id: "pintu-sliding", title: "Pintu Sliding", href: "/katalog" },
+  { id: "kitchen-set", title: "Kitchen Set", href: "/katalog" },
+  { id: "pintu-lipat", title: "Pintu Lipat", href: "/katalog" },
+  { id: "partisi-kaca", title: "Partisi Kaca", href: "/katalog" },
 ];
 ---
 
-<section id="sektor" class={`relative reveal ${className}`}>
+<section id="sektor" aria-labelledby="sektor-title" class={`relative reveal ${className}`}>
   <Container>
-    <!-- Header: Tag & Main headline -->
-    <div class="mb-10 md:mb-14">
-      <span class="text-primary-text font-bold text-sm md:text-base tracking-wide flex items-center gap-2 mb-2">
-        Sektor yang Kami Layani
-      </span>
-      <h2 class="text-heading-1 text-3xl sm:text-4xl md:text-[2.75rem] font-bold leading-[1.2]">
-        Solusi Kustom Aluminium & Kaca <br class="hidden sm:inline" />
-        <span class="text-primary-text">untuk Berbagai Sektor</span>
-      </h2>
-    </div>
-
-    <!-- Cards Carousel Area -->
-    <div
-      class="relative w-full"
-      role="region"
-      aria-roledescription="carousel"
-      aria-label="Sektor yang kami layani"
-    >
-      <div
-        id="industry-carousel"
-        class="carousel-track flex overflow-x-auto snap-x snap-mandatory gap-5 sm:gap-6 hide-scroll-bar pb-6 pt-2 -mx-4 px-4 sm:mx-0 sm:px-0"
-        tabindex="0"
-        role="group"
-        aria-label="Slide sektor"
+    <div class="max-w-4xl">
+      <h2
+        id="sektor-title"
+        class="text-[clamp(1.625rem,2.2vw+0.9rem,2.5rem)] leading-[1.18] font-semibold tracking-[-0.015em] text-heading-1"
       >
-        {sectors.map((item, index) => (
-          <div
-            data-sector-card
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`${index + 1} dari ${sectors.length}`}
-            class={`industry-card group snap-start shrink-0 w-[84vw] sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)] rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between bg-box-bg border border-box-border/80 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-xl hover:shadow-primary/5 hover:border-primary/40 hover:-translate-y-1.5 transition-all duration-300 ${
-              index === 0 ? "is-active" : ""
-            }`}
-          >
-          
-            <div>
-              <!-- Single Clean, Prominent Icon Container -->
-              <div class="w-16 h-16 rounded-2xl bg-blue-50/90 dark:bg-slate-800 text-primary-text flex items-center justify-center transition-all duration-300 group-hover:bg-primary group-hover:text-white group-hover:scale-105 group-hover:shadow-lg group-hover:shadow-primary/20" aria-hidden="true">
-                {item.icon === "home" && (
-                  <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
-                  </svg>
-                )}
-                {item.icon === "building" && (
-                  <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M6 21V4.5A1.5 1.5 0 017.5 3h9a1.5 1.5 0 011.5 1.5V21M9 7.5h1.5m3 0H15M9 11.25h1.5m3 0H15M9 15h1.5m3 0H15" />
-                  </svg>
-                )}
-                {item.icon === "store" && (
-                  <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.25m15 0H21.75M3 10.5h18l-1.5-6H4.5L3 10.5zM3 10.5a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0M4.5 21V12M19.5 21V12" />
-                  </svg>
-                )}
-                {item.icon === "cafe" && (
-                  <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 2v3M10 2v3M14 2v3" />
-                  </svg>
-                )}
-                {item.icon === "medical" && (
-                  <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                    <rect x="3" y="3" width="18" height="18" rx="4" stroke-width="2" />
-                  </svg>
-                )}
-                {item.icon === "hotel" && (
-                  <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M3 7v14M21 7v14M3 11h18M7 11V7a2 2 0 012-2h6a2 2 0 012 2v4M10 15h4v6h-4v-6z" />
-                  </svg>
-                )}
-              </div>
-
-              <!-- Title -->
-              <h3 class="text-xl sm:text-2xl font-bold text-heading-1 mt-7 mb-3 group-hover:text-primary-text transition-colors duration-200">
-                {item.title}
-              </h3>
-
-              <!-- Description -->
-              <p class="text-heading-3 text-sm sm:text-base leading-relaxed">
-                {item.description}
-              </p>
-            </div>
-
-            <!-- Bottom Flow: Action Link to Contact (#cta) -->
-            <a
-              href="#cta"
-              class="pt-6 mt-6 border-t border-box-border/60 flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 group-hover:text-primary-text transition-colors duration-200"
-            >
-              <span>Hubungi Kami</span>
-              <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </a>
-          </div>
-        ))}
-      </div>
-
-    <!-- Navigation Elements -->
-    <div class="flex items-center justify-center gap-6 mt-2">
-      <button id="industry-prev" type="button" class="flex w-12 h-12 rounded-full border border-slate-200 dark:border-slate-800 items-center justify-center text-slate-500 hover:text-primary-text hover:border-primary transition-all hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:-translate-x-1" aria-label="Slide sebelumnya">
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-        </svg>
-      </button>
-      <button id="industry-next" type="button" class="flex w-12 h-12 rounded-full border border-slate-200 dark:border-slate-800 items-center justify-center text-slate-500 hover:text-primary-text hover:border-primary transition-all hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:translate-x-1" aria-label="Slide berikutnya">
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-        </svg>
-      </button>
+        Setiap <span class="text-[#FBBF24] font-semibold">Pengerjaan Menyesuaikan Ruang</span> dan Kebutuhan Anda
+      </h2>
+      <p class="mt-3 sm:mt-4 max-w-2xl text-base lg:text-lg leading-relaxed text-heading-3">
+        Bersama tim bengkel berpengalaman di Pondok Bambu, Agung Jaya memastikan
+        setiap kusen, pintu, dan partisi aluminium dibuat sesuai ukuran serta
+        karakter ruangan Anda. Setiap sambungan dirakit rapi agar kokoh dipakai
+        bertahun-tahun.
+      </p>
     </div>
-    <p class="sr-only" role="status" aria-live="polite" data-industry-status>Slide 1 dari {sectors.length}</p>
+
+    <div class="mt-8 lg:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+      {
+        models.map((item) => (
+          <a
+            href={item.href}
+            aria-label={`Lihat contoh ${item.title}`}
+            class="group relative block aspect-[3/2] w-full overflow-hidden rounded-xl bg-[#E5E5E5] dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 transition-colors hover:border-primary/50"
+          >
+            <span class="sr-only">Placeholder foto {item.title}</span>
+            <span class="absolute bottom-3 left-3 sm:bottom-3.5 sm:left-3.5 inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#172554]/90 px-5 py-2 text-[0.9375rem] leading-none font-semibold text-white backdrop-blur-sm transition-colors group-hover:bg-[#172554]">
+              <span>{item.title}</span>
+              <svg
+                class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3.5 8h9" />
+                <path d="M8.75 4.25L12.5 8l-3.75 3.75" />
+              </svg>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="mt-8 lg:mt-10 flex justify-center">
+      <a
+        href="/katalog"
+        class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-primary px-8 py-3 text-[0.9375rem] leading-none font-semibold text-white transition-colors hover:bg-[#172554]/90 active:bg-[#172554]/80 dark:bg-[#FBBF24] dark:text-[#172554] dark:hover:bg-[#FBBF24]/90 dark:active:bg-[#FBBF24]/80"
+      >
+        Lihat Katalog Produk
+      </a>
     </div>
   </Container>
 </section>
-
-<style>
-  /* Hide scrollbars for carousel */
-  .hide-scroll-bar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .hide-scroll-bar::-webkit-scrollbar {
-    display: none;
-  }
-
-  .industry-card {
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .industry-card.is-active {
-    border-color: #1d4ed8;
-    box-shadow: 0 12px 30px -8px rgba(29, 78, 216, 0.12);
-  }
-
-  :global(.dark) .industry-card.is-active {
-    border-color: #3b82f6;
-    box-shadow: 0 12px 30px -8px rgba(59, 130, 246, 0.2);
-  }
-</style>
-
-<script>
-  function setupIndustriesCarousel() {
-    const carousel = document.getElementById("industry-carousel") as HTMLElement | null;
-    const items = Array.from(carousel?.querySelectorAll<HTMLElement>("[data-sector-card]") ?? []);
-    const btnPrev = document.getElementById("industry-prev") as HTMLButtonElement | null;
-    const btnNext = document.getElementById("industry-next") as HTMLButtonElement | null;
-    const status = document.querySelector("[data-industry-status]") as HTMLElement | null;
-
-    if (!carousel || items.length === 0) return;
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const behavior = (): ScrollBehavior => (reduceMotion.matches ? "auto" : "smooth");
-
-    const getGap = () => {
-      const gap = Number.parseFloat(getComputedStyle(carousel).columnGap || "0");
-      return Number.isFinite(gap) ? gap : 0;
-    };
-
-    const getStep = () => {
-      const width = items[0]?.getBoundingClientRect().width ?? carousel.clientWidth;
-      return width + getGap();
-    };
-
-    const getMaxScroll = () => Math.max(0, carousel.scrollWidth - carousel.clientWidth);
-    const atStart = () => carousel.scrollLeft <= 4;
-    const atEnd = () => carousel.scrollLeft >= getMaxScroll() - 4;
-
-    const getIndex = () => {
-      const step = getStep();
-      if (!step) return 0;
-      return Math.max(0, Math.min(items.length - 1, Math.round(carousel.scrollLeft / step)));
-    };
-
-    const scrollToIndex = (index: number) => {
-      carousel.scrollTo({ left: index * getStep(), behavior: behavior() });
-    };
-
-    const announce = () => {
-      if (!status) return;
-      const step = getStep();
-      const first = getIndex();
-      const visible = step ? Math.max(1, Math.round(carousel.clientWidth / step)) : 1;
-      const last = Math.min(items.length, first + visible);
-      status.textContent =
-        last > first + 1
-          ? `Menampilkan slide ${first + 1} sampai ${last} dari ${items.length}`
-          : `Slide ${first + 1} dari ${items.length}`;
-    };
-
-    let settleTimer = 0;
-    if ("onscrollend" in window) {
-      carousel.addEventListener("scrollend", announce);
-    } else {
-      carousel.addEventListener("scroll", () => {
-        window.clearTimeout(settleTimer);
-        settleTimer = window.setTimeout(announce, 150);
-      });
-    }
-
-    btnPrev?.addEventListener("click", () => {
-      if (atStart()) {
-        carousel.scrollTo({ left: getMaxScroll(), behavior: behavior() });
-        return;
-      }
-      scrollToIndex(Math.max(0, getIndex() - 1));
-    });
-
-    btnNext?.addEventListener("click", () => {
-      if (atEnd()) {
-        carousel.scrollTo({ left: 0, behavior: behavior() });
-        return;
-      }
-      scrollToIndex(Math.min(items.length - 1, getIndex() + 1));
-    });
-
-    // Smooth drag-to-scroll support for desktop
-    let isDown = false;
-    let startX = 0;
-    let scrollLeft = 0;
-    let isDragging = false;
-
-    carousel.style.cursor = "grab";
-
-    carousel.addEventListener("mousedown", (e) => {
-      isDown = true;
-      isDragging = false;
-      startX = e.pageX - carousel.offsetLeft;
-      scrollLeft = carousel.scrollLeft;
-      carousel.style.cursor = "grabbing";
-      carousel.style.scrollBehavior = "auto";
-      carousel.style.scrollSnapType = "none";
-      carousel.style.userSelect = "none";
-    });
-
-    const stopIndustryDrag = () => {
-      if (!isDown) return;
-      isDown = false;
-      carousel.style.cursor = "grab";
-      carousel.style.scrollBehavior = "";
-      carousel.style.scrollSnapType = "x mandatory";
-      carousel.style.removeProperty("user-select");
-      window.setTimeout(() => {
-        isDragging = false;
-      }, 60);
-    };
-
-    carousel.addEventListener("mouseleave", stopIndustryDrag);
-    window.addEventListener("mouseup", stopIndustryDrag);
-
-    carousel.addEventListener("mousemove", (e) => {
-      if (!isDown) return;
-      const x = e.pageX - carousel.offsetLeft;
-      const walk = (x - startX) * 1.5;
-      if (Math.abs(walk) > 5) {
-        isDragging = true;
-      }
-      carousel.scrollLeft = scrollLeft - walk;
-    });
-
-    // Prevent accidental link triggers during drag
-    carousel.addEventListener(
-      "click",
-      (e) => {
-        if (isDragging) {
-          e.preventDefault();
-          e.stopPropagation();
-        }
-      },
-      true
-    );
-
-    announce();
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", setupIndustriesCarousel);
-  } else {
-    setupIndustriesCarousel();
-  }
-</script>
