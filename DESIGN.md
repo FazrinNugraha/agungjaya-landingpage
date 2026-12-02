@@ -1,7 +1,7 @@
-# DESIGN.md — Agung Jaya Aluminium
+# DESIGN.md — Agungjaya Aluminium
 
 ## Identity & Voice
-- Brand: Agung Jaya Aluminium (bengkel fabrikasi & pemasangan kusen, pintu, jendela, partisi kaca, kitchen set aluminium — Jl. Pondok Bambu Batas No. 7, Jakarta Timur; melayani Jabodetabek).
+- Brand: Agungjaya Aluminium (bengkel fabrikasi & pemasangan kusen, pintu, jendela, partisi kaca, kitchen set aluminium — Jl. Pondok Bambu Batas No. 7, Jakarta Timur; melayani Jabodetabek).
 - Character: Bengkel langsung yang jujur, rapi, dan kokoh. Bahasa Indonesia lugas dan faktual, tanpa buzzword pemasaran dan tanpa em dash.
 - Dial: ENERGY 2 / RHYTHM 2 / MOTION 2
 - Identity motif: Garis pembatas 1px yang bersih, sudut tegas (`rounded-lg` / `rounded-xl`), fotografi asli bengkel & hasil pasang, dan aksen kuning spanduk dipakai terukur.
