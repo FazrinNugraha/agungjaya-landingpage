@@ -11,10 +11,17 @@ import "../styles/custom.css";
 
 export interface Props {
   title: string;
+  description?: string;
+  fullTitle?: boolean;
   preloadHero?: boolean;
 }
 
-const { title, preloadHero = false } = Astro.props;
+const {
+  title,
+  description = "Spesialis kusen, pintu, jendela, partisi kaca & kitchen set aluminium di Jakarta Timur. Rapi, presisi, melayani Jabodetabek.",
+  fullTitle = false,
+  preloadHero = false,
+} = Astro.props;
 const heroDesktop = preloadHero ? await getHeroDesktopImage() : null;
 const heroMobile = preloadHero ? await getHeroMobileImage() : null;
 const heroDesktopPreload = heroDesktop
@@ -37,27 +44,40 @@ const ogImageAsset = await getImage({
   quality: 75,
 });
 const ogImage = new URL(ogImageAsset.src, site).href;
-const pageTitle = `${title} | Agungjaya Aluminium`;
-const description =
-  "Agungjaya Aluminium adalah jasa pembuatan dan pemasangan pintu, jendela, partisi kaca, dan kitchen set aluminium di Jakarta Timur. Melayani Jabodetabek dengan hasil presisi dan material tahan lama.";
+const pageTitle = fullTitle ? title : `${title} | Agungjaya Aluminium`;
 
-const businessSchema = {
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: "Agungjaya Aluminium",
-  description,
-  url: site.href,
-  image: ogImage,
-  telephone: "+62-822-6101-8391",
-  areaServed: "Jabodetabek",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Jakarta Timur",
-    addressCountry: "ID",
-  },
-  sameAs: [
-    "https://www.instagram.com/agungjaya_aluminiumm",
-    "https://www.tiktok.com/@agungjaya_aluminium",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${site.href}#website`,
+      name: "Agungjaya Aluminium",
+      alternateName: "Agungjaya",
+      url: site.href,
+      inLanguage: "id-ID",
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": `${site.href}#localbusiness`,
+      name: "Agungjaya Aluminium",
+      description,
+      url: site.href,
+      image: ogImage,
+      telephone: "+62-822-6101-8391",
+      areaServed: "Jabodetabek",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Jl. Pondok Bambu Batas No. 7, Pondok Bambu",
+        addressLocality: "Jakarta Timur",
+        addressRegion: "DKI Jakarta",
+        addressCountry: "ID",
+      },
+      sameAs: [
+        "https://www.instagram.com/agungjaya_aluminiumm",
+        "https://www.tiktok.com/@agungjaya_aluminium",
+      ],
+    },
   ],
 };
 ---
@@ -175,7 +195,7 @@ const businessSchema = {
     <script
       type="application/ld+json"
       is:inline
-      set:html={JSON.stringify(businessSchema)}
+      set:html={JSON.stringify(structuredData)}
     ></script>
     <script
       type="speculationrules"
