@@ -2,59 +2,43 @@
 import Container from "../components/shared/Container.astro";
 import { Image } from "astro:assets";
 import logoAgungJaya from "../assets/images/logo-agungjaya.png";
+import { getDictionary } from "../i18n/translations";
+import { getLocalizedHref, normalizeLocale, type Locale } from "../i18n/utils";
+
+export interface Props {
+  lang?: Locale;
+}
+
+const lang = normalizeLocale(Astro.props.lang ?? Astro.currentLocale);
+const t = getDictionary(lang);
 
 const navGroups = [
+  ...t.footer.groups.map((group) => ({
+    title: group.title,
+    links: group.links.map((item) => ({
+      label: item.label,
+      href:
+        item.hash === "#top-only"
+          ? "#top"
+          : getLocalizedHref(lang, item.path, item.hash),
+      external: false,
+    })),
+  })),
   {
-    title: "Agungjaya",
-    links: [
-      { label: "Beranda", href: "/" },
-      { label: "Tentang Kami", href: "/#tentang-kami" },
-      { label: "Keunggulan", href: "/#keunggulan" },
-      { label: "Cara Kerja", href: "/#cara-kerja" },
-      { label: "Katalog", href: "/katalog" },
-    ],
+    title: t.footer.contactGroupTitle,
+    links: t.footer.contactLinks.map((item) => ({
+      label: item.label,
+      href: item.href,
+      external: true,
+    })),
   },
-  {
-    title: "Bantuan",
-    links: [
-      { label: "Lokasi Workshop", href: "/#lokasi" },
-      { label: "FAQ", href: "/#faq" },
-      { label: "Hubungi Kami", href: "/#kontak" },
-      { label: "Kembali ke atas", href: "#top" },
-    ],
-  },
-  {
-    title: "Kontak",
-    links: [
-      {
-        label: "WhatsApp 0822-6101-8391",
-        href: "https://wa.me/6282261018391",
-        external: true,
-      },
-      {
-        label: "Peta Google Maps",
-        href: "https://www.google.com/maps/search/?api=1&query=Agungjaya+Aluminium+Jl.+Pondok+Bambu+Batas+No.+7+Jakarta+Timur",
-        external: true,
-      },
-      {
-        label: "Instagram",
-        href: "https://www.instagram.com/agungjaya_aluminiumm?igsh=MWJ0NHhpenRtNXJ0",
-        external: true,
-      },
-      {
-        label: "TikTok",
-        href: "https://www.tiktok.com/@agungjaya_aluminium",
-        external: true,
-      },
-    ],
-  },
-] as const;
+];
 ---
 
 <footer class="bg-[#172554] text-white py-12 sm:py-14 lg:py-16">
   <Container>
     <nav
-      aria-label="Footer"
+      aria-label={t.footer.navLabel}
       class="grid grid-cols-2 sm:grid-cols-3 gap-x-8 gap-y-8 pb-10 sm:pb-12"
     >
       {
@@ -69,8 +53,8 @@ const navGroups = [
                   <li>
                     <a
                       href={item.href}
-                      target={"external" in item && item.external ? "_blank" : undefined}
-                      rel={"external" in item && item.external ? "noopener noreferrer" : undefined}
+                      target={item.external ? "_blank" : undefined}
+                      rel={item.external ? "noopener noreferrer" : undefined}
                       class="inline-flex min-h-[44px] items-center text-[0.9375rem] font-medium text-white hover:text-[#FBBF24] transition-colors rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FBBF24]"
                     >
                       {item.label}
@@ -86,12 +70,12 @@ const navGroups = [
 
     <div class="border-t border-white/15 pt-8 sm:pt-10 flex flex-col gap-5">
       <a
-        href="/"
+        href={getLocalizedHref(lang)}
         class="inline-flex w-max items-center gap-3 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FBBF24]"
       >
         <Image
           src={logoAgungJaya}
-          alt="Logo Agungjaya Aluminium"
+          alt={t.nav.brandAlt}
           width={120}
           height={82}
           class="h-8 sm:h-9 w-auto object-contain shrink-0 brightness-0 invert"
@@ -103,14 +87,14 @@ const navGroups = [
 
       <div class="max-w-xl text-sm leading-relaxed text-slate-300 space-y-1">
         <p>
-          Spesialis pembuatan dan pemasangan kusen, pintu, jendela, partisi kaca, dan kitchen set aluminium berpengalaman lebih dari 20 tahun.
+          {t.footer.bio}
         </p>
-        <p>Jl. Pondok Bambu Batas No. 7, Jakarta Timur · Melayani Jabodetabek</p>
+        <p>{t.footer.address}</p>
       </div>
 
       <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-2.5 gap-y-1.5 text-sm text-slate-300">
         <p>
-          &copy; <span id="year"></span> Agungjaya Aluminium. Hak cipta dilindungi.
+          &copy; <span id="year"></span> {t.footer.copyright}
         </p>
         <span aria-hidden="true" class="hidden sm:inline text-slate-400">·</span>
         <p>

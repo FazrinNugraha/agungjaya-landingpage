@@ -4,42 +4,62 @@ import Navitem from "../components/shared/Navitem.astro";
 import BtnLink from "../components/shared/BtnLink.astro";
 import { Image } from "astro:assets";
 import logoAgungJaya from "../assets/images/logo-agungjaya.png";
+import { getDictionary } from "../i18n/translations";
+import {
+  getLocalizedHref,
+  getSwitchLocaleHref,
+  normalizeLocale,
+  type Locale,
+} from "../i18n/utils";
+
+export interface Props {
+  lang?: Locale;
+}
+
+const lang = normalizeLocale(Astro.props.lang ?? Astro.currentLocale);
+const t = getDictionary(lang);
+const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+
+const homeHref = getLocalizedHref(lang);
+const catalogHref = getLocalizedHref(lang, "katalog");
+const contactHref = getLocalizedHref(lang, "", "kontak");
 
 const navItems = [
   {
-    href: "/",
-    text: "Beranda",
+    href: homeHref,
+    text: t.nav.home,
   },
   {
-    href: "/#tentang-kami",
-    text: "Tentang Kami",
+    href: getLocalizedHref(lang, "", "tentang-kami"),
+    text: t.nav.about,
   },
   {
-    href: "/katalog",
-    text: "Katalog",
+    href: catalogHref,
+    text: t.nav.catalog,
   },
   {
-    href: "/#faq",
-    text: "FAQ",
+    href: getLocalizedHref(lang, "", "faq"),
+    text: t.nav.faq,
   },
   {
-    href: "/#kontak",
-    text: "Kontak",
+    href: contactHref,
+    text: t.nav.contact,
   },
 ];
 
-const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const idHref = getSwitchLocaleHref(currentPath, "id");
+const enHref = getSwitchLocaleHref(currentPath, "en");
 ---
 
 <header class="fixed inset-x-0 top-0 z-50 py-3 lg:py-6 lg:pt-4 lg:pb-0 transition-all duration-300 bg-white lg:bg-transparent">
   <Container>
-    <nav aria-label="Utama" class="w-full flex justify-between items-center gap-3 sm:gap-6 lg:gap-3 xl:gap-5 relative lg:px-5 xl:px-6 lg:py-3 lg:bg-white/80 lg:backdrop-blur-xl lg:rounded-[2rem] lg:shadow-[0_8px_30px_rgb(0,0,0,0.04)] lg:border lg:border-slate-200/60">
+    <nav aria-label={t.nav.ariaLabel} class="w-full flex justify-between items-center gap-3 sm:gap-6 lg:gap-3 xl:gap-5 relative lg:px-5 xl:px-6 lg:py-3 lg:bg-white/80 lg:backdrop-blur-xl lg:rounded-[2rem] lg:shadow-[0_8px_30px_rgb(0,0,0,0.04)] lg:border lg:border-slate-200/60">
       <!-- logo -->
       <div class="min-w-0 sm:min-w-max lg:shrink-0 inline-flex relative z-10">
-        <a href="/" class="relative flex min-w-0 items-center gap-2 sm:gap-3">
+        <a href={homeHref} class="relative flex min-w-0 items-center gap-2 sm:gap-3">
           <Image
             src={logoAgungJaya}
-            alt="Logo Agungjaya Aluminium"
+            alt={t.nav.brandAlt}
             width={120}
             height={82}
             loading="eager"
@@ -69,11 +89,12 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
         >
           {
             navItems.map((item) => {
+              const normalizedHref = item.href.replace(/\/+$/, "") || "/";
               const isCurrent =
-                item.href === "/"
-                  ? currentPath === "/"
-                  : item.href === "/katalog"
-                    ? currentPath === "/katalog"
+                normalizedHref === (homeHref.replace(/\/+$/, "") || "/")
+                  ? currentPath === normalizedHref
+                  : normalizedHref === catalogHref
+                    ? currentPath === catalogHref
                     : false;
               return <Navitem {...item} isCurrent={isCurrent} />;
             })
@@ -84,22 +105,56 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
           class="flex w-full items-center px-3 pb-3 lg:w-max lg:min-w-max lg:shrink-0 lg:border-0 lg:p-0"
         >
           <BtnLink
-            text="Hubungi Kami"
-            href="/#kontak"
+            text={t.nav.contactButton}
+            href={contactHref}
             className="flex w-full justify-center whitespace-nowrap lg:w-max"
             variant="primary"
           />
         </div>
       </div>
 
-      <div class="min-w-max shrink-0 flex items-center lg:hidden">
+      <div class="min-w-max shrink-0 flex items-center gap-x-1.5 sm:gap-x-2">
+        <div
+          role="group"
+          aria-label={t.nav.switchLanguageLabel}
+          class="relative z-20 inline-flex items-center text-[0.9375rem] leading-none tracking-wide"
+        >
+          <a
+            href={idHref}
+            hreflang="id"
+            aria-current={lang === "id" ? "true" : undefined}
+            class={`inline-flex min-h-[44px] items-center px-1.5 rounded-md transition-colors duration-200 ${
+              lang === "id"
+                ? "font-semibold text-[#172554]"
+                : "font-normal text-slate-500 hover:text-[#172554]"
+            }`}
+          >
+            ID
+          </a>
+          <span aria-hidden="true" class="text-slate-300 select-none">|</span>
+          <a
+            href={enHref}
+            hreflang="en"
+            aria-current={lang === "en" ? "true" : undefined}
+            class={`inline-flex min-h-[44px] items-center px-1.5 rounded-md transition-colors duration-200 ${
+              lang === "en"
+                ? "font-semibold text-[#172554]"
+                : "font-normal text-slate-500 hover:text-[#172554]"
+            }`}
+          >
+            EN
+          </a>
+        </div>
+
         <button
           type="button"
           data-toggle-nav
           data-open-nav="false"
+          data-label-open={t.nav.openMenuLabel}
+          data-label-close={t.nav.closeMenuLabel}
           aria-expanded="false"
           aria-controls="primary-navigation"
-          aria-label="Buka menu navigasi"
+          aria-label={t.nav.openMenuLabel}
           class="lg:hidden lg:invisible relative z-20 outline-none h-11 w-11 flex flex-col items-center justify-center gap-1"
         >
           <span

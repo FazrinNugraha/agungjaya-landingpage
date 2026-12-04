@@ -7,6 +7,12 @@ import {
   getHeroDesktopImage,
   getHeroMobileImage,
 } from "../utils/heroImages";
+import { buildWaUrl, getDictionary } from "../i18n/translations";
+import {
+  getSwitchLocaleHref,
+  normalizeLocale,
+  type Locale,
+} from "../i18n/utils";
 import "../styles/custom.css";
 
 export interface Props {
@@ -14,11 +20,15 @@ export interface Props {
   description?: string;
   fullTitle?: boolean;
   preloadHero?: boolean;
+  lang?: Locale;
 }
+
+const lang = normalizeLocale(Astro.props.lang ?? Astro.currentLocale);
+const t = getDictionary(lang);
 
 const {
   title,
-  description = "Spesialis kusen, pintu, jendela, partisi kaca & kitchen set aluminium di Jakarta Timur. Rapi, presisi, melayani Jabodetabek.",
+  description = t.seo.homeDescription,
   fullTitle = false,
   preloadHero = false,
 } = Astro.props;
@@ -35,6 +45,8 @@ const heroMobilePreload = heroMobile
 
 const site = Astro.site ?? new URL("https://www.agungjayaaluminium.my.id");
 const canonicalURL = new URL(Astro.url.pathname, site);
+const idAlternateURL = new URL(getSwitchLocaleHref(Astro.url.pathname, "id"), site).href;
+const enAlternateURL = new URL(getSwitchLocaleHref(Astro.url.pathname, "en"), site).href;
 const ogImageAsset = await getImage({
   src: fotoHeroOg,
   width: 1200,
@@ -55,7 +67,7 @@ const structuredData = {
       name: "Agungjaya Aluminium",
       alternateName: "Agungjaya",
       url: site.href,
-      inLanguage: "id-ID",
+      inLanguage: t.seo.inLanguage,
     },
     {
       "@type": "LocalBusiness",
@@ -82,7 +94,7 @@ const structuredData = {
 };
 ---
 
-<html lang="id">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -123,10 +135,13 @@ const structuredData = {
 
     <title>{pageTitle}</title>
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="id" href={idAlternateURL} />
+    <link rel="alternate" hreflang="en" href={enAlternateURL} />
+    <link rel="alternate" hreflang="x-default" href={idAlternateURL} />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <meta name="robots" content="index,follow" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale" content={t.seo.ogLocale} />
     <meta property="og:site_name" content="Agungjaya Aluminium" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -134,7 +149,7 @@ const structuredData = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Produk aluminium Agungjaya" />
+    <meta property="og:image:alt" content={t.seo.ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
@@ -208,16 +223,16 @@ const structuredData = {
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-full focus:bg-[#172554] focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
     >
-      Langsung ke konten utama
+      {t.layout.skipToMain}
     </a>
-    <Navbar />
+    <Navbar lang={lang} />
     <slot />
-    <Footer />
+    <Footer lang={lang} />
     <a
-      href="https://wa.me/6282261018391?text=Halo%20Agungjaya%20Aluminium,%20saya%20ingin%20konsultasi%20produk%20aluminium%20dan%20kaca."
+      href={buildWaUrl(t.layout.floatingWaText)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Konsultasi via WhatsApp"
+      aria-label={t.layout.floatingWaLabel}
       class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform duration-200 hover:scale-105 hover:bg-[#1EBE5D] active:scale-95 active:bg-[#1AA851] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554]"
     >
       <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -245,7 +260,10 @@ const structuredData = {
       if (!toggleMenu || !navbar || !overlayNav) return;
       toggleMenu.setAttribute("data-open-nav", "false");
       toggleMenu.setAttribute("aria-expanded", "false");
-      toggleMenu.setAttribute("aria-label", "Buka menu navigasi");
+      toggleMenu.setAttribute(
+        "aria-label",
+        toggleMenu.dataset.labelOpen || "Open navigation menu"
+      );
       overlayNav.setAttribute("data-is-visible", "false");
       navbar.setAttribute("data-nav-open", "false");
       document.body.classList.remove("!overflow-y-hidden");
@@ -257,7 +275,10 @@ const structuredData = {
       if (!toggleMenu || !navbar || !overlayNav) return;
       toggleMenu.setAttribute("data-open-nav", "true");
       toggleMenu.setAttribute("aria-expanded", "true");
-      toggleMenu.setAttribute("aria-label", "Tutup menu navigasi");
+      toggleMenu.setAttribute(
+        "aria-label",
+        toggleMenu.dataset.labelClose || "Close navigation menu"
+      );
       overlayNav.setAttribute("data-is-visible", "true");
       navbar.setAttribute("data-nav-open", "true");
       document.body.classList.add("!overflow-y-hidden");
@@ -272,7 +293,10 @@ const structuredData = {
         setNavInert(false);
         toggleMenu.setAttribute("data-open-nav", "false");
         toggleMenu.setAttribute("aria-expanded", "false");
-        toggleMenu.setAttribute("aria-label", "Buka menu navigasi");
+        toggleMenu.setAttribute(
+          "aria-label",
+          toggleMenu.dataset.labelOpen || "Open navigation menu"
+        );
         overlayNav.setAttribute("data-is-visible", "false");
         document.body.classList.remove("!overflow-y-hidden");
         return;
