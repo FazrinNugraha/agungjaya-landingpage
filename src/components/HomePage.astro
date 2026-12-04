@@ -1,0 +1,39 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "./sections/Hero.astro";
+import StatsOverview from "./sections/StatsOverview.astro";
+import WhoWeAre from "./sections/WhoWeAre.astro";
+import Industries from "./sections/Industries.astro";
+import OrderFlow from "./sections/OrderFlow.astro";
+import FAQ from "./sections/FAQ.astro";
+import LocationMap from "./sections/LocationMap.astro";
+import CTA from "./sections/CTA.astro";
+import { getDictionary } from "../i18n/translations";
+import { normalizeLocale, type Locale } from "../i18n/utils";
+
+export interface Props {
+  lang?: Locale;
+}
+
+const lang = normalizeLocale(Astro.props.lang ?? Astro.currentLocale);
+const t = getDictionary(lang);
+---
+
+<Layout
+  title={t.seo.homeTitle}
+  description={t.seo.homeDescription}
+  fullTitle={true}
+  preloadHero={true}
+  lang={lang}
+>
+  <main id="main-content" tabindex="-1" class="flex flex-col overflow-x-clip focus:outline-none">
+    <Hero lang={lang} />
+    <Industries lang={lang} className="py-8 sm:py-10 lg:py-12" />
+    <WhoWeAre lang={lang} className="py-8 sm:py-10 lg:py-12" />
+    <StatsOverview lang={lang} className="py-8 sm:py-10 lg:py-12" />
+    <OrderFlow lang={lang} className="py-8 sm:py-10 lg:py-12" />
+    <FAQ lang={lang} className="py-8 sm:py-10 lg:py-12" />
+    <LocationMap lang={lang} className="py-8 sm:py-10 lg:py-12" />
+    <CTA lang={lang} className="py-16 sm:py-20 lg:py-28" />
+  </main>
+</Layout>
