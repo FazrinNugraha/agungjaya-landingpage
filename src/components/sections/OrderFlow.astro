@@ -1,18 +1,19 @@
 ---
 import Container from "../shared/Container.astro";
+import { getDictionary } from "../../i18n/translations";
+import { normalizeLocale, type Locale } from "../../i18n/utils";
 
 export interface Props {
   className?: string;
+  lang?: Locale;
 }
 
+const lang = normalizeLocale(Astro.props.lang ?? Astro.currentLocale);
+const t = getDictionary(lang);
 const { className = "" } = Astro.props;
 
-const orderSteps = [
+const stepLayout = [
   {
-    number: "01",
-    title: "Konsultasi Model",
-    description:
-      "Sampaikan kebutuhan ruang, perkiraan ukuran, atau kirim foto referensi model lewat WhatsApp.",
     icon: "chat",
     colClass: "lg:col-span-2",
     progressClass: "w-[20%]",
@@ -20,10 +21,6 @@ const orderSteps = [
     isFinal: false,
   },
   {
-    number: "02",
-    title: "Estimasi & Merek",
-    description:
-      "Terima perkiraan rincian harga beserta pilihan merek profil seperti YKK, Alexindo, Inkalum, atau Dacon.",
     icon: "file",
     colClass: "lg:col-span-2",
     progressClass: "w-[40%]",
@@ -31,10 +28,6 @@ const orderSteps = [
     isFinal: false,
   },
   {
-    number: "03",
-    title: "Survei Lokasi",
-    description:
-      "Tim kami datang mengukur dimensi bukaan dan kondisi lapangan secara presisi di area Jabodetabek.",
     icon: "ruler",
     colClass: "lg:col-span-2",
     progressClass: "w-[60%]",
@@ -42,10 +35,6 @@ const orderSteps = [
     isFinal: false,
   },
   {
-    number: "04",
-    title: "DP & Perakitan",
-    description:
-      "Setelah rincian disepakati dan DP dibayarkan, unit dirakit rapi di workshop dalam 2-3 hari kerja.",
     icon: "wrench",
     colClass: "lg:col-span-2 lg:col-start-2",
     progressClass: "w-[80%]",
@@ -53,10 +42,6 @@ const orderSteps = [
     isFinal: false,
   },
   {
-    number: "05",
-    title: "Pasang & Pelunasan",
-    description:
-      "Pemasangan di lokasi umumnya selesai 1 hari hingga presisi, lalu pelunasan dilakukan setelah selesai.",
     icon: "check",
     colClass: "md:col-span-2 lg:col-span-2 lg:col-start-4",
     progressClass: "w-full",
@@ -64,6 +49,11 @@ const orderSteps = [
     isFinal: true,
   },
 ] as const;
+
+const orderSteps = stepLayout.map((layout, index) => ({
+  ...layout,
+  ...t.orderFlow.steps[index],
+}));
 ---
 
 <section
@@ -77,10 +67,10 @@ const orderSteps = [
         id="cara-kerja-title"
         class="text-[clamp(1.625rem,2.2vw+0.9rem,2.5rem)] leading-[1.18] font-semibold tracking-[-0.015em] text-heading-1"
       >
-        Cara Kerja <span class="text-[#FBBF24]">Agungjaya</span>
+        {t.orderFlow.headingLead}<span class="text-[#FBBF24]">{t.orderFlow.headingHighlight}</span>{t.orderFlow.headingTail}
       </h2>
       <p class="mt-2.5 text-base lg:text-lg leading-relaxed text-heading-3">
-        5 langkah mudah dari konsultasi awal hingga terpasang rapi di lokasi Anda.
+        {t.orderFlow.subtitle}
       </p>
     </div>
 

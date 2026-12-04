@@ -4,27 +4,23 @@ import {
   getHeroDesktopImage,
   getHeroMobileImage,
 } from "../../utils/heroImages";
+import { buildWaUrl, getDictionary } from "../../i18n/translations";
+import { getLocalizedHref, normalizeLocale, type Locale } from "../../i18n/utils";
 
 export interface Props {
   className?: string;
+  lang?: Locale;
 }
 
+const lang = normalizeLocale(Astro.props.lang ?? Astro.currentLocale);
+const t = getDictionary(lang);
 const { className = "" } = Astro.props;
 const heroDesktop = await getHeroDesktopImage();
 const heroMobile = await getHeroMobileImage();
 
-const stats = [
-  { target: 20, suffix: "+", unit: "Tahun", detail: "Pengalaman lapangan" },
-  { target: 150, suffix: "+", unit: "Proyek", detail: "Rumah & ruko selesai" },
-  { target: 25, suffix: "+", unit: "Model", detail: "Pintu, jendela & kitchen set" },
-  {
-    target: 12,
-    suffix: "k+",
-    unit: "Followers",
-    detail: "TikTok",
-    href: "https://www.tiktok.com/@agungjaya_aluminium",
-  },
-];
+const stats = t.hero.stats;
+const waHref = buildWaUrl(t.hero.waText);
+const catalogHref = getLocalizedHref(lang, "katalog");
 
 const statBorders = ["", "", "", ""];
 ---
@@ -44,7 +40,7 @@ const statBorders = ["", "", "", ""];
         src={heroDesktop.src}
         srcset={heroDesktop.srcSet.attribute}
         sizes="100vw"
-        alt="Bengkel Agungjaya Aluminium di Pondok Bambu, Jakarta Timur, tempat perakitan kusen dan pintu aluminium"
+        alt={t.hero.imageAlt}
         loading="eager"
         fetchpriority="high"
         decoding="async"
@@ -79,29 +75,29 @@ const statBorders = ["", "", "", ""];
             id="hero-title"
             class="text-[clamp(1.75rem,6.5vw,2.25rem)] leading-[1.1] font-semibold tracking-[-0.02em] text-white lg:text-[clamp(2rem,2.6vw+0.9rem,3rem)] lg:leading-[1.12]"
           >
-            Agungjaya Menghadirkan Solusi Aluminium dan Kaca Presisi untuk Hunian Impian Anda
+            {t.hero.title}
           </h1>
         </div>
 
         <div class="w-full max-w-md lg:col-span-4 lg:col-start-9 lg:max-w-none">
           <p class="max-w-[34ch] text-[0.9375rem] leading-relaxed text-slate-100 sm:max-w-none sm:text-base lg:text-lg">
-            Wujudkan kusen, pintu, jendela, dan partisi impian bersama tim Agungjaya sekarang!
+            {t.hero.subtitle}
           </p>
 
           <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <a
-              href="https://wa.me/6282261018391?text=Halo%20Agungjaya%20Aluminium,%20saya%20ingin%20konsultasi%20mengenai%20pembuatan%20dan%20pemasangan%20produk%20aluminium%20dan%20kaca."
+              href={waHref}
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg bg-[#FBBF24] px-6 py-3 text-[0.9375rem] leading-none font-bold text-[#172554] transition-colors hover:bg-[#FBBF24]/90 active:bg-[#FBBF24]/80 focus-visible:!outline-[#FBBF24] sm:w-auto sm:min-h-[48px]"
             >
-              Mulai Konsultasi
+              {t.hero.primaryCta}
             </a>
             <a
-              href="/katalog"
+              href={catalogHref}
               class="inline-flex min-h-[52px] w-full items-center justify-center rounded-lg border border-white/75 bg-[#172554]/80 px-6 py-3 text-[0.9375rem] leading-none font-semibold text-white transition-colors hover:bg-[#172554] active:bg-[#172554]/90 focus-visible:!outline-white sm:w-auto sm:min-h-[48px]"
             >
-              Lihat Katalog
+              {t.hero.secondaryCta}
             </a>
           </div>
         </div>
@@ -132,12 +128,12 @@ const statBorders = ["", "", "", ""];
                 </span>
               </dt>
               <dd class="text-sm leading-snug text-heading-3">
-                {stat.href ? (
+                {"href" in stat && stat.href ? (
                   <a
                     href={stat.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Buka TikTok Agungjaya Aluminium @agungjaya_aluminium"
+                    aria-label={stat.ariaLabel}
                     class="inline-flex min-h-[44px] -my-2.5 items-center font-semibold text-primary-text underline underline-offset-4 hover:opacity-80"
                   >
                     {stat.detail}

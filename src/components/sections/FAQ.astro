@@ -3,32 +3,33 @@ import Container from "../shared/Container.astro";
 import Paragraph from "../shared/Paragraph.astro";
 import Title from "../shared/Title.astro";
 
-import { faqs } from "../../utils/data.ts";
+import { getFaqs, type FAQItem } from "../../utils/data";
+import { getDictionary } from "../../i18n/translations";
+import { normalizeLocale, type Locale } from "../../i18n/utils";
 import GradiantText from "../shared/GradiantText.astro";
-
-type FAQProps = {
-  question: string;
-  answer: string;
-};
 
 export interface Props {
   className?: string;
+  lang?: Locale;
 }
 
+const lang = normalizeLocale(Astro.props.lang ?? Astro.currentLocale);
+const t = getDictionary(lang);
+const faqs = getFaqs(lang);
 const { className = "" } = Astro.props;
 ---
 
 <section id="faq" aria-labelledby="faq-title" class={`reveal ${className}`.trim()}>
   <Container className="">
     <div class="text-center max-w-3xl mx-auto">
-      <Title id="faq-title">Pertanyaan Yang <GradiantText>Sering Ditanyakan</GradiantText></Title>
+      <Title id="faq-title">{t.faq.headingLead}<GradiantText>{t.faq.headingHighlight}</GradiantText></Title>
     </div>
 
     <div
       class="grid border rounded-3xl border-box-border border-box-bg bg-box-bg shadow-lg divide-y divide-slate-200 max-w-3xl mx-auto mt-8 overflow-hidden"
     >
       {
-        faqs.map((faq: FAQProps) => {
+        faqs.map((faq: FAQItem) => {
           return (
             <div class="py-5 px-5 hover:bg-slate-200">
               <details class="group" name="faq">

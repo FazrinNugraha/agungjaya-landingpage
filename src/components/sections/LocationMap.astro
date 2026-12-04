@@ -2,11 +2,16 @@
 import { Image } from "astro:assets";
 import Container from "../shared/Container.astro";
 import workshopPreview from "../../assets/images/workshop-kitchen.webp";
+import { getDictionary } from "../../i18n/translations";
+import { normalizeLocale, type Locale } from "../../i18n/utils";
 
 export interface Props {
   className?: string;
+  lang?: Locale;
 }
 
+const lang = normalizeLocale(Astro.props.lang ?? Astro.currentLocale);
+const t = getDictionary(lang);
 const { className = "" } = Astro.props;
 ---
 
@@ -17,7 +22,7 @@ const { className = "" } = Astro.props;
     >
       <Image
         src={workshopPreview}
-        alt="Kitchen set aluminium Agungjaya Aluminium di Pondok Bambu, Jakarta Timur"
+        alt={t.location.imageAlt}
         width={1376}
         height={768}
         format="webp"
@@ -42,10 +47,10 @@ const { className = "" } = Astro.props;
             id="location-title"
             class="text-[clamp(1.5rem,2vw+0.85rem,2.125rem)] leading-[1.2] font-semibold tracking-[-0.015em] text-heading-1"
           >
-            Kunjungi Workshop <span class="text-[#FBBF24]">Agungjaya</span>
+            {t.location.headingLead}<span class="text-[#FBBF24]">{t.location.headingHighlight}</span>
           </h2>
           <p class="mt-3 sm:mt-4 text-sm sm:text-base leading-relaxed text-heading-3">
-            Jl. Pondok Bambu Batas No. 7, Pondok Bambu, Jakarta Timur, DKI Jakarta. Melayani konsultasi langsung, pemilihan material, serta survei lokasi area Jabodetabek.
+            {t.location.address}
           </p>
 
           <div class="mt-6">
@@ -68,7 +73,7 @@ const { className = "" } = Astro.props;
                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
                 <circle cx="12" cy="10" r="3"></circle>
               </svg>
-              <span>Kunjungi</span>
+              <span>{t.location.cta}</span>
             </a>
           </div>
         </div>

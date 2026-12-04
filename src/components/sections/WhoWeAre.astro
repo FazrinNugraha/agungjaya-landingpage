@@ -1,32 +1,18 @@
 ---
 import Container from "../shared/Container.astro";
+import { getDictionary } from "../../i18n/translations";
+import { normalizeLocale, type Locale } from "../../i18n/utils";
 
 export interface Props {
   className?: string;
+  lang?: Locale;
 }
 
+const lang = normalizeLocale(Astro.props.lang ?? Astro.currentLocale);
+const t = getDictionary(lang);
 const { className = "" } = Astro.props;
 
-const pillars = [
-  {
-    id: "quality",
-    title: "Standar Kualitas Tinggi",
-    description:
-      "Material aluminium dan kaca pilihan yang kokoh, tahan rayap, dan rapi untuk pemakaian jangka panjang.",
-  },
-  {
-    id: "precision",
-    title: "Presisi & Akurasi",
-    description:
-      "Setiap potongan dan sambungan disesuaikan kondisi lapangan agar terpasang rapat tanpa celah.",
-  },
-  {
-    id: "ontime",
-    title: "Penyelesaian Tepat Waktu",
-    description:
-      "Dikerjakan tenaga berpengalaman dengan jadwal pengerjaan yang terukur sesuai kesepakatan.",
-  },
-];
+const pillars = t.whoWeAre.pillars;
 ---
 
 <section
@@ -40,12 +26,10 @@ const pillars = [
         id="tentang-kami-title"
         class="text-[clamp(1.625rem,2.2vw+0.9rem,2.5rem)] leading-[1.18] font-semibold tracking-[-0.015em] text-heading-1"
       >
-        Partner Terpercaya untuk <span class="text-[#FBBF24]">Aluminium &amp; Kaca</span>
+        {t.whoWeAre.headingLead}<span class="text-[#FBBF24]">{t.whoWeAre.headingHighlight}</span>
       </h2>
       <p class="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-heading-3 sm:mt-4 lg:mx-auto lg:text-lg">
-        Agungjaya Aluminium di Jakarta Timur melayani pembuatan dan pemasangan
-        kusen, pintu, jendela, hingga partisi kaca dengan hasil rapi dan
-        struktur kokoh.
+        {t.whoWeAre.subtitle}
       </p>
     </div>
 

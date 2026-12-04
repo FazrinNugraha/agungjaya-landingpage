@@ -2,26 +2,20 @@
 import { Image } from "astro:assets";
 import Container from "../shared/Container.astro";
 import logoAgungJaya from "../../assets/images/logo-agungjaya.png";
+import { getDictionary } from "../../i18n/translations";
+import { normalizeLocale, type Locale } from "../../i18n/utils";
 
 export interface Props {
   className?: string;
+  lang?: Locale;
 }
 
+const lang = normalizeLocale(Astro.props.lang ?? Astro.currentLocale);
+const t = getDictionary(lang);
 const { className = "" } = Astro.props;
 
-const conventionalPoints = [
-  "Over Budget",
-  "Keterlambatan Proyek",
-  "Komunikasi dan Koordinasi Buruk",
-  "Garansi Tidak Efektif",
-];
-
-const agungJayaPoints = [
-  "Harga Transparan",
-  "Jaminan Tepat Waktu",
-  "Proses Transparan",
-  "Garansi Pengerjaan",
-];
+const conventionalPoints = t.comparison.conventionalPoints;
+const agungJayaPoints = t.comparison.ourPoints;
 ---
 
 <section
@@ -35,11 +29,10 @@ const agungJayaPoints = [
         id="comparison-title"
         class="text-[clamp(1.625rem,2.2vw+0.9rem,2.5rem)] leading-[1.18] font-semibold tracking-[-0.015em] text-heading-1"
       >
-        Kenapa <span class="text-[#FBBF24]">Agungjaya Aluminium</span>?
+        {t.comparison.headingLead}<span class="text-[#FBBF24]">{t.comparison.headingHighlight}</span>{t.comparison.headingTail}
       </h2>
       <p class="mt-3 text-base leading-relaxed text-heading-3 sm:mt-4 lg:text-lg">
-        Kami menghadirkan standar pengerjaan yang rapi dan terbuka untuk
-        kebutuhan aluminium dan kaca bangunan Anda.
+        {t.comparison.subtitle}
       </p>
     </div>
 
@@ -67,7 +60,7 @@ const agungJayaPoints = [
           <h3
             class="text-lg sm:text-xl lg:text-[1.375rem] leading-[1.3] font-semibold tracking-[-0.01em] text-[#172554]"
           >
-            Agungjaya Aluminium
+            {t.comparison.ourTitle}
           </h3>
         </div>
 
@@ -109,7 +102,7 @@ const agungJayaPoints = [
           <h3
             class="text-lg sm:text-xl lg:text-[1.375rem] leading-[1.3] font-semibold tracking-[-0.01em] text-heading-1"
           >
-            Layanan Konvensional
+            {t.comparison.conventionalTitle}
           </h3>
         </div>
 
