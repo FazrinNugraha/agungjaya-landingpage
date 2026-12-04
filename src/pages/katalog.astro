@@ -39,10 +39,10 @@ const optimizedProducts = await Promise.all(
   <main id="main-content" tabindex="-1" class="pt-24 sm:pt-28 lg:pt-32 pb-8 sm:pb-10 lg:pb-12 focus:outline-none">
     <Container>
       <div class="space-y-8 sm:space-y-10">
-        <div class="space-y-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+        <div class="space-y-4 pb-6 border-b border-slate-200">
           <a
             href="/"
-            class="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#172554] dark:text-[#FBBF24] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] dark:focus-visible:outline-[#FBBF24] rounded-md"
+            class="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#172554] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] rounded-md"
           >
             <svg
               class="w-4 h-4 shrink-0"
@@ -88,9 +88,9 @@ const optimizedProducts = await Promise.all(
                   data-image={item.imageUrl}
                   data-width={item.imageWidth}
                   data-height={item.imageHeight}
-                  class="group w-full text-left flex flex-col gap-3.5 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#172554] dark:focus-visible:outline-[#FBBF24]"
+                  class="group w-full text-left flex flex-col gap-3.5 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#172554]"
                 >
-                  <div class="w-full aspect-[4/3] overflow-hidden rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <div class="w-full aspect-[4/3] overflow-hidden rounded-xl bg-slate-100 border border-slate-200">
                     {
                       item.imageUrl ? (
                         <img
@@ -111,16 +111,16 @@ const optimizedProducts = await Promise.all(
                   </div>
 
                   <div class="space-y-1.5 px-0.5">
-                    <h2 class="text-heading-1 font-bold text-lg sm:text-xl leading-snug tracking-[-0.01em] group-hover:text-[#172554] group-hover:underline underline-offset-4 dark:group-hover:text-[#FBBF24] transition-colors">
+                    <h2 class="text-heading-1 font-bold text-lg sm:text-xl leading-snug tracking-[-0.01em] group-hover:text-[#172554] group-hover:underline underline-offset-4 transition-colors">
                       {item.title}
                     </h2>
-                    <p class="text-sm font-semibold text-[#172554] dark:text-[#FBBF24]">
+                    <p class="text-sm font-semibold text-[#172554]">
                       {item.categoryLabel} &middot; {item.finish}
                     </p>
                     <p class="text-sm text-heading-3 leading-[1.55] line-clamp-2">
                       {item.description}
                     </p>
-                    <span class="inline-flex items-center gap-1.5 pt-1 text-sm font-semibold text-heading-1 group-hover:text-[#172554] dark:group-hover:text-[#FBBF24] transition-colors">
+                    <span class="inline-flex items-center gap-1.5 pt-1 text-sm font-semibold text-heading-1 group-hover:text-[#172554] transition-colors">
                       <span>Lihat Detail</span>
                       <svg
                         class="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
@@ -144,7 +144,7 @@ const optimizedProducts = await Promise.all(
         </div>
 
         <div
-          class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-[#0B1120] p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"
+          class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"
         >
           <div class="max-w-2xl space-y-2">
             <h2 class="text-heading-1 font-bold text-2xl sm:text-3xl tracking-[-0.015em]">
@@ -158,7 +158,7 @@ const optimizedProducts = await Promise.all(
             href="https://wa.me/6282261018391?text=Halo%20Agungjaya%20Aluminium,%20saya%20ingin%20konsultasi%20model%20custom%20dari%20halaman%20katalog."
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#FBBF24] px-7 py-3 text-[0.9375rem] leading-none font-semibold text-[#172554] transition-colors hover:bg-[#FBBF24]/90 active:bg-[#FBBF24]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] dark:focus-visible:outline-[#FBBF24]"
+            class="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#FBBF24] px-7 py-3 text-[0.9375rem] leading-none font-semibold text-[#172554] transition-colors hover:bg-[#FBBF24]/90 active:bg-[#FBBF24]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554]"
           >
             <span>Konsultasi Desain Custom</span>
           </a>
@@ -171,14 +171,14 @@ const optimizedProducts = await Promise.all(
     id="catalog-modal"
     {...({ closedby: "any" } as Record<string, string>)}
     aria-labelledby="catalog-modal-title"
-    class="m-auto w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-4xl max-h-[92dvh] rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1120] p-0 text-heading-1 shadow-2xl backdrop:bg-slate-950/75 overflow-hidden"
+    class="m-auto w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-4xl max-h-[92dvh] rounded-2xl border border-slate-300 bg-white p-0 text-heading-1 shadow-2xl backdrop:bg-slate-950/75 overflow-hidden"
   >
     <div class="relative grid grid-cols-1 md:grid-cols-12 max-h-[92dvh] overflow-y-auto md:overflow-hidden">
       <button
         type="button"
         id="catalog-modal-close"
         aria-label="Tutup detail produk"
-        class="absolute top-3 right-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#172554] bg-white/95 text-[#172554] shadow-sm transition-colors hover:bg-[#172554] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] dark:border-[#FBBF24] dark:bg-[#0B1120]/95 dark:text-[#FBBF24] dark:hover:bg-[#FBBF24] dark:hover:text-[#172554] dark:focus-visible:outline-[#FBBF24]"
+        class="absolute top-3 right-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#172554] bg-white/95 text-[#172554] shadow-sm transition-colors hover:bg-[#172554] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554]"
       >
         <svg
           class="w-5 h-5"
@@ -195,7 +195,7 @@ const optimizedProducts = await Promise.all(
         </svg>
       </button>
 
-      <div class="md:col-span-7 bg-slate-100 dark:bg-slate-900 flex items-center justify-center p-3 sm:p-5">
+      <div class="md:col-span-7 bg-slate-100 flex items-center justify-center p-3 sm:p-5">
         <img
           id="catalog-modal-img"
           src=""
@@ -211,7 +211,7 @@ const optimizedProducts = await Promise.all(
           <div class="space-y-1.5">
             <p
               id="catalog-modal-meta"
-              class="text-sm font-semibold text-[#172554] dark:text-[#FBBF24]"
+              class="text-sm font-semibold text-[#172554]"
             >
             </p>
             <h2
@@ -232,7 +232,7 @@ const optimizedProducts = await Promise.all(
           <button
             type="button"
             id="catalog-modal-close-text"
-            class="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#172554] bg-white px-5 py-2 text-sm font-semibold text-[#172554] transition-colors hover:bg-[#172554] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] dark:border-[#FBBF24] dark:bg-[#0B1120] dark:text-[#FBBF24] dark:hover:bg-[#FBBF24] dark:hover:text-[#172554] dark:focus-visible:outline-[#FBBF24]"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#172554] bg-white px-5 py-2 text-sm font-semibold text-[#172554] transition-colors hover:bg-[#172554] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554]"
           >
             Tutup
           </button>
@@ -241,7 +241,7 @@ const optimizedProducts = await Promise.all(
             href="https://wa.me/6282261018391"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#FBBF24] px-6 py-3 text-sm font-semibold text-[#172554] transition-colors hover:bg-[#FBBF24]/90 active:bg-[#FBBF24]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] dark:focus-visible:outline-[#FBBF24]"
+            class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#FBBF24] px-6 py-3 text-sm font-semibold text-[#172554] transition-colors hover:bg-[#FBBF24]/90 active:bg-[#FBBF24]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554]"
           >
             Tanya Produk Ini via WhatsApp
           </a>

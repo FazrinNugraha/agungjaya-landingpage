@@ -17,27 +17,7 @@
   --heading-3: 55 65 81;
   --primary-text: 23 37 84;
 
-  color-scheme: light dark;
-}
-
-html:has(> head > meta[name="color-scheme"][content="dark"]) {
-  color-scheme: dark;
-}
-
-html:has(> head > meta[name="color-scheme"][content="light"]) {
   color-scheme: light;
-}
-
-.dark {
-  --color-bg: 3 7 18;
-  --color-box: 17 24 39;
-  --box-border: 243 244 246/0.1;
-  --box-sd: transparent;
-
-  --heading-1: 255 255 255;
-  --heading-2: 243 244 246;
-  --heading-3: 209 213 219;
-  --primary-text: 251 191 36;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -199,10 +179,10 @@ details:not([open])::details-content {
 
 /* Defer off-screen rendering cost strictly below the initial fold */
 #keunggulan,
-#alur,
+#cara-kerja,
 #faq,
 #lokasi,
-#cta,
+#kontak,
 footer {
   content-visibility: auto;
   contain-intrinsic-size: auto none auto 480px;

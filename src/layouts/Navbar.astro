@@ -11,7 +11,7 @@ const navItems = [
     text: "Beranda",
   },
   {
-    href: "/#about",
+    href: "/#tentang-kami",
     text: "Tentang Kami",
   },
   {
@@ -23,7 +23,7 @@ const navItems = [
     text: "FAQ",
   },
   {
-    href: "/#cta",
+    href: "/#kontak",
     text: "Kontak",
   },
 ];
@@ -31,9 +31,9 @@ const navItems = [
 const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 ---
 
-<header class="fixed inset-x-0 top-0 z-50 py-3 lg:py-6 lg:pt-4 lg:pb-0 transition-all duration-300 bg-white dark:bg-slate-900 lg:bg-transparent lg:dark:bg-transparent">
+<header class="fixed inset-x-0 top-0 z-50 py-3 lg:py-6 lg:pt-4 lg:pb-0 transition-all duration-300 bg-white lg:bg-transparent">
   <Container>
-    <nav aria-label="Utama" class="w-full flex justify-between items-center gap-3 sm:gap-6 lg:gap-3 xl:gap-5 relative lg:px-5 xl:px-6 lg:py-3 lg:bg-white/80 lg:dark:bg-slate-900/80 lg:backdrop-blur-xl lg:rounded-[2rem] lg:shadow-[0_8px_30px_rgb(0,0,0,0.04)] lg:dark:shadow-none lg:border lg:border-slate-200/60 lg:dark:border-slate-800/60">
+    <nav aria-label="Utama" class="w-full flex justify-between items-center gap-3 sm:gap-6 lg:gap-3 xl:gap-5 relative lg:px-5 xl:px-6 lg:py-3 lg:bg-white/80 lg:backdrop-blur-xl lg:rounded-[2rem] lg:shadow-[0_8px_30px_rgb(0,0,0,0.04)] lg:border lg:border-slate-200/60">
       <!-- logo -->
       <div class="min-w-0 sm:min-w-max lg:shrink-0 inline-flex relative z-10">
         <a href="/" class="relative flex min-w-0 items-center gap-2 sm:gap-3">
@@ -55,14 +55,14 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
       <div
         data-nav-overlay
         aria-hidden="true"
-        class="fixed inset-0 z-0 hidden bg-white/60 backdrop-blur-xl dark:bg-slate-900/60 lg:!hidden"
+        class="fixed inset-0 z-0 hidden bg-white/60 backdrop-blur-xl lg:!hidden"
       >
       </div>
       <div
         id="primary-navigation"
         data-navbar
         data-nav-open="false"
-        class="absolute inset-x-0 top-full z-10 mt-2 hidden max-h-[calc(100svh-5.5rem)] flex-col overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-slate-900 lg:relative lg:inset-auto lg:top-0 lg:mt-0 lg:flex lg:h-auto lg:max-h-none lg:flex-1 lg:min-w-0 lg:flex-row lg:items-center lg:justify-between lg:gap-x-3 xl:gap-x-4 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:shadow-none lg:dark:bg-transparent"
+        class="absolute inset-x-0 top-full z-10 mt-2 hidden max-h-[calc(100svh-5.5rem)] flex-col overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white shadow-xl lg:relative lg:inset-auto lg:top-0 lg:mt-0 lg:flex lg:h-auto lg:max-h-none lg:flex-1 lg:min-w-0 lg:flex-row lg:items-center lg:justify-between lg:gap-x-3 xl:gap-x-4 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:shadow-none"
       >
         <ul
           class="flex w-full flex-col gap-y-1 border-t border-box-border px-3 pt-3 text-base text-heading-2 lg:w-auto lg:flex-1 lg:flex-row lg:items-center lg:justify-center lg:gap-x-1 xl:gap-x-3 lg:gap-y-0 lg:border-t-0 lg:px-0 lg:pt-0 lg:text-[0.9375rem] xl:text-lg"
@@ -85,54 +85,14 @@ const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
         >
           <BtnLink
             text="Hubungi Kami"
-            href="/#cta"
+            href="/#kontak"
             className="flex w-full justify-center whitespace-nowrap lg:w-max"
             variant="primary"
           />
         </div>
       </div>
 
-      <div class="min-w-max shrink-0 flex items-center gap-x-1 sm:gap-x-3">
-        <button
-          type="button"
-          data-switch-theme
-          aria-label="Aktifkan tema gelap"
-          aria-pressed="false"
-          class="relative z-20 outline-none flex h-11 w-11 items-center justify-center text-heading-2 rounded-xl border border-slate-200/50 dark:border-slate-700/50 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all lg:p-2.5"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="1.5"
-            stroke="currentColor"
-            aria-hidden="true"
-            class="w-6 h-6 dark:flex hidden"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"
-            ></path>
-          </svg>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="1.5"
-            stroke="currentColor"
-            aria-hidden="true"
-            class="w-6 h-6 dark:hidden"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"
-            ></path>
-          </svg>
-
-        </button>
-
+      <div class="min-w-max shrink-0 flex items-center lg:hidden">
         <button
           type="button"
           data-toggle-nav

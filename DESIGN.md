@@ -49,5 +49,5 @@ Self-hosted variable Latin `.woff2` (`/fonts/urbanist-latin.woff2`, weights 100â
 - Media / content cards: `rounded-xl` (`12px`)
 - Hero rectangular CTAs: `rounded-lg` (`8px`)
 - Reference pill CTAs & card overlay pills: `rounded-full`
-- Structural dividers: `1px` `border-slate-200 dark:border-slate-800`
+- Structural dividers: `1px` `border-slate-200`
 - Motion: hover/active transitions + purposeful one-shot scroll counter/reveal; all non-essential motion disabled under `prefers-reduced-motion: reduce`.

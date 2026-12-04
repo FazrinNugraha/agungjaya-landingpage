@@ -10,7 +10,7 @@ const { href, text, isCurrent = false } = Astro.props;
   <a
     href={href}
     aria-current={isCurrent ? "page" : undefined}
-    class="block w-full whitespace-nowrap text-center lg:text-left duration-300 font-medium ease-linear text-slate-700 dark:text-slate-200 hover:text-primary-text hover:bg-slate-100 dark:hover:bg-slate-800 py-2.5 px-4 lg:px-2.5 xl:px-4 rounded-xl transition-all"
+    class="block w-full whitespace-nowrap text-center lg:text-left font-medium text-slate-700 transition-colors duration-200 ease-out hover:bg-[#FBBF24] hover:text-[#172554] active:bg-[#FBBF24]/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] py-2.5 px-4 lg:px-2.5 xl:px-4 rounded-xl"
   >
     {text}
   </a>

@@ -10,8 +10,8 @@ const { href, text, className = "", variant } = Astro.props;
 
 const variantStyles =
   variant === "primary"
-    ? "bg-[#172554] text-white border-transparent hover:bg-[#172554]/90 active:bg-[#172554]/80 dark:bg-[#FBBF24] dark:text-[#172554] dark:hover:bg-[#FBBF24]/90 dark:active:bg-[#FBBF24]/80"
-    : "border-[#172554] text-[#172554] hover:bg-[#172554] hover:text-white dark:border-[#FBBF24] dark:text-[#FBBF24] dark:hover:bg-[#FBBF24] dark:hover:text-[#172554]";
+    ? "bg-[#172554] text-white border-transparent hover:bg-[#172554]/90 active:bg-[#172554]/80"
+    : "border-[#172554] text-[#172554] hover:bg-[#172554] hover:text-white";
 ---
 
 <a

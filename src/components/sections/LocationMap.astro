@@ -13,7 +13,7 @@ const { className = "" } = Astro.props;
 <section id="lokasi" aria-labelledby="location-title" class={`reveal ${className}`.trim()}>
   <Container>
     <div
-      class="relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]"
+      class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white"
     >
       <Image
         src={workshopPreview}
@@ -36,7 +36,7 @@ const { className = "" } = Astro.props;
         class="relative z-10 md:min-h-[440px] lg:min-h-[500px] md:flex md:items-center md:justify-end md:p-8 lg:p-12"
       >
         <div
-          class="w-full md:max-w-md lg:max-w-lg bg-white dark:bg-[#111827] md:rounded-2xl md:border md:border-slate-200/80 md:dark:border-slate-800 md:shadow-lg p-6 sm:p-8 lg:p-10"
+          class="w-full md:max-w-md lg:max-w-lg bg-white md:rounded-2xl md:border md:border-slate-200/80 md:shadow-lg p-6 sm:p-8 lg:p-10"
         >
           <h2
             id="location-title"
@@ -53,7 +53,7 @@ const { className = "" } = Astro.props;
               href="https://www.google.com/maps/search/?api=1&query=Agungjaya+Aluminium+Jl.+Pondok+Bambu+Batas+No.+7+Jakarta+Timur"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#172554] px-8 py-3 text-[0.9375rem] leading-none font-semibold text-white transition-colors hover:bg-[#172554]/90 active:bg-[#172554]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554] dark:bg-[#FBBF24] dark:text-[#172554] dark:hover:bg-[#FBBF24]/90 dark:active:bg-[#FBBF24]/80 dark:focus-visible:outline-[#FBBF24]"
+              class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#172554] px-8 py-3 text-[0.9375rem] leading-none font-semibold text-white transition-colors hover:bg-[#172554]/90 active:bg-[#172554]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554]"
             >
               <svg
                 class="w-4 h-4 shrink-0"

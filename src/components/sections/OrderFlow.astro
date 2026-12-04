@@ -67,14 +67,14 @@ const orderSteps = [
 ---
 
 <section
-  id="alur"
-  aria-labelledby="order-flow-title"
-  class={`bg-[#F8FAFC] dark:bg-[#0B1120] border-y border-slate-200/80 dark:border-slate-800 ${className}`.trim()}
+  id="cara-kerja"
+  aria-labelledby="cara-kerja-title"
+  class={`bg-[#F8FAFC] border-y border-slate-200/80 ${className}`.trim()}
 >
   <Container>
     <div class="max-w-2xl reveal">
       <h2
-        id="order-flow-title"
+        id="cara-kerja-title"
         class="text-[clamp(1.625rem,2.2vw+0.9rem,2.5rem)] leading-[1.18] font-semibold tracking-[-0.015em] text-heading-1"
       >
         Cara Kerja <span class="text-[#FBBF24]">Agungjaya</span>
@@ -91,13 +91,13 @@ const orderSteps = [
         orderSteps.map((step) => (
           <li class={`relative ${step.colClass}`}>
             <div
-              class={`md:h-full flex flex-col overflow-hidden rounded-2xl border bg-white dark:bg-[#111827] ${
+              class={`md:h-full flex flex-col overflow-hidden rounded-2xl border bg-white ${
                 step.isFinal
-                  ? "border-[#FBBF24] dark:border-[#FBBF24]"
-                  : "border-slate-200 dark:border-slate-800"
+                  ? "border-[#FBBF24]"
+                  : "border-slate-200"
               }`}
             >
-              <div class="h-1 w-full bg-slate-100 dark:bg-slate-800">
+              <div class="h-1 w-full bg-slate-100">
                 <span
                   aria-hidden="true"
                   class={`block h-full bg-[#FBBF24] ${step.progressClass}`}
@@ -105,9 +105,9 @@ const orderSteps = [
               </div>
 
               <div class="flex-1 p-6 sm:p-7">
-                <div class="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
                   <span class="inline-flex items-center gap-2">
-                    <span class="text-2xl font-bold leading-none tracking-[-0.02em] tabular-nums text-[#172554] dark:text-[#FBBF24]">
+                    <span class="text-2xl font-bold leading-none tracking-[-0.02em] tabular-nums text-[#172554]">
                       {step.number}
                     </span>
                     <span aria-hidden="true" class="h-2 w-2 rounded-full bg-[#FBBF24]" />
@@ -115,7 +115,7 @@ const orderSteps = [
 
                   {step.icon === "chat" && (
                     <svg
-                      class="w-5 h-5 text-[#172554] dark:text-[#FBBF24] shrink-0"
+                      class="w-5 h-5 text-[#172554] shrink-0"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -129,7 +129,7 @@ const orderSteps = [
                   )}
                   {step.icon === "ruler" && (
                     <svg
-                      class="w-5 h-5 text-[#172554] dark:text-[#FBBF24] shrink-0"
+                      class="w-5 h-5 text-[#172554] shrink-0"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -146,7 +146,7 @@ const orderSteps = [
                   )}
                   {step.icon === "file" && (
                     <svg
-                      class="w-5 h-5 text-[#172554] dark:text-[#FBBF24] shrink-0"
+                      class="w-5 h-5 text-[#172554] shrink-0"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -163,7 +163,7 @@ const orderSteps = [
                   )}
                   {step.icon === "wrench" && (
                     <svg
-                      class="w-5 h-5 text-[#172554] dark:text-[#FBBF24] shrink-0"
+                      class="w-5 h-5 text-[#172554] shrink-0"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -177,7 +177,7 @@ const orderSteps = [
                   )}
                   {step.icon === "check" && (
                     <svg
-                      class="w-5 h-5 text-[#172554] dark:text-[#FBBF24] shrink-0"
+                      class="w-5 h-5 text-[#172554] shrink-0"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -208,7 +208,7 @@ const orderSteps = [
               >
                 <span class="w-[2px] h-4 bg-[#FBBF24]" />
                 <svg
-                  class="w-3.5 h-3.5 -mt-1 text-[#172554] dark:text-[#FBBF24] shrink-0"
+                  class="w-3.5 h-3.5 -mt-1 text-[#172554] shrink-0"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -228,7 +228,7 @@ const orderSteps = [
               >
                 <span class="h-[2px] flex-1 bg-[#FBBF24]" />
                 <svg
-                  class="w-4 h-4 -ml-1.5 text-[#172554] dark:text-[#FBBF24] shrink-0"
+                  class="w-4 h-4 -ml-1.5 text-[#172554] shrink-0"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
