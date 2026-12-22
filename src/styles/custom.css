@@ -53,9 +53,14 @@ h3 {
   text-wrap: balance;
 }
 
-:focus-visible {
-  outline: 2px solid rgb(var(--primary-text)) !important;
-  outline-offset: 3px !important;
+:where(:focus-visible) {
+  outline: 2px solid rgb(var(--primary-text));
+  outline-offset: 3px;
+}
+
+#contact-form :focus-visible {
+  outline: 2px solid #FBBF24;
+  outline-offset: 3px;
 }
 
 [data-toggle-nav][data-open-nav="true"] #line1 {
