@@ -9,12 +9,12 @@ export function buildWaUrl(text: string): string {
 export const translations = {
   id: {
     seo: {
-      homeTitle: "Agungjaya Aluminium | Spesialis Aluminium & Kaca",
+      homeTitle: "Jasa Pasang Aluminium Jakarta Timur | Agungjaya Aluminium",
       homeDescription:
-        "Spesialis kusen, pintu, jendela, partisi kaca & kitchen set aluminium di Jakarta Timur. Rapi, presisi, melayani Jabodetabek.",
-      catalogTitle: "Katalog Portofolio",
+        "Jasa pembuatan dan pemasangan kusen, pintu, jendela, partisi kaca, dan kitchen set aluminium di Jakarta Timur. Melayani Jakarta dan Jabodetabek.",
+      catalogTitle: "Katalog Produk Aluminium dan Kaca",
       catalogDescription:
-        "Galeri pemasangan pintu lipat, pintu sliding, partisi kaca, dan kitchen set aluminium Agungjaya Aluminium di Jakarta Timur & Jabodetabek.",
+        "Lihat contoh pemasangan pintu lipat, pintu sliding, jendela, partisi kaca, dan kitchen set aluminium Agungjaya di Jakarta Timur dan Jabodetabek.",
       ogAlt: "Produk aluminium Agungjaya",
       inLanguage: "id-ID",
       ogLocale: "id_ID",
@@ -30,6 +30,7 @@ export const translations = {
       brandAlt: "Logo Agungjaya Aluminium",
       home: "Beranda",
       about: "Tentang Kami",
+      services: "Layanan",
       catalog: "Katalog",
       faq: "FAQ",
       contact: "Kontak",
@@ -48,15 +49,16 @@ export const translations = {
             { label: "Tentang Kami", path: "", hash: "tentang-kami" },
             { label: "Keunggulan", path: "", hash: "keunggulan" },
             { label: "Cara Kerja", path: "", hash: "cara-kerja" },
+            { label: "Layanan Aluminium", path: "layanan", hash: "" },
             { label: "Katalog", path: "katalog", hash: "" },
           ],
         },
         {
           title: "Bantuan",
           links: [
-            { label: "Lokasi Workshop", path: "", hash: "lokasi" },
+            { label: "Lokasi Workshop", path: "kontak", hash: "lokasi" },
             { label: "FAQ", path: "", hash: "faq" },
-            { label: "Hubungi Kami", path: "", hash: "kontak" },
+            { label: "Hubungi Kami", path: "kontak", hash: "" },
             { label: "Kembali ke atas", path: "", hash: "#top-only" },
           ],
         },
@@ -88,9 +90,9 @@ export const translations = {
       imageAlt:
         "Bengkel Agungjaya Aluminium di Pondok Bambu, Jakarta Timur, tempat perakitan kusen dan pintu aluminium",
       title:
-        "Agungjaya Menghadirkan Solusi Aluminium dan Kaca Presisi untuk Hunian Impian Anda",
+        "Jasa Pemasangan Aluminium dan Kaca di Jakarta Timur",
       subtitle:
-        "Wujudkan kusen, pintu, jendela, dan partisi impian bersama tim Agungjaya sekarang!",
+        "Agungjaya membuat dan memasang kusen, pintu, jendela, partisi kaca, dan kitchen set aluminium custom. Melayani Jakarta dan Jabodetabek.",
       primaryCta: "Mulai Konsultasi",
       waText:
         "Halo Agungjaya Aluminium, saya ingin konsultasi mengenai pembuatan dan pemasangan produk aluminium dan kaca.",
@@ -110,27 +112,27 @@ export const translations = {
       ],
     },
     industries: {
-      headingLead: "Setiap ",
-      headingHighlight: "Pengerjaan Menyesuaikan Ruang",
-      headingTail: " dan Kebutuhan Anda",
+      headingLead: "Layanan ",
+      headingHighlight: "Aluminium dan Kaca",
+      headingTail: " Sesuai Kebutuhan Ruang Anda",
       subtitle:
-        "Bersama tim profesional dan berpengalaman, Agungjaya memastikan setiap kusen, pintu, dan partisi aluminium memiliki ukuran serta karakter yang sesuai dengan ruang Anda. Setiap detail dikerjakan dengan teliti, menghasilkan hunian yang rapi dan kokoh bertahun-tahun.",
+        "Kami mengerjakan kusen, pintu geser, pintu lipat, jendela, partisi kaca, dan kitchen set sesuai ukuran serta kebutuhan rumah atau ruang usaha Anda.",
       cardAriaPrefix: "Lihat contoh ",
       cta: "Lihat Katalog Produk",
       cards: [
         {
           id: "pintu-sliding",
-          title: "Pintu Sliding",
+          title: "Pintu Sliding Aluminium",
           alt: "Pintu Sliding aluminium 4 daun putih karya Agungjaya Aluminium",
         },
         {
           id: "kitchen-set",
-          title: "Kitchen Set",
+          title: "Kitchen Set Aluminium",
           alt: "Kitchen Set aluminium hitam glossy karya Agungjaya Aluminium",
         },
         {
           id: "pintu-lipat",
-          title: "Pintu Lipat",
+          title: "Pintu Lipat Aluminium",
           alt: "Pintu Lipat aluminium hitam matte karya Agungjaya Aluminium",
         },
         {
@@ -144,7 +146,7 @@ export const translations = {
       headingLead: "Partner Terpercaya untuk ",
       headingHighlight: "Aluminium & Kaca",
       subtitle:
-        "Agungjaya Aluminium di Jakarta Timur melayani pembuatan dan pemasangan kusen, pintu, jendela, hingga partisi kaca dengan hasil rapi dan struktur kokoh.",
+        "Agungjaya Aluminium berbasis di Pondok Bambu, Jakarta Timur. Dengan pengalaman lebih dari 20 tahun, kami menangani pembuatan dan pemasangan aluminium untuk rumah, ruko, dan ruang usaha di Jakarta dan Jabodetabek.",
       pillars: [
         {
           id: "quality",
@@ -249,7 +251,7 @@ export const translations = {
     catalog: {
       backHome: "Kembali ke Beranda",
       headingLead: "Katalog ",
-      headingHighlight: "Portofolio",
+      headingHighlight: "Produk Aluminium dan Kaca",
       subtitle:
         "Koleksi hasil pengerjaan kusen, pintu, jendela, partisi kaca, dan kitchen set aluminium untuk hunian maupun ruang usaha di Jabodetabek.",
       photoSoon: "Foto segera hadir",
@@ -269,10 +271,10 @@ export const translations = {
   },
   en: {
     seo: {
-      homeTitle: "Agungjaya Aluminium | Aluminium & Glass Specialists",
+      homeTitle: "Aluminium Installation East Jakarta | Agungjaya Aluminium",
       homeDescription:
-        "Custom aluminium frames, doors, windows, glass partitions & kitchen sets in East Jakarta. Neat, precise, serving Jabodetabek.",
-      catalogTitle: "Portfolio Catalog",
+        "Custom aluminium frames, doors, windows, glass partitions and kitchen sets. Fabrication and installation in East Jakarta and Greater Jakarta.",
+      catalogTitle: "Aluminium and Glass Product Catalog",
       catalogDescription:
         "Gallery of custom bi-fold doors, sliding doors, glass partitions, and aluminium kitchen sets by Agungjaya Aluminium across Jakarta & Jabodetabek.",
       ogAlt: "Agungjaya Aluminium products",
@@ -290,6 +292,7 @@ export const translations = {
       brandAlt: "Agungjaya Aluminium Logo",
       home: "Home",
       about: "About Us",
+      services: "Services",
       catalog: "Catalog",
       faq: "FAQ",
       contact: "Contact",
@@ -308,15 +311,16 @@ export const translations = {
             { label: "About Us", path: "", hash: "tentang-kami" },
             { label: "Why Choose Us", path: "", hash: "keunggulan" },
             { label: "How It Works", path: "", hash: "cara-kerja" },
+            { label: "Aluminium Services", path: "layanan", hash: "" },
             { label: "Catalog", path: "katalog", hash: "" },
           ],
         },
         {
           title: "Support",
           links: [
-            { label: "Workshop Location", path: "", hash: "lokasi" },
+            { label: "Workshop Location", path: "kontak", hash: "lokasi" },
             { label: "FAQ", path: "", hash: "faq" },
-            { label: "Contact Us", path: "", hash: "kontak" },
+            { label: "Contact Us", path: "kontak", hash: "" },
             { label: "Back to top", path: "", hash: "#top-only" },
           ],
         },
@@ -348,9 +352,9 @@ export const translations = {
       imageAlt:
         "Agungjaya Aluminium workshop in Pondok Bambu, East Jakarta, assembling custom aluminium frames and doors",
       title:
-        "Agungjaya Delivers Precision Aluminium and Glass Solutions for Your Dream Home",
+        "Aluminium and Glass Installation in East Jakarta",
       subtitle:
-        "Build custom frames, doors, windows, and glass partitions with the Agungjaya team today.",
+        "Agungjaya fabricates and installs custom frames, doors, windows, glass partitions and aluminium kitchen sets across Greater Jakarta.",
       primaryCta: "Start Consultation",
       waText:
         "Hello Agungjaya Aluminium, I would like to consult about fabricating and installing aluminium and glass products.",
@@ -370,27 +374,27 @@ export const translations = {
       ],
     },
     industries: {
-      headingLead: "Every ",
-      headingHighlight: "Build Fits Your Space",
-      headingTail: " and Requirements",
+      headingLead: "Custom ",
+      headingHighlight: "Aluminium and Glass Services",
+      headingTail: " for Your Space",
       subtitle:
-        "With an experienced fabrication team, Agungjaya ensures every aluminium frame, door, and partition matches your exact dimensions and interior style. Every detail is crafted carefully for a neat, durable finish that lasts for years.",
+        "We fabricate custom frames, sliding and folding doors, windows, glass partitions and kitchen sets for your home or commercial space.",
       cardAriaPrefix: "View examples of ",
       cta: "View Product Catalog",
       cards: [
         {
           id: "pintu-sliding",
-          title: "Sliding Doors",
+          title: "Aluminium Sliding Doors",
           alt: "4-panel white aluminium sliding door by Agungjaya Aluminium",
         },
         {
           id: "kitchen-set",
-          title: "Kitchen Sets",
+          title: "Aluminium Kitchen Sets",
           alt: "Glossy black aluminium kitchen set by Agungjaya Aluminium",
         },
         {
           id: "pintu-lipat",
-          title: "Bi-Fold Doors",
+          title: "Aluminium Bi-Fold Doors",
           alt: "Matte black aluminium bi-fold door by Agungjaya Aluminium",
         },
         {
@@ -404,7 +408,7 @@ export const translations = {
       headingLead: "Your Trusted Partner for ",
       headingHighlight: "Aluminium & Glass",
       subtitle:
-        "Agungjaya Aluminium in East Jakarta fabricates and installs frames, doors, windows, and glass partitions with neat craftsmanship and durable structures.",
+        "Based in Pondok Bambu, East Jakarta, Agungjaya Aluminium brings over 20 years of experience in fabrication and installation for homes, shop houses and commercial spaces across Greater Jakarta.",
       pillars: [
         {
           id: "quality",
@@ -508,8 +512,8 @@ export const translations = {
     },
     catalog: {
       backHome: "Back to Home",
-      headingLead: "Portfolio ",
-      headingHighlight: "Catalog",
+      headingLead: "Aluminium and Glass ",
+      headingHighlight: "Product Catalog",
       subtitle:
         "Completed custom aluminium frames, doors, windows, glass partitions, and kitchen sets for homes and commercial spaces across Jabodetabek.",
       photoSoon: "Photo coming soon",

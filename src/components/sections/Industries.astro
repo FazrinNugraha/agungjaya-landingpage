@@ -17,6 +17,12 @@ const lang = normalizeLocale(Astro.props.lang ?? Astro.currentLocale);
 const t = getDictionary(lang);
 const { className = "" } = Astro.props;
 const catalogHref = getLocalizedHref(lang, "katalog");
+const serviceByCard = {
+  "pintu-sliding": "pintu-aluminium",
+  "pintu-lipat": "pintu-lipat-aluminium",
+  "kitchen-set": "kitchen-set-aluminium",
+  "partisi-kaca": "partisi-kaca",
+} as const;
 
 const cardMedia = {
   "pintu-sliding": {
@@ -48,7 +54,7 @@ const cardMedia = {
 const models = t.industries.cards.map((card) => ({
   ...card,
   ...cardMedia[card.id],
-  href: catalogHref,
+  href: getLocalizedHref(lang, `layanan/${serviceByCard[card.id]}`),
 }));
 ---
 
@@ -59,7 +65,7 @@ const models = t.industries.cards.map((card) => ({
         id="layanan-title"
         class="text-[clamp(1.625rem,2.2vw+0.9rem,2.5rem)] leading-[1.18] font-semibold tracking-[-0.015em] text-heading-1"
       >
-        {t.industries.headingLead}<span class="text-[#FBBF24] font-semibold">{t.industries.headingHighlight}</span>{t.industries.headingTail}
+        {t.industries.headingLead}<span class="text-[#936000] font-semibold">{t.industries.headingHighlight}</span>{t.industries.headingTail}
       </h2>
       <p class="mt-3 sm:mt-4 max-w-2xl text-base lg:text-lg leading-relaxed text-heading-3">
         {t.industries.subtitle}
@@ -80,6 +86,8 @@ const models = t.industries.cards.map((card) => ({
               src={item.image}
               alt={item.alt}
               width={item.width}
+              widths={[320, 480, 640, 900]}
+              sizes="(max-width: 383px) 78vw, (max-width: 1023px) 300px, (max-width: 1279px) 23vw, 285px"
               height={item.height}
               format="webp"
               quality={78}
