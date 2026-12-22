@@ -1,7 +1,7 @@
 ---
 import Container from "../shared/Container.astro";
-import { buildWaUrl, getDictionary } from "../../i18n/translations";
-import { normalizeLocale, type Locale } from "../../i18n/utils";
+import { getDictionary } from "../../i18n/translations";
+import { getLocalizedHref, normalizeLocale, type Locale } from "../../i18n/utils";
 
 export interface Props {
   className?: string;
@@ -11,7 +11,7 @@ export interface Props {
 const lang = normalizeLocale(Astro.props.lang ?? Astro.currentLocale);
 const t = getDictionary(lang);
 const { className = "" } = Astro.props;
-const waHref = buildWaUrl(t.cta.waText);
+const contactHref = getLocalizedHref(lang, "kontak");
 
 const socialLinks = [
   {
@@ -54,9 +54,7 @@ const socialLinks = [
 
       <div class="mt-9 sm:mt-10 flex flex-wrap items-center justify-center gap-3">
         <a
-          href={waHref}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={contactHref}
           class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#172554] px-7 py-3.5 text-[0.9375rem] leading-none font-semibold text-white transition-colors hover:bg-[#172554]/90 active:bg-[#172554]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554]"
         >
           {t.cta.buttonLabel}
