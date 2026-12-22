@@ -13,7 +13,6 @@ export function getLocalizedHref(locale: Locale, path = "", hash = ""): string {
 }
 
 export function getSwitchLocaleHref(currentPath: string, targetLocale: Locale): string {
-  const normalizedPath = currentPath.replace(/\/+$/, "") || "/";
-  const isCatalog = normalizedPath === "/katalog" || normalizedPath === "/en/katalog";
-  return getLocalizedHref(targetLocale, isCatalog ? "katalog" : "");
+  const path = currentPath.replace(/^\/en(?=\/|$)/, "").replace(/^\/+|\/+$/g, "");
+  return getLocalizedHref(targetLocale, path);
 }
