@@ -161,7 +161,7 @@ const rawProducts: Array<{
     id: {
       title: "Pintu Lipat Aluminium",
       description:
-        "Solusi hemat ruang yang bisa terbuka lebar sepenuhnya. Frame aluminium hitam dengan jaring bermotif memberikan tampilan industrial-modern yang kini sangat diminati.",
+        "Pintu lipat dengan rangka aluminium hitam matte dan panel bermotif. Daun pintu melipat untuk membuka akses yang lebar, cocok untuk penghubung ruang atau teras.",
       categoryLabel: "Pintu Lipat",
       finish: "Hitam Matte",
     },
@@ -177,16 +177,16 @@ const rawProducts: Array<{
     category: "jendela",
     image: "jendela-jungkit.webp",
     id: {
-      title: "Jendela Jungkit / Awning",
+      title: "Jendela Aluminium Jungkit / Awning",
       description:
-        "Buka ke atas saat hujan sekalipun tanpa risiko air masuk. Desain grid klasik dua panel memberikan nuansa arsitektur Eropa yang timeless pada fasad rumah Anda.",
+        "Jendela aluminium dua panel dengan sistem bukaan jungkit dan ornamen grid hitam. Model ini dapat membantu ventilasi sambil menahan sebagian tampias hujan.",
       categoryLabel: "Jendela & Pintu",
       finish: "Hitam Matte",
     },
     en: {
-      title: "Awning Window",
+      title: "Aluminium Awning Window",
       description:
-        "Opens outward from the bottom so fresh air circulates even during rain without water getting in. Twin-panel grid framing brings a timeless architectural character.",
+        "A two-panel aluminium awning window with decorative black grid framing. The outward-opening design allows ventilation and can help shelter the opening from light rain.",
       categoryLabel: "Windows & Doors",
       finish: "Matte Black",
     },
@@ -195,9 +195,9 @@ const rawProducts: Array<{
     category: "pintu-sliding",
     image: "sliding-swing-2pintu.webp",
     id: {
-      title: "Sliding Swing 1 Daun",
+      title: "Pintu Aluminium Sliding Swing 1 Daun",
       description:
-        "Pintu yang bisa digeser sekaligus dibuka ayun, dua fungsi dalam satu produk. Kaca motif grid putih menghadirkan keeleganan klasik yang cocok untuk interior rumah modern.",
+        "Pintu aluminium satu daun dengan sistem geser dan ayun. Kaca motif grid pada rangka putih powder coat melengkapi desain interior rumah.",
       categoryLabel: "Pintu Sliding",
       finish: "Putih Powder Coat",
     },
@@ -215,14 +215,14 @@ const rawProducts: Array<{
     id: {
       title: "Kitchen Set Aluminium",
       description:
-        "Lupakan rayap dan cat mengelupas. Kabinet aluminium hitam glossy ini tidak butuh perawatan khusus, cukup lap, selalu tampak baru seperti hari pertama dipasang.",
+        "Kabinet kitchen set aluminium dengan finishing hitam glossy. Ukuran dan tata letak kabinet dapat disesuaikan dengan dapur, serta permukaannya mudah dibersihkan.",
       categoryLabel: "Kitchen Set",
       finish: "Hitam Glossy",
     },
     en: {
       title: "Aluminium Kitchen Set",
       description:
-        "Forget termites, moisture damage, and peeling paint. Glossy black aluminium cabinetry cleans with a quick wipe and stays sharp like day one.",
+        "Glossy black aluminium kitchen cabinets with easy-to-clean surfaces. Cabinet dimensions and layout can be customized to the kitchen.",
       categoryLabel: "Kitchen Sets",
       finish: "Glossy Black",
     },
@@ -231,16 +231,16 @@ const rawProducts: Array<{
     category: "kitchen-set",
     image: "pintu-bawah-tangga.webp",
     id: {
-      title: "Lemari Bawah Tangga Custom",
+      title: "Lemari Aluminium Bawah Tangga Custom",
       description:
-        "Area segitiga di bawah tangga yang biasanya dibiarkan kosong kini disulap menjadi lemari penyimpanan penuh. Dibuat custom sesuai dimensi ruangan Anda, tidak ada satu ruang pun terbuang.",
+        "Lemari penyimpanan aluminium yang dibuat mengikuti bentuk dan dimensi area bawah tangga. Desain custom membantu memanfaatkan ruang penyimpanan yang tersedia.",
       categoryLabel: "Kitchen Set",
       finish: "Custom Finish",
     },
     en: {
       title: "Custom Under-Stair Cabinet",
       description:
-        "Transforms unused under-stair space into neatly enclosed aluminium storage. Custom-built to your exact room geometry so zero space goes to waste.",
+        "Enclosed aluminium storage customized to the dimensions and shape of an under-stair space.",
       categoryLabel: "Kitchen Sets",
       finish: "Custom Finish",
     },
@@ -249,7 +249,7 @@ const rawProducts: Array<{
     category: "pintu-sliding",
     image: "sliding-door-ornamen.webp",
     id: {
-      title: "Sliding Door 4 Daun Ornamen",
+      title: "Pintu Sliding Aluminium 4 Daun Ornamen",
       description:
         "Empat panel pintu geser berjejer rapi dengan motif grid putih, sehingga saat dibuka sepenuhnya, teras dan ruang tamu menyatu menjadi satu area yang lapang dan penuh cahaya.",
       categoryLabel: "Pintu Sliding",
@@ -267,7 +267,7 @@ const rawProducts: Array<{
     category: "pintu-sliding",
     image: "sliding-swing-4pintu.webp",
     id: {
-      title: "Sliding Swing 4 Daun",
+      title: "Pintu Aluminium Sliding Swing 4 Daun",
       description:
         "Sistem empat daun yang bisa digeser dan dibuka lebar penuh, dilengkapi bovenlight di atasnya agar cahaya masuk dari dua arah. Pilihan premium untuk ruang yang butuh fleksibilitas tinggi.",
       categoryLabel: "Pintu Sliding",
@@ -285,9 +285,9 @@ const rawProducts: Array<{
     category: "jendela",
     image: "pintu-jendela.webp",
     id: {
-      title: "Pintu & Jendela Kombinasi",
+      title: "Kusen Aluminium Pintu & Jendela Kombinasi",
       description:
-        "Satu frame, dua fungsi: jendela lebar kaca bening untuk pemandangan terbuka, pintu kaca buram di sisi untuk privasi. Finishing hitam matte memberi kesan arsitektur kontemporer yang kuat.",
+        "Kusen aluminium hitam matte yang menggabungkan jendela kaca bening lebar dan pintu kaca buram dalam satu rangka. Cocok untuk bukaan yang membutuhkan cahaya serta privasi.",
       categoryLabel: "Jendela & Pintu",
       finish: "Hitam Matte",
     },
@@ -303,16 +303,16 @@ const rawProducts: Array<{
     category: "pintu-sliding",
     image: "pintu-jendelasliding.webp",
     id: {
-      title: "Pintu & Jendela Sliding",
+      title: "Pintu & Jendela Sliding Aluminium",
       description:
-        "Tiga panel besar yang bergeser senyap, menjadikan setiap panel kaca motif grid hitam seolah lukisan bingkai hitam di dinding putih. Cocok untuk ruang yang ingin tampil artistik.",
+        "Pintu dan jendela geser tiga panel dengan motif grid hitam dan kaca lebar. Model ini cocok untuk penghubung ruang yang membutuhkan cahaya dan bukaan geser.",
       categoryLabel: "Pintu Sliding",
       finish: "Hitam Matte",
     },
     en: {
       title: "Sliding Door & Window Set",
       description:
-        "Three large smooth-gliding panels framed in bold black grid lines against bright walls, balancing acoustic separation with clean modern styling.",
+        "Three large sliding glass panels with black grid framing, suitable for connecting rooms while maintaining natural light.",
       categoryLabel: "Sliding Doors",
       finish: "Matte Black",
     },
@@ -341,7 +341,7 @@ const rawProducts: Array<{
     id: {
       title: "Pintu Sliding Kaca Buram",
       description:
-        "Tiga panel kaca buram putih yang bergeser di rel atas: ketika ditutup memberi privasi penuh, ketika dibuka ruangan menyatu dengan sempurna. Ideal sebagai sekat antara ruang tamu dan ruang makan.",
+        "Partisi tiga panel kaca buram dengan sistem geser pada rel atas. Model ini membantu menjaga privasi dan memungkinkan bukaan antara ruang tamu dan ruang makan.",
       categoryLabel: "Partisi Kaca",
       finish: "Kaca Buram & Rel Atas",
     },
@@ -359,14 +359,14 @@ const rawProducts: Array<{
     id: {
       title: "Pintu Utama Solid Aluminium",
       description:
-        "Kesan pertama yang kuat dimulai dari sini. Panel datar hitam solid tanpa ornamen berlebihan justru menampilkan karakter rumah yang percaya diri: kokoh, tegas, dan bebas perawatan.",
+        "Pintu utama aluminium dengan panel solid datar dan finishing hitam matte. Model minimalis dapat disesuaikan dengan ukuran bukaan pintu rumah.",
       categoryLabel: "Jendela & Pintu",
       finish: "Hitam Matte Solid",
     },
     en: {
       title: "Solid Aluminium Main Door",
       description:
-        "Make a strong first impression with a flush matte black aluminium door leaf: minimalist, rigid, weather-resistant, and maintenance-free.",
+        "A minimalist solid aluminium main door with a flat panel and matte black finish. Dimensions can be matched to the entrance opening.",
       categoryLabel: "Windows & Doors",
       finish: "Solid Matte Black",
     },
@@ -393,7 +393,7 @@ const rawProducts: Array<{
     category: "jendela",
     image: "jendela-swing-ornamen.webp",
     id: {
-      title: "Jendela Swing 3 Daun",
+      title: "Jendela Aluminium Swing 3 Daun",
       description:
         "Tiga daun jendela yang terbuka penuh ke kiri dan kanan. Di pagi hari hamparan cahaya dan angin segar langsung membanjiri ruangan. Motif grid menambah dimensi visual pada tampilan fasad.",
       categoryLabel: "Jendela & Pintu",
@@ -413,14 +413,14 @@ const rawProducts: Array<{
     id: {
       title: "Pintu Expanda / Kasa",
       description:
-        "Angin segar boleh masuk, nyamuk tidak. Jaring bermotif bunga pada frame putih ini bukan sekadar pelindung, tampilannya jauh lebih menarik dari pintu kasa konvensional biasa.",
+        "Pintu kasa Expanda dengan rangka aluminium putih dan jaring bermotif bunga. Membantu ventilasi sambil mengurangi masuknya serangga.",
       categoryLabel: "Jendela & Pintu",
       finish: "Putih Powder Coat",
     },
     en: {
       title: "Security Screen Door",
       description:
-        "Let fresh air circulate while keeping insects out. Powder-coated white framing paired with decorative protective mesh outperforms standard screen doors.",
+        "An aluminium screen door with white powder-coated framing and decorative mesh, designed to allow ventilation while helping keep insects out.",
       categoryLabel: "Windows & Doors",
       finish: "White Powder Coat",
     },
@@ -429,7 +429,7 @@ const rawProducts: Array<{
     category: "pintu-sliding",
     image: "sliding-2pintu.webp",
     id: {
-      title: "Sliding Door 2 Daun Coklat",
+      title: "Pintu Sliding Aluminium 2 Daun Coklat",
       description:
         "Frame coklat tembaga yang hangat bertemu kaca bening full tinggi, kombinasi yang tak terduga namun sangat serasi. Membuat ruang terasa lebih tinggi dan bernilai saat sorotan lampu menyentuh permukaannya.",
       categoryLabel: "Pintu Sliding",
@@ -453,8 +453,14 @@ export function getProductCategories(locale: Locale): ReadonlyArray<ProductCateg
   return productCategoriesByLocale[locale];
 }
 
-export function getProducts(locale: Locale): Array<ProductItem> {
-  return rawProducts.map((product) => ({
+export function getProducts(locale: Locale, imageFiles?: readonly string[]): Array<ProductItem> {
+  const selectedProducts = imageFiles
+    ? imageFiles.flatMap((imageFile) => {
+        const product = rawProducts.find((item) => item.image === imageFile);
+        return product ? [product] : [];
+      })
+    : rawProducts;
+  return selectedProducts.map((product) => ({
     ...product[locale],
     category: product.category,
     image: resolveProductImage(product.image),
