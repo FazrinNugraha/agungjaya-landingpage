@@ -9,6 +9,7 @@ import {
 } from "../utils/heroImages";
 import { buildWaUrl, getDictionary } from "../i18n/translations";
 import {
+  getLocalizedHref,
   getSwitchLocaleHref,
   normalizeLocale,
   type Locale,
@@ -111,9 +112,35 @@ const structuredData = {
       inLanguage: t.seo.inLanguage,
       isPartOf: { "@id": `${site.href}#website` },
       about: { "@id": `${site.href}#localbusiness` },
-      ...(serviceName ? { mainEntity: { "@id": `${canonicalURL}#service` } } : {}),
+      ...(serviceName ? {
+        mainEntity: { "@id": `${canonicalURL}#service` },
+        breadcrumb: { "@id": `${canonicalURL}#breadcrumb` },
+      } : {}),
     },
     ...(serviceName ? [{
+      "@type": "BreadcrumbList",
+      "@id": `${canonicalURL}#breadcrumb`,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: t.nav.home,
+          item: new URL(getLocalizedHref(lang), site).href,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: t.nav.services,
+          item: new URL(getLocalizedHref(lang, "layanan"), site).href,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: serviceName,
+          item: canonicalURL,
+        },
+      ],
+    }, {
       "@type": "Service",
       "@id": `${canonicalURL}#service`,
       name: serviceName,
