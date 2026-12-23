@@ -1,4 +1,5 @@
 import type { Locale } from "./utils";
+import { mapsHref } from "../utils/workshop";
 
 const WA_NUMBER = "6282261018391";
 
@@ -71,7 +72,7 @@ export const translations = {
         },
         {
           label: "Peta Google Maps",
-          href: "https://www.google.com/maps/search/?api=1&query=Agungjaya+Aluminium+Jl.+Pondok+Bambu+Batas+No.+7+Jakarta+Timur",
+          href: mapsHref,
         },
         {
           label: "Instagram",
@@ -333,7 +334,7 @@ export const translations = {
         },
         {
           label: "Google Maps",
-          href: "https://www.google.com/maps/search/?api=1&query=Agungjaya+Aluminium+Jl.+Pondok+Bambu+Batas+No.+7+Jakarta+Timur",
+          href: mapsHref,
         },
         {
           label: "Instagram",

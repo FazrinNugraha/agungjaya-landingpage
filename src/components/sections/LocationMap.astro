@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import Container from "../shared/Container.astro";
 import workshopPreview from "../../assets/images/workshop-kitchen.webp";
 import { getDictionary } from "../../i18n/translations";
+import { mapsHref } from "../../utils/workshop";
 import { normalizeLocale, type Locale } from "../../i18n/utils";
 
 export interface Props {
@@ -55,7 +56,7 @@ const { className = "" } = Astro.props;
 
           <div class="mt-6">
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Agungjaya+Aluminium+Jl.+Pondok+Bambu+Batas+No.+7+Jakarta+Timur"
+              href={mapsHref}
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#172554] px-8 py-3 text-[0.9375rem] leading-none font-semibold text-white transition-colors hover:bg-[#172554]/90 active:bg-[#172554]/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554]"

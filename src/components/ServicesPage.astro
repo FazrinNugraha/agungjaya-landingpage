@@ -35,7 +35,7 @@ const copy = lang === "id" ? {
 };
 ---
 
-<Layout title={copy.title} description={copy.description} lang={lang} pageType="CollectionPage">
+<Layout title={copy.title} description={copy.description} lang={lang} pageType="CollectionPage" services={services}>
   <main id="main-content" tabindex="-1" class="pt-5 sm:pt-10 lg:pt-36 pb-10 sm:pb-14 lg:pb-16 focus:outline-none">
     <Container>
       <a href={getLocalizedHref(lang)} class="mb-2 sm:mb-3 inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-sm font-semibold text-[#172554] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554]">

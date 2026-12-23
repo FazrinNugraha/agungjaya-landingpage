@@ -1,6 +1,7 @@
 ---
 import Navbar from "./Navbar.astro";
 import Footer from "./Footer.astro";
+import { mapsHref, workshopLocation } from "../utils/workshop";
 import { getImage } from "astro:assets";
 import fotoHeroOg from "../assets/images/fotohero-square.jpeg";
 import {
@@ -24,6 +25,7 @@ export interface Props {
   lang?: Locale;
   pageType?: "WebPage" | "ContactPage" | "CollectionPage";
   serviceName?: string;
+  services?: ReadonlyArray<{ name: string; slug: string }>;
 }
 
 const lang = normalizeLocale(Astro.props.lang ?? Astro.currentLocale);
@@ -36,6 +38,7 @@ const {
   preloadHero = false,
   pageType = "WebPage",
   serviceName,
+  services,
 } = Astro.props;
 const heroDesktop = preloadHero ? await getHeroDesktopImage() : null;
 const heroMobile = preloadHero ? await getHeroMobileImage() : null;
@@ -75,7 +78,7 @@ const structuredData = {
       inLanguage: ["id-ID", "en"],
     },
     {
-      "@type": "LocalBusiness",
+      "@type": "HomeAndConstructionBusiness",
       "@id": `${site.href}#localbusiness`,
       name: "Agungjaya Aluminium",
       description: t.seo.homeDescription,
@@ -84,7 +87,20 @@ const structuredData = {
       logo: new URL("/logo-icon.png", site).href,
       telephone: "+62-822-6101-8391",
       areaServed: ["Jakarta Timur", "DKI Jakarta", "Jabodetabek"],
-      hasMap: "https://www.google.com/maps/search/?api=1&query=Agungjaya+Aluminium+Jl.+Pondok+Bambu+Batas+No.+7+Jakarta+Timur",
+      hasMap: mapsHref,
+      geo: { "@type": "GeoCoordinates", ...workshopLocation },
+      hasOfferCatalog: services && {
+        "@type": "OfferCatalog",
+        name: t.nav.services,
+        url: canonicalURL,
+        itemListElement: services.map(({ name, slug }) => {
+          const url = new URL(getLocalizedHref(lang, `layanan/${slug}`), site).href;
+          return {
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", "@id": `${url}#service`, name, url },
+          };
+        }),
+      },
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
         dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -93,12 +109,14 @@ const structuredData = {
       },
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Jl. Pondok Bambu Batas No. 7, Pondok Bambu",
+        streetAddress: "Jl. Pondok Bambu Batas No. 7, Pondok Bambu, Duren Sawit",
+        postalCode: "13430",
         addressLocality: "Jakarta Timur",
         addressRegion: "DKI Jakarta",
         addressCountry: "ID",
       },
       sameAs: [
+        "https://share.google/TFrw7lVCdDUP40sDv",
         "https://www.instagram.com/agungjaya_aluminiumm",
         "https://www.tiktok.com/@agungjaya_aluminium",
       ],
