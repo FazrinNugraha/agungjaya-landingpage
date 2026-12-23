@@ -13,26 +13,6 @@ const t = getDictionary(lang);
 const { className = "" } = Astro.props;
 const contactHref = getLocalizedHref(lang, "kontak");
 
-const socialLinks = [
-  {
-    name: "Instagram",
-    href: "https://www.instagram.com/agungjaya_aluminiumm?igsh=MWJ0NHhpenRtNXJ0",
-    ariaLabel:
-      lang === "en"
-        ? "Visit Agungjaya Aluminium Instagram"
-        : "Kunjungi Instagram Agungjaya Aluminium",
-    icon: "instagram",
-  },
-  {
-    name: "TikTok",
-    href: "https://www.tiktok.com/@agungjaya_aluminium",
-    ariaLabel:
-      lang === "en"
-        ? "Visit Agungjaya Aluminium TikTok"
-        : "Kunjungi TikTok Agungjaya Aluminium",
-    icon: "tiktok",
-  },
-] as const;
 ---
 
 <section
@@ -59,49 +39,29 @@ const socialLinks = [
         >
           {t.cta.buttonLabel}
         </a>
-        {
-          socialLinks.map((social) => (
-            <a
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={social.ariaLabel}
-              class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#172554] bg-white px-6 py-3 text-[0.9375rem] leading-none font-semibold text-[#172554] transition-colors hover:bg-[#172554] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554]"
-            >
-              {social.icon === "instagram" && (
-                <svg
-                  class="w-4 h-4 shrink-0"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                </svg>
-              )}
-              {social.icon === "tiktok" && (
-                <svg
-                  class="w-4 h-4 shrink-0"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
-                </svg>
-              )}
-              <span>{social.name}</span>
-            </a>
-          ))
-        }
+        <a
+          href="https://www.instagram.com/agungjaya_aluminiumm?igsh=MWJ0NHhpenRtNXJ0"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={lang === "en" ? "Visit Agungjaya Aluminium Instagram" : "Kunjungi Instagram Agungjaya Aluminium"}
+          class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#172554] bg-white px-6 py-3 text-[0.9375rem] leading-none font-semibold text-[#172554] transition-colors hover:bg-[#172554] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172554]"
+        >
+          <svg
+            class="w-4 h-4 shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+          <span>Instagram</span>
+        </a>
       </div>
     </div>
   </Container>
