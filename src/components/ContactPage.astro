@@ -36,7 +36,6 @@ const copy = lang === "id" ? {
   address: "Jl. Pondok Bambu Batas No. 7, Pondok Bambu, Jakarta Timur, DKI Jakarta",
   area: "Melayani pembuatan dan pemasangan aluminium di Jakarta Timur, Jakarta, dan Jabodetabek.",
   directions: "Buka Google Maps",
-  phone: "0822-6101-8391",
 } : {
   title: "Contact Agungjaya Aluminium in East Jakarta",
   description: "Contact Agungjaya Aluminium in Pondok Bambu, East Jakarta for consultations, estimates and aluminium installation surveys across Greater Jakarta.",
@@ -60,7 +59,6 @@ const copy = lang === "id" ? {
   address: "Jl. Pondok Bambu Batas No. 7, Pondok Bambu, East Jakarta, DKI Jakarta",
   area: "Fabrication and installation services in East Jakarta, Jakarta, and Greater Jakarta.",
   directions: "Open Google Maps",
-  phone: "+62 822-6101-8391",
 };
 
 const visitMessage = lang === "id"
@@ -74,7 +72,7 @@ const inputClass = "mt-2 block min-h-[48px] w-full min-w-0 rounded-lg border bor
   <main id="main-content" tabindex="-1" class="pt-5 sm:pt-10 lg:pt-32 focus:outline-none">
     <Container className="pb-10 sm:pb-16 lg:pb-20">
       <div class="mx-auto grid max-w-2xl gap-6 sm:gap-8 lg:max-w-none lg:grid-cols-2 lg:gap-12 xl:gap-16 lg:items-stretch">
-        <div class="order-2 lg:order-1 flex min-w-0 flex-col gap-5 sm:gap-8 lg:gap-10">
+        <div class="order-2 lg:order-1 flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white lg:gap-10 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent">
           <Image
             src={kitchenPhoto}
             alt={t.location.imageAlt}
@@ -85,9 +83,9 @@ const inputClass = "mt-2 block min-h-[48px] w-full min-w-0 rounded-lg border bor
             quality={78}
             loading="eager"
             decoding="async"
-            class="w-full aspect-[16/9] object-cover rounded-xl"
+            class="w-full aspect-[16/9] object-cover lg:rounded-xl"
           />
-          <section aria-labelledby="hours-title" class="space-y-3 sm:space-y-4 lg:space-y-5">
+          <section aria-labelledby="hours-title" class="space-y-3 p-4 sm:space-y-4 sm:p-6 lg:space-y-5 lg:p-0">
             <h2 id="hours-title" class="text-heading-1 font-bold text-2xl sm:text-3xl tracking-tight">{copy.hours}</h2>
             <div class="flex items-baseline gap-2 sm:gap-4 text-heading-1 text-sm sm:text-lg font-semibold">
               <span class="shrink-0">{copy.weekdays}</span>
@@ -157,7 +155,6 @@ const inputClass = "mt-2 block min-h-[48px] w-full min-w-0 rounded-lg border bor
             <h3 class="text-heading-1 font-bold text-xl sm:text-2xl lg:text-3xl tracking-tight">{copy.workshop}</h3>
             <address class="not-italic text-[0.9375rem] sm:text-base lg:text-lg text-heading-3 leading-relaxed">{copy.address}</address>
             <p class="text-[0.9375rem] sm:text-base lg:text-lg text-heading-3 leading-relaxed">{copy.area}</p>
-            <a href="tel:+6282261018391" class="inline-flex min-h-[44px] items-center text-[#172554] font-semibold hover:underline">{copy.phone}</a>
             <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap md:flex-col lg:flex-row">
               <a href={mapsHref} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-secondary px-7 py-3 font-semibold text-primary transition-colors hover:bg-[#FBBF24]/90 active:bg-[#FBBF24]/80 motion-reduce:transition-none">{copy.directions}</a>
               <a href={buildWaUrl(visitMessage)} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[48px] items-center justify-center rounded-full border border-secondary px-7 py-3 font-semibold text-primary transition-colors hover:bg-secondary active:bg-[#FBBF24]/80 motion-reduce:transition-none">WhatsApp</a>
