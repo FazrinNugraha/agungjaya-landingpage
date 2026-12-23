@@ -14,7 +14,19 @@ const service = services.find((item) => item.slug === slug);
 if (!service) throw new Error(`Unknown service: ${slug}`);
 
 const [leadPhoto] = getProducts(lang, service.images);
-const relatedProducts = getProducts(lang, service.relatedImages);
+const relatedProducts = service.relatedSlugs.map((relatedSlug) => {
+  const related = services.find((item) => item.slug === relatedSlug);
+  if (!related || related.slug === slug) {
+    throw new Error(`Invalid related service for ${slug}: ${relatedSlug}`);
+  }
+  const [photo] = getProducts(lang, related.images);
+  return {
+    name: related.name,
+    href: getLocalizedHref(lang, `layanan/${related.slug}`),
+    photo,
+    reference: related.referenceImages,
+  };
+});
 const copy = lang === "id" ? {
   back: "Kembali ke Layanan",
   consult: "Konsultasi via WhatsApp",
@@ -101,11 +113,11 @@ const copy = lang === "id" ? {
       <section aria-labelledby="related-products" class="mt-10 sm:mt-16 border-t border-slate-200 pt-7 sm:pt-10">
         <h2 id="related-products" class="text-heading-1 text-2xl sm:text-3xl font-semibold tracking-tight">{copy.related}</h2>
         <div class="mt-5 sm:mt-6 grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 md:grid-cols-4 lg:gap-x-5">
-          {relatedProducts.map((product) => product.image && (
-            <figure class="min-w-0 space-y-2 sm:space-y-3">
+          {relatedProducts.map((product) => product.photo?.image && (
+            <a href={product.href} class="block min-w-0 space-y-2 rounded-lg sm:space-y-3 hover:underline underline-offset-4">
               <Image
-                src={product.image}
-                alt={`${product.title} (${product.finish})`}
+                src={product.photo.image}
+                alt={product.reference ? copy.reference : `${product.photo.title} (${product.photo.finish})`}
                 width={480}
                 widths={[240, 360, 480]}
                 sizes="(max-width: 767px) 45vw, (max-width: 1279px) 23vw, 285px"
@@ -115,8 +127,8 @@ const copy = lang === "id" ? {
                 decoding="async"
                 class="block w-full aspect-[4/5] rounded-lg object-cover"
               />
-              <figcaption class="px-1 text-center text-sm sm:text-base font-semibold leading-snug text-heading-1">{product.title}</figcaption>
-            </figure>
+              <span class="block px-1 text-center text-sm sm:text-base font-semibold leading-snug text-heading-1">{product.name}</span>
+            </a>
           ))}
         </div>
         <div class="mt-8 lg:mt-10 flex justify-center">

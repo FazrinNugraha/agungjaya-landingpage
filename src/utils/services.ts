@@ -16,7 +16,7 @@ interface ServiceCopy {
 interface ServiceDefinition {
   slug: string;
   images: readonly string[];
-  relatedImages: readonly string[];
+  relatedSlugs: readonly string[];
   referenceImages?: boolean;
   id: ServiceCopy;
   en: ServiceCopy;
@@ -26,7 +26,7 @@ const definitions: ServiceDefinition[] = [
   {
     slug: "pintu-sliding-swing-aluminium",
     images: ["sliding-swing-4pintu.webp", "sliding-swing-2pintu.webp"],
-    relatedImages: ["sliding-swing-2pintu.webp", "sliding-door-ornamen.webp", "sliding-2pintu.webp", "pintu-lipat.webp"],
+    relatedSlugs: ["pintu-aluminium", "pintu-lipat-aluminium", "partisi-kaca", "pintu-expanda"],
     id: {
       name: "Pintu Sliding & Swing Aluminium",
       summary: "Pintu geser dan ayun dalam satu sistem untuk bukaan yang fleksibel.",
@@ -55,7 +55,7 @@ const definitions: ServiceDefinition[] = [
   {
     slug: "pintu-aluminium",
     images: ["sliding-2pintu.webp", "pintu-utama.webp", "sliding-door-ornamen.webp", "pintu-double-ornamen.webp"],
-    relatedImages: ["pintu-utama.webp", "sliding-door-ornamen.webp", "pintu-double-ornamen.webp", "sliding-swing-4pintu.webp"],
+    relatedSlugs: ["pintu-sliding-swing-aluminium", "pintu-lipat-aluminium", "pintu-expanda", "partisi-kaca"],
     id: {
       name: "Pintu Aluminium & Sliding Door",
       summary: "Pintu utama, pintu ayun, dan pintu geser custom sesuai ukuran.",
@@ -84,7 +84,7 @@ const definitions: ServiceDefinition[] = [
   {
     slug: "jendela-aluminium",
     images: ["jendela-jungkit.webp", "jendela-swing-ornamen.webp", "pintu-jendelasliding.webp"],
-    relatedImages: ["jendela-swing-ornamen.webp", "pintu-jendelasliding.webp", "pintu-jendela.webp", "sliding-2pintu.webp"],
+    relatedSlugs: ["jendela-sliding-tumpuk", "pintu-aluminium", "partisi-kaca", "pintu-expanda"],
     id: {
       name: "Jendela Aluminium & Sliding",
       summary: "Jendela geser, ayun, dan jungkit sesuai bukaan dan ventilasi.",
@@ -113,7 +113,7 @@ const definitions: ServiceDefinition[] = [
   {
     slug: "partisi-kaca",
     images: ["pintu-kacaes.webp", "pintu-partisikaca.webp"],
-    relatedImages: ["pintu-partisikaca.webp", "sliding-door-ornamen.webp", "pintu-double-ornamen.webp", "pintu-jendela.webp"],
+    relatedSlugs: ["pintu-aluminium", "pintu-sliding-swing-aluminium", "pintu-lipat-aluminium", "kitchen-set-aluminium"],
     id: {
       name: "Partisi Kaca",
       summary: "Sekat kaca, kaca buram, dan sistem geser untuk ruang interior.",
@@ -142,7 +142,7 @@ const definitions: ServiceDefinition[] = [
   {
     slug: "kitchen-set-aluminium",
     images: ["kitchen-set.webp", "pintu-bawah-tangga.webp"],
-    relatedImages: ["pintu-bawah-tangga.webp", "pintu-partisikaca.webp", "pintu-kacaes.webp", "pintu-jendela.webp"],
+    relatedSlugs: ["partisi-kaca", "jendela-aluminium", "pintu-aluminium", "jendela-sliding-tumpuk"],
     id: {
       name: "Kitchen Set Aluminium",
       summary: "Kabinet dapur aluminium custom sesuai tata letak ruangan.",
@@ -171,7 +171,7 @@ const definitions: ServiceDefinition[] = [
   {
     slug: "pintu-lipat-aluminium",
     images: ["pintu-lipat.webp"],
-    relatedImages: ["sliding-swing-4pintu.webp", "sliding-swing-2pintu.webp", "sliding-door-ornamen.webp", "pintu-double-ornamen.webp"],
+    relatedSlugs: ["pintu-sliding-swing-aluminium", "pintu-aluminium", "partisi-kaca", "pintu-expanda"],
     id: {
       name: "Pintu Lipat Aluminium",
       summary: "Pintu folding dengan beberapa daun untuk bukaan yang lebar.",
@@ -200,7 +200,7 @@ const definitions: ServiceDefinition[] = [
   {
     slug: "jendela-sliding-tumpuk",
     images: ["pintu-jendelasliding.webp"],
-    relatedImages: ["jendela-jungkit.webp", "jendela-swing-ornamen.webp", "pintu-jendela.webp", "sliding-door-ornamen.webp"],
+    relatedSlugs: ["jendela-aluminium", "partisi-kaca", "kitchen-set-aluminium", "pintu-aluminium"],
     referenceImages: true,
     id: {
       name: "Jendela Sliding Tumpuk",
@@ -230,7 +230,7 @@ const definitions: ServiceDefinition[] = [
   {
     slug: "pintu-expanda",
     images: ["pintu-expanda.webp"],
-    relatedImages: ["pintu-utama.webp", "pintu-double-ornamen.webp", "pintu-lipat.webp", "pintu-jendela.webp"],
+    relatedSlugs: ["pintu-aluminium", "jendela-aluminium", "pintu-lipat-aluminium", "pintu-sliding-swing-aluminium"],
     id: {
       name: "Pintu Expanda Aluminium",
       summary: "Pintu kasa aluminium bermotif untuk sirkulasi udara dan akses rumah.",
@@ -264,7 +264,7 @@ export function getServices(locale: Locale) {
   return definitions.map((service) => ({
     slug: service.slug,
     images: service.images,
-    relatedImages: service.relatedImages,
+    relatedSlugs: service.relatedSlugs,
     referenceImages: service.referenceImages ?? false,
     ...service[locale],
   }));
