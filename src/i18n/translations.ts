@@ -98,9 +98,9 @@ export const translations = {
         "Halo Agungjaya Aluminium, saya ingin konsultasi mengenai pembuatan dan pemasangan produk aluminium dan kaca.",
       secondaryCta: "Lihat Katalog",
       stats: [
-        { target: 20, suffix: "+", unit: "Tahun", detail: "Pengalaman lapangan" },
-        { target: 150, suffix: "+", unit: "Proyek", detail: "Rumah & ruko selesai" },
-        { target: 25, suffix: "+", unit: "Model", detail: "Pintu, jendela & kitchen set" },
+        { target: 20, suffix: "+", unit: "Tahun", detail: "Pengalaman lapangan", mobileDetail: "Pengalaman kerja" },
+        { target: 150, suffix: "+", unit: "Proyek", detail: "Rumah & ruko selesai", mobileDetail: "Rumah & ruko" },
+        { target: 25, suffix: "+", unit: "Model", detail: "Pintu, jendela & kitchen set", mobileDetail: "Produk aluminium" },
         {
           target: 12,
           suffix: "k+",
@@ -361,8 +361,8 @@ export const translations = {
       secondaryCta: "View Catalog",
       stats: [
         { target: 20, suffix: "+", unit: "Years", detail: "Field experience" },
-        { target: 150, suffix: "+", unit: "Projects", detail: "Homes & shops completed" },
-        { target: 25, suffix: "+", unit: "Models", detail: "Doors, windows & kitchen sets" },
+        { target: 150, suffix: "+", unit: "Projects", detail: "Homes & shops completed", mobileDetail: "Homes & shops" },
+        { target: 25, suffix: "+", unit: "Models", detail: "Doors, windows & kitchen sets", mobileDetail: "Aluminium products" },
         {
           target: 12,
           suffix: "k+",
