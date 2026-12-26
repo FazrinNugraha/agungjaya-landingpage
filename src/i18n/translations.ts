@@ -256,18 +256,13 @@ export const translations = {
       subtitle:
         "Koleksi hasil pengerjaan kusen, pintu, jendela, partisi kaca, dan kitchen set aluminium untuk hunian maupun ruang usaha di Jabodetabek.",
       photoSoon: "Foto segera hadir",
-      viewDetails: "Lihat Detail",
       customTitle: "Butuh Ukuran atau Model Custom?",
       customSubtitle:
         "Kirimkan foto referensi atau jadwalkan survei lokasi di Jabodetabek untuk menyesuaikan dimensi, warna, dan merek profil aluminium.",
       customCta: "Konsultasi Desain Custom",
+      contactCta: "Hubungi Kami",
       customWaText:
         "Halo Agungjaya Aluminium, saya ingin konsultasi model custom dari halaman katalog.",
-      closeModalAria: "Tutup detail produk",
-      closeButton: "Tutup",
-      modalWaButton: "Tanya Produk Ini via WhatsApp",
-      modalWaTemplate:
-        'Halo Agungjaya Aluminium, saya tertarik dengan produk "{title}" ({category} - {finish}). Mohon info estimasi harga dan survei lokasi.',
     },
   },
   en: {
@@ -518,18 +513,13 @@ export const translations = {
       subtitle:
         "Completed custom aluminium frames, doors, windows, glass partitions, and kitchen sets for homes and commercial spaces across Jabodetabek.",
       photoSoon: "Photo coming soon",
-      viewDetails: "View Details",
       customTitle: "Need Custom Dimensions or Models?",
       customSubtitle:
         "Send us a reference photo or book an on-site survey in Jabodetabek to customize sizing, finishes, and aluminium profile brands.",
       customCta: "Consult Custom Design",
+      contactCta: "Contact Us",
       customWaText:
         "Hello Agungjaya Aluminium, I would like to consult about a custom model from your catalog page.",
-      closeModalAria: "Close product details",
-      closeButton: "Close",
-      modalWaButton: "Ask About This Product via WhatsApp",
-      modalWaTemplate:
-        'Hello Agungjaya Aluminium, I am interested in "{title}" ({category} - {finish}). Could you share a price estimate and site survey info?',
     },
   },
 } as const;
