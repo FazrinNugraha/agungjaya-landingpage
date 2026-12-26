@@ -45,12 +45,8 @@ const {
 const heroDesktop = preloadHero ? await getHeroDesktopImage() : null;
 const heroMobile = preloadHero ? await getHeroMobileImage() : null;
 const heroDesktopPreload = heroDesktop
-  ? heroDesktop.srcSet.values.find((value) => value.descriptor === "1280w")?.url ??
+  ? heroDesktop.srcSet.values.find((value) => value.descriptor === "1600w")?.url ??
     heroDesktop.src
-  : null;
-const heroMobilePreload = heroMobile
-  ? heroMobile.srcSet.values.find((value) => value.descriptor === "960w")?.url ??
-    heroMobile.src
   : null;
 
 const site = Astro.site ?? new URL("https://www.agungjayaaluminium.my.id");
@@ -260,13 +256,12 @@ const structuredData = {
     {
       heroDesktop &&
         heroMobile &&
-        heroDesktopPreload &&
-        heroMobilePreload && (
+        heroDesktopPreload && (
           <>
             <link
               rel="preload"
               as="image"
-              href={heroMobilePreload}
+              href={heroMobile.src}
               imagesrcset={heroMobile.srcSet.attribute}
               imagesizes="100vw"
               media="(max-width: 1023px)"

@@ -34,6 +34,8 @@ const catalogHref = getLocalizedHref(lang, "katalog");
         srcset={heroMobile.srcSet.attribute}
         sizes="100vw"
         type="image/webp"
+        width={heroMobile.attributes.width}
+        height={heroMobile.attributes.height}
       />
       <img
         src={heroDesktop.src}
@@ -43,8 +45,8 @@ const catalogHref = getLocalizedHref(lang, "katalog");
         loading="eager"
         fetchpriority="high"
         decoding="async"
-        width="1280"
-        height="1280"
+        width={heroDesktop.attributes.width}
+        height={heroDesktop.attributes.height}
         class="block h-full w-full object-cover object-[50%_42%] lg:object-[50%_36%]"
       />
     </picture>
