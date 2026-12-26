@@ -11,6 +11,7 @@ export interface Props {
 
 const lang = normalizeLocale(Astro.props.lang ?? Astro.currentLocale);
 const t = getDictionary(lang);
+const currentYear = new Date().getFullYear();
 
 const navGroups = [
   ...t.footer.groups.map((group) => ({
@@ -78,6 +79,9 @@ const navGroups = [
           alt={t.nav.brandAlt}
           width={120}
           height={82}
+          format="webp"
+          loading="lazy"
+          decoding="async"
           class="h-8 sm:h-9 w-auto object-contain shrink-0 brightness-0 invert"
         />
         <span class="text-lg font-bold tracking-wide text-white">
@@ -94,7 +98,7 @@ const navGroups = [
 
       <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-2.5 gap-y-1.5 text-sm text-slate-300">
         <p>
-          &copy; <span id="year"></span> {t.footer.copyright}
+          &copy; {currentYear} {t.footer.copyright}
         </p>
         <span aria-hidden="true" class="hidden sm:inline text-slate-400">·</span>
         <p>
@@ -173,10 +177,3 @@ const navGroups = [
     </div>
   </Container>
 </footer>
-
-<script>
-  const yearEl = document.getElementById("year");
-  if (yearEl) {
-    yearEl.textContent = new Date().getFullYear().toString();
-  }
-</script>

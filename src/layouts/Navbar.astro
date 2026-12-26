@@ -67,7 +67,9 @@ const enHref = getSwitchLocaleHref(currentPath, "en");
             alt={t.nav.brandAlt}
             width={120}
             height={82}
+            format="webp"
             loading="eager"
+            decoding="async"
             class="h-7 sm:h-8 xl:h-9 w-auto object-contain shrink-0"
           />
           <div class="inline-flex min-w-0 items-baseline gap-1 text-[0.75rem] font-bold text-heading-1 tracking-wide sm:text-sm">
@@ -174,3 +176,103 @@ const enHref = getSwitchLocaleHref(currentPath, "en");
     </nav>
   </Container>
 </header>
+
+<script>
+  const toggleMenu = document.querySelector(
+    "[data-toggle-nav]"
+  ) as HTMLButtonElement | null;
+  const navbar = document.querySelector("[data-navbar]") as HTMLElement | null;
+  const overlayNav = document.querySelector(
+    "[data-nav-overlay]"
+  ) as HTMLElement | null;
+  const desktopNav = window.matchMedia("(min-width: 1024px)");
+
+  const setNavInert = (inert: boolean) => {
+    if (!navbar) return;
+    if (inert) navbar.setAttribute("inert", "");
+    else navbar.removeAttribute("inert");
+  };
+
+  const closeMenu = (restoreFocus = false) => {
+    if (!toggleMenu || !navbar || !overlayNav) return;
+    toggleMenu.setAttribute("data-open-nav", "false");
+    toggleMenu.setAttribute("aria-expanded", "false");
+    toggleMenu.setAttribute(
+      "aria-label",
+      toggleMenu.dataset.labelOpen || "Open navigation menu"
+    );
+    overlayNav.setAttribute("data-is-visible", "false");
+    navbar.setAttribute("data-nav-open", "false");
+    document.body.classList.remove("!overflow-y-hidden");
+    setNavInert(!desktopNav.matches);
+    if (restoreFocus) toggleMenu.focus();
+  };
+
+  const openMenu = () => {
+    if (!toggleMenu || !navbar || !overlayNav) return;
+    toggleMenu.setAttribute("data-open-nav", "true");
+    toggleMenu.setAttribute("aria-expanded", "true");
+    toggleMenu.setAttribute(
+      "aria-label",
+      toggleMenu.dataset.labelClose || "Close navigation menu"
+    );
+    overlayNav.setAttribute("data-is-visible", "true");
+    navbar.setAttribute("data-nav-open", "true");
+    document.body.classList.add("!overflow-y-hidden");
+    setNavInert(false);
+    navbar.querySelector<HTMLAnchorElement>("a")?.focus();
+  };
+
+  const syncNavForViewport = () => {
+    if (!toggleMenu || !navbar || !overlayNav) return;
+    if (desktopNav.matches) {
+      navbar.removeAttribute("data-nav-open");
+      setNavInert(false);
+      toggleMenu.setAttribute("data-open-nav", "false");
+      toggleMenu.setAttribute("aria-expanded", "false");
+      toggleMenu.setAttribute(
+        "aria-label",
+        toggleMenu.dataset.labelOpen || "Open navigation menu"
+      );
+      overlayNav.setAttribute("data-is-visible", "false");
+      document.body.classList.remove("!overflow-y-hidden");
+      return;
+    }
+
+    const isOpen = toggleMenu.getAttribute("data-open-nav") === "true";
+    if (!isOpen) {
+      navbar.setAttribute("data-nav-open", "false");
+      setNavInert(true);
+    }
+  };
+
+  if (toggleMenu && navbar && overlayNav) {
+    syncNavForViewport();
+
+    toggleMenu.addEventListener("click", (event) => {
+      event.preventDefault();
+      const isOpen = toggleMenu.getAttribute("data-open-nav") === "true";
+      if (isOpen) closeMenu();
+      else openMenu();
+    });
+
+    navbar.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) {
+        closeMenu();
+      }
+    });
+
+    overlayNav.addEventListener("click", () => closeMenu());
+
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        toggleMenu.getAttribute("data-open-nav") === "true"
+      ) {
+        closeMenu(true);
+      }
+    });
+
+    desktopNav.addEventListener("change", syncNavForViewport);
+  }
+</script>

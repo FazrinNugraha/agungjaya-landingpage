@@ -83,43 +83,46 @@ h3 {
   display: flex;
 }
 
-.glass {
-  background: rgba(255, 255, 255, 0.1) !important;
-  backdrop-filter: blur(35px);
-}
-
-.glass-card {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(35px);
-  border-radius: 20px;
-  box-shadow: 0 0 80px rgba(0, 0, 0, 0.25);
-}
-
-/* Scroll reveal: visible by default; motion is opt-in and only when JS runs. */
+/* Scroll reveal: visible by default; native CSS scroll-driven animation with JS fallback. */
 .reveal {
   opacity: 1;
   transform: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .js .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition:
-      opacity 0.7s ease,
-      transform 0.7s ease;
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes reveal-in {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .reveal {
+      animation: reveal-in auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
   }
 
-  .js .reveal.active {
-    opacity: 1;
-    transform: none;
-  }
-}
+  @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+    }
 
-/* Carousel foundations */
-.carousel-track {
-  overscroll-behavior-x: contain;
-  touch-action: manipulation;
+    .js .reveal.active {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 .no-scrollbar {
@@ -131,27 +134,9 @@ h3 {
   display: none;
 }
 
-/* Modal dialog: contain scrolling instead of locking the body */
-dialog:modal {
-  overscroll-behavior: contain;
-}
-
-dialog::backdrop {
-  overflow: hidden;
-  overscroll-behavior: contain;
-}
-
 @media (prefers-reduced-motion: reduce) {
   [data-toggle-nav] span {
     transition: none !important;
-  }
-}
-
-@media (forced-colors: active) {
-  .gradient-text {
-    color: CanvasText;
-    background: none;
-    -webkit-text-fill-color: CanvasText;
   }
 }
 
@@ -188,7 +173,18 @@ details:not([open])::details-content {
 #faq,
 #lokasi,
 #kontak,
+#related-products-section,
 footer {
   content-visibility: auto;
-  contain-intrinsic-size: auto none auto 480px;
+  contain-intrinsic-size: auto none auto 30rem;
+}
+
+#catalog-grid > article:nth-child(n + 5) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 28rem;
+}
+
+#services-grid > article:nth-child(n + 5) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 24rem;
 }

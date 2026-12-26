@@ -8,13 +8,6 @@ export type ProductCategory =
   | "partisi-kaca"
   | "jendela";
 
-export type ProductCategoryFilter = "all" | ProductCategory;
-
-export interface ProductCategoryOption {
-  id: ProductCategoryFilter;
-  label: string;
-}
-
 export interface ProductItem {
   title: string;
   description: string;
@@ -107,31 +100,12 @@ const faqsByLocale: Record<Locale, FAQItem[]> = {
   ],
 };
 
-const productCategoriesByLocale: Record<Locale, ReadonlyArray<ProductCategoryOption>> = {
-  id: [
-    { id: "all", label: "Semua Produk" },
-    { id: "pintu-sliding", label: "Pintu Sliding" },
-    { id: "kitchen-set", label: "Kitchen Set" },
-    { id: "pintu-lipat", label: "Pintu Lipat" },
-    { id: "partisi-kaca", label: "Partisi Kaca" },
-    { id: "jendela", label: "Jendela & Pintu" },
-  ],
-  en: [
-    { id: "all", label: "All Products" },
-    { id: "pintu-sliding", label: "Sliding Doors" },
-    { id: "kitchen-set", label: "Kitchen Sets" },
-    { id: "pintu-lipat", label: "Bi-Fold Doors" },
-    { id: "partisi-kaca", label: "Glass Partitions" },
-    { id: "jendela", label: "Windows & Doors" },
-  ],
-};
-
 /**
- * Muat semua foto produk WebP di `src/assets/products/` secara eager
- * agar bisa dioptimalkan dengan `getImage()` saat build.
+ * Muat hanya foto preview produk WebP (`*-preview.webp`) secara eager
+ * agar foto sumber mentah tidak ikut masuk ke graf build.
  */
 const productImageModules = import.meta.glob<{ default: ImageMetadata }>(
-  "../assets/products/*.webp",
+  "../assets/products/*-preview.webp",
   { eager: true }
 );
 
@@ -790,10 +764,6 @@ export function getFaqs(locale: Locale): FAQItem[] {
   return faqsByLocale[locale];
 }
 
-export function getProductCategories(locale: Locale): ReadonlyArray<ProductCategoryOption> {
-  return productCategoriesByLocale[locale];
-}
-
 export function getProducts(locale: Locale, imageFiles?: readonly string[]): Array<ProductItem> {
   const selectedProducts = imageFiles
     ? imageFiles.flatMap((imageFile) => {
@@ -808,9 +778,3 @@ export function getProducts(locale: Locale, imageFiles?: readonly string[]): Arr
     previewImage: product.previewImage ? resolveProductImage(product.previewImage) : null,
   }));
 }
-
-const faqs = faqsByLocale.id;
-const productCategories = productCategoriesByLocale.id;
-const products = getProducts("id");
-
-export { faqs, products, productCategories };

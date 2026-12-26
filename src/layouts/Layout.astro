@@ -22,6 +22,7 @@ export interface Props {
   description?: string;
   fullTitle?: boolean;
   preloadHero?: boolean;
+  enableReveal?: boolean;
   lang?: Locale;
   pageType?: "WebPage" | "ContactPage" | "CollectionPage";
   serviceName?: string;
@@ -36,6 +37,7 @@ const {
   description = t.seo.homeDescription,
   fullTitle = false,
   preloadHero = false,
+  enableReveal = false,
   pageType = "WebPage",
   serviceName,
   services,
@@ -186,9 +188,22 @@ const structuredData = {
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#ffffff" />
 
-    <script is:inline>
-      if ("IntersectionObserver" in window) document.documentElement.classList.add("js");
-    </script>
+    {
+      enableReveal && (
+        <script is:inline>
+          if (
+            "IntersectionObserver" in window &&
+            !(
+              window.CSS &&
+              CSS.supports &&
+              CSS.supports("(animation-timeline: view()) and (animation-range: entry)")
+            )
+          ) {
+            document.documentElement.classList.add("js");
+          }
+        </script>
+      )
+    }
     <noscript>
       <style is:inline>
         @media (max-width: 1023px) {
@@ -281,6 +296,7 @@ const structuredData = {
       type="speculationrules"
       is:inline
       set:html={JSON.stringify({
+        tag: "agungjaya-navigation",
         prefetch: [
           {
             where: {
@@ -290,6 +306,17 @@ const structuredData = {
               ],
             },
             eagerness: "moderate",
+          },
+        ],
+        prerender: [
+          {
+            where: {
+              and: [
+                { href_matches: "/*" },
+                { not: { selector_matches: "[href^='#']" } },
+              ],
+            },
+            eagerness: "conservative",
           },
         ],
       })}
@@ -317,131 +344,4 @@ const structuredData = {
       </svg>
     </a>
   </body>
-  <script>
-    const toggleMenu = document.querySelector(
-      "[data-toggle-nav]"
-    ) as HTMLButtonElement | null;
-    const navbar = document.querySelector("[data-navbar]") as HTMLElement | null;
-    const overlayNav = document.querySelector(
-      "[data-nav-overlay]"
-    ) as HTMLElement | null;
-    const desktopNav = window.matchMedia("(min-width: 1024px)");
-
-    const setNavInert = (inert: boolean) => {
-      if (!navbar) return;
-      if (inert) navbar.setAttribute("inert", "");
-      else navbar.removeAttribute("inert");
-    };
-
-    const closeMenu = (restoreFocus = false) => {
-      if (!toggleMenu || !navbar || !overlayNav) return;
-      toggleMenu.setAttribute("data-open-nav", "false");
-      toggleMenu.setAttribute("aria-expanded", "false");
-      toggleMenu.setAttribute(
-        "aria-label",
-        toggleMenu.dataset.labelOpen || "Open navigation menu"
-      );
-      overlayNav.setAttribute("data-is-visible", "false");
-      navbar.setAttribute("data-nav-open", "false");
-      document.body.classList.remove("!overflow-y-hidden");
-      setNavInert(!desktopNav.matches);
-      if (restoreFocus) toggleMenu.focus();
-    };
-
-    const openMenu = () => {
-      if (!toggleMenu || !navbar || !overlayNav) return;
-      toggleMenu.setAttribute("data-open-nav", "true");
-      toggleMenu.setAttribute("aria-expanded", "true");
-      toggleMenu.setAttribute(
-        "aria-label",
-        toggleMenu.dataset.labelClose || "Close navigation menu"
-      );
-      overlayNav.setAttribute("data-is-visible", "true");
-      navbar.setAttribute("data-nav-open", "true");
-      document.body.classList.add("!overflow-y-hidden");
-      setNavInert(false);
-      navbar.querySelector<HTMLAnchorElement>("a")?.focus();
-    };
-
-    const syncNavForViewport = () => {
-      if (!toggleMenu || !navbar || !overlayNav) return;
-      if (desktopNav.matches) {
-        navbar.removeAttribute("data-nav-open");
-        setNavInert(false);
-        toggleMenu.setAttribute("data-open-nav", "false");
-        toggleMenu.setAttribute("aria-expanded", "false");
-        toggleMenu.setAttribute(
-          "aria-label",
-          toggleMenu.dataset.labelOpen || "Open navigation menu"
-        );
-        overlayNav.setAttribute("data-is-visible", "false");
-        document.body.classList.remove("!overflow-y-hidden");
-        return;
-      }
-
-      const isOpen = toggleMenu.getAttribute("data-open-nav") === "true";
-      if (!isOpen) {
-        navbar.setAttribute("data-nav-open", "false");
-        setNavInert(true);
-      }
-    };
-
-    if (toggleMenu && navbar && overlayNav) {
-      syncNavForViewport();
-
-      toggleMenu.addEventListener("click", (event) => {
-        event.preventDefault();
-        const isOpen = toggleMenu.getAttribute("data-open-nav") === "true";
-        if (isOpen) closeMenu();
-        else openMenu();
-      });
-
-      navbar.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          window.setTimeout(() => closeMenu(), 100);
-        });
-      });
-
-      overlayNav.addEventListener("click", () => closeMenu());
-
-      document.addEventListener("keydown", (event) => {
-        if (
-          event.key === "Escape" &&
-          toggleMenu.getAttribute("data-open-nav") === "true"
-        ) {
-          closeMenu(true);
-        }
-      });
-
-      desktopNav.addEventListener("change", syncNavForViewport);
-    }
-  </script>
-  <script>
-    const revealElements = Array.from(
-      document.querySelectorAll<HTMLElement>(".reveal")
-    );
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (revealElements.length) {
-      if (reduceMotion || !("IntersectionObserver" in window)) {
-        revealElements.forEach((element) => element.classList.add("active"));
-      } else {
-        const revealObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("active");
-                revealObserver.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.15 }
-        );
-
-        revealElements.forEach((element) => revealObserver.observe(element));
-      }
-    }
-  </script>
 </html>

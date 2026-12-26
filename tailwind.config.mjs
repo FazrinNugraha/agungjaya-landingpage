@@ -15,9 +15,6 @@ export default {
         "heading-2": "rgb(var(--heading-2))",
         "heading-3": "rgb(var(--heading-3))",
       },
-      screens: {
-        midmd: "880px",
-      },
     },
   },
   plugins: [],

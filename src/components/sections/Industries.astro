@@ -27,26 +27,26 @@ const serviceByCard = {
 const cardMedia = {
   "pintu-sliding": {
     image: pintuSlidingImg,
-    width: 900,
-    height: 1200,
+    width: 640,
+    height: 800,
     position: "object-[center_55%]",
   },
   "kitchen-set": {
     image: kitchenSetImg,
-    width: 900,
-    height: 2003,
+    width: 640,
+    height: 800,
     position: "object-[center_45%]",
   },
   "pintu-lipat": {
     image: pintuLipatImg,
-    width: 900,
-    height: 900,
+    width: 640,
+    height: 800,
     position: "object-center",
   },
   "partisi-kaca": {
     image: partisiKacaImg,
-    width: 900,
-    height: 1195,
+    width: 640,
+    height: 800,
     position: "object-[center_62%]",
   },
 } as const;
@@ -86,7 +86,7 @@ const models = t.industries.cards.map((card) => ({
               src={item.image}
               alt={item.alt}
               width={item.width}
-              widths={[320, 480, 640, 900]}
+              widths={[320, 480, 640]}
               sizes="(max-width: 383px) 78vw, (max-width: 1023px) 300px, (max-width: 1279px) 23vw, 285px"
               height={item.height}
               format="webp"

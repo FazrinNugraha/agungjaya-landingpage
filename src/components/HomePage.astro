@@ -24,6 +24,7 @@ const t = getDictionary(lang);
   description={t.seo.homeDescription}
   fullTitle={true}
   preloadHero={true}
+  enableReveal={true}
   lang={lang}
 >
   <main id="main-content" tabindex="-1" class="flex flex-col overflow-x-clip focus:outline-none">
@@ -37,3 +38,38 @@ const t = getDictionary(lang);
     <CTA lang={lang} className="py-16 sm:py-20 lg:py-28" />
   </main>
 </Layout>
+
+<script>
+  const supportsScrollTimeline =
+    typeof CSS !== "undefined" &&
+    CSS.supports("(animation-timeline: view()) and (animation-range: entry)");
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (!supportsScrollTimeline && !reduceMotion) {
+    const revealElements = Array.from(
+      document.querySelectorAll<HTMLElement>(".reveal")
+    );
+
+    if (revealElements.length) {
+      if (!("IntersectionObserver" in window)) {
+        revealElements.forEach((element) => element.classList.add("active"));
+      } else {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("active");
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+
+        revealElements.forEach((element) => revealObserver.observe(element));
+      }
+    }
+  }
+</script>
