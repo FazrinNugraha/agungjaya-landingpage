@@ -132,6 +132,146 @@ const rawProducts: Array<{
   };
 }> = [
   {
+    category: "pintu-sliding",
+    image: "sliding-swing-pintu-utama.webp",
+    previewImage: "sliding-swing-pintu-utama-preview.webp",
+    id: {
+      title: "Sliding Swing & Pintu Utama",
+      description: "Set tiga daun dengan pintu kaca sliding swing di kiri, pintu utama ayun di kanan, dan kaca tetap di atas.",
+      categoryLabel: "Pintu Sliding Swing",
+      finish: "Aluminium Hitam",
+    },
+    en: {
+      title: "Sliding Swing & Entry Door",
+      description: "A three-leaf set with sliding swing glass doors on the left, a hinged entry door on the right, and fixed glazing above.",
+      categoryLabel: "Sliding Swing Doors",
+      finish: "Black Aluminium",
+    },
+  },
+  {
+    category: "kitchen-set",
+    image: "lemari-bawah-tangga-kaca.webp",
+    previewImage: "lemari-bawah-tangga-kaca-preview.webp",
+    id: {
+      title: "Lemari Bawah Tangga Kaca",
+      description: "Lemari mengikuti kemiringan tangga dan menyatu dengan lemari pakaian berpintu kaca serta rak di dalamnya.",
+      categoryLabel: "Lemari Aluminium",
+      finish: "Aluminium Hitam · Kaca",
+    },
+    en: {
+      title: "Under-Stair Glass Wardrobe",
+      description: "Under-stair storage connects to a glass-fronted wardrobe with interior shelves.",
+      categoryLabel: "Aluminium Cabinets",
+      finish: "Black Aluminium · Glass",
+    },
+  },
+  {
+    category: "jendela",
+    image: "jendela-swing-3-daun.webp",
+    previewImage: "jendela-swing-3-daun-preview.webp",
+    id: {
+      title: "Jendela Swing 3 Daun",
+      description: "Jendela aluminium hitam dengan tiga daun ayun berkisi dan tiga bidang kaca tetap di atasnya.",
+      categoryLabel: "Jendela",
+      finish: "Aluminium Hitam",
+    },
+    en: {
+      title: "3-Sash Aluminium Casement Window",
+      description: "A black aluminium window with three gridded casement sashes and three fixed transom panes above.",
+      categoryLabel: "Windows",
+      finish: "Black Aluminium",
+    },
+  },
+  {
+    category: "partisi-kaca",
+    image: "partisi-kaca-kantor.webp",
+    previewImage: "partisi-kaca-kantor-preview.webp",
+    id: {
+      title: "Partisi Kaca Kantor",
+      description: "Sekat kantor berbingkai aluminium hitam dengan kaca bening di atas dan kaca buram bergaris di bagian bawah untuk privasi.",
+      categoryLabel: "Partisi Kaca",
+      finish: "Aluminium Hitam · Kaca Buram",
+    },
+    en: {
+      title: "Office Glass Partition",
+      description: "A black aluminium-framed office divider with clear upper glazing and striped frosted glass below for privacy.",
+      categoryLabel: "Glass Partitions",
+      finish: "Black Aluminium · Frosted Glass",
+    },
+  },
+  {
+    category: "pintu-sliding",
+    image: "set-pintu-jendela-sliding-dapur.webp",
+    previewImage: "set-pintu-jendela-sliding-dapur-preview.webp",
+    id: {
+      title: "Set Pintu & Jendela Sliding Dapur",
+      description: "Set aluminium hitam dengan jendela geser dua daun, pintu geser berpanel solid di bawah, dan kaca mati di atas.",
+      categoryLabel: "Pintu & Jendela Sliding",
+      finish: "Aluminium Hitam",
+    },
+    en: {
+      title: "Kitchen Sliding Door & Window Set",
+      description: "A black aluminium set with a two-sash sliding window, a sliding door with a solid lower panel, and fixed upper glazing.",
+      categoryLabel: "Sliding Doors & Windows",
+      finish: "Black Aluminium",
+    },
+  },
+  {
+    category: "pintu-sliding",
+    image: "sliding-swing-4pintu.webp",
+    previewImage: "sliding-swing-4pintu-preview.webp",
+    id: {
+      title: "Pintu Aluminium Sliding Swing 4 Daun",
+      description:
+        "Sistem empat daun yang bisa digeser dan dibuka lebar penuh, dilengkapi bovenlight di atasnya agar cahaya masuk dari dua arah. Pilihan premium untuk ruang yang butuh fleksibilitas tinggi.",
+      categoryLabel: "Pintu Sliding",
+      finish: "Putih Powder Coat",
+    },
+    en: {
+      title: "4-Panel Sliding Swing Door",
+      description:
+        "A four-panel sliding and swing door system topped with fixed transom windows to maximize natural light and wide-open room access.",
+      categoryLabel: "Sliding Doors",
+      finish: "White Powder Coat",
+    },
+  },
+  {
+    category: "jendela",
+    image: "set-pintu-kupu-kupu.webp",
+    previewImage: "set-pintu-kupu-kupu-preview.webp",
+    id: {
+      title: "Set Pintu Kupu-Kupu Aluminium",
+      description: "Set pintu utama dua daun dengan lebar berbeda, aksen garis metal, dan jendela ramping di kedua sisi.",
+      categoryLabel: "Jendela & Pintu",
+      finish: "Aluminium Hitam",
+    },
+    en: {
+      title: "Aluminium Double Door and Side Window Set",
+      description: "An unequal-leaf double entrance door with metal accents and a narrow window on either side.",
+      categoryLabel: "Windows & Doors",
+      finish: "Black Aluminium",
+    },
+  },
+  {
+    category: "kitchen-set",
+    image: "kitchen-set.webp",
+    previewImage: "kitchen-set-preview.webp",
+    id: {
+      title: "Kitchen Set Aluminium",
+      description:
+        "Kabinet kitchen set aluminium dengan finishing hitam glossy. Ukuran dan tata letak kabinet dapat disesuaikan dengan dapur, serta permukaannya mudah dibersihkan.",
+      categoryLabel: "Kitchen Set",
+      finish: "Hitam Glossy",
+    },
+    en: {
+      title: "Aluminium Kitchen Set",
+      description:
+        "Glossy black aluminium kitchen cabinets with easy-to-clean surfaces. Cabinet dimensions and layout can be customized to the kitchen.",
+      categoryLabel: "Kitchen Sets",
+      finish: "Glossy Black",
+    },
+  },
+  {
     category: "pintu-lipat",
     image: "pintu-lipat.webp",
     previewImage: "pintu-lipat-preview.webp",
@@ -152,59 +292,104 @@ const rawProducts: Array<{
   },
   {
     category: "jendela",
-    image: "jendela-jungkit.webp",
-    previewImage: "jendela-jungkit-preview.webp",
+    image: "set-pintu-double-putih.webp",
+    previewImage: "set-pintu-double-putih-preview.webp",
     id: {
-      title: "Jendela Aluminium Jungkit / Awning",
-      description:
-        "Jendela aluminium dua panel dengan sistem bukaan jungkit dan ornamen grid hitam. Model ini dapat membantu ventilasi sambil menahan sebagian tampias hujan.",
+      title: "Set Pintu Double Putih",
+      description: "Set pintu putih dua daun dengan kaca vertikal dan jendela samping.",
       categoryLabel: "Jendela & Pintu",
-      finish: "Hitam Matte",
+      finish: "Aluminium Putih",
     },
     en: {
-      title: "Aluminium Awning Window",
-      description:
-        "A two-panel aluminium awning window with decorative black grid framing. The outward-opening design allows ventilation and can help shelter the opening from light rain.",
+      title: "White Double Door Set",
+      description: "A white double door set with narrow vertical glazing and windows on both sides.",
       categoryLabel: "Windows & Doors",
-      finish: "Matte Black",
+      finish: "White Aluminium",
+    },
+  },
+  {
+    category: "partisi-kaca",
+    image: "partisi-kaca-shower.webp",
+    previewImage: "partisi-kaca-shower-preview.webp",
+    id: {
+      title: "Partisi Kaca Shower",
+      description: "Pembatas area shower dari kaca bening dengan kisi aluminium hitam.",
+      categoryLabel: "Partisi Kaca",
+      finish: "Aluminium Hitam · Kaca Bening",
+    },
+    en: {
+      title: "Glass Shower Screen",
+      description: "A clear glass shower screen with a black aluminium grid.",
+      categoryLabel: "Glass Partitions",
+      finish: "Black Aluminium · Clear Glass",
     },
   },
   {
     category: "pintu-sliding",
-    image: "sliding-swing-2pintu.webp",
-    previewImage: "sliding-swing-2pintu-preview.webp",
+    image: "sliding-swing-spandrel-ornamen.webp",
+    previewImage: "sliding-swing-spandrel-ornamen-preview.webp",
     id: {
-      title: "Pintu Aluminium Sliding Swing 1 Daun",
-      description:
-        "Pintu aluminium satu daun dengan sistem geser dan ayun. Kaca motif grid pada rangka putih powder coat melengkapi desain interior rumah.",
-      categoryLabel: "Pintu Sliding",
-      finish: "Putih Powder Coat",
+      title: "Sliding Swing Spandrel Mix Kaca Ornamen",
+      description: "Pintu sliding swing dengan kaca berkisi di bagian atas dan panel spandrel solid di bagian bawah.",
+      categoryLabel: "Pintu Sliding Swing",
+      finish: "Aluminium Hitam",
     },
     en: {
-      title: "Single-Leaf Sliding Swing Door",
-      description:
-        "Dual-action door that both slides and swings open for flexible access. Crisp white powder-coat grid glass fits seamlessly into modern interiors.",
-      categoryLabel: "Sliding Doors",
-      finish: "White Powder Coat",
+      title: "Sliding Swing Door with Spandrel and Decorative Glass",
+      description: "A sliding swing door with decorative grid glazing above and solid spandrel panels below.",
+      categoryLabel: "Sliding Swing Doors",
+      finish: "Black Aluminium",
     },
   },
   {
-    category: "kitchen-set",
-    image: "kitchen-set.webp",
-    previewImage: "kitchen-set-preview.webp",
+    category: "pintu-sliding",
+    image: "sliding-swing-3-daun.webp",
+    previewImage: "sliding-swing-3-daun-preview.webp",
     id: {
-      title: "Kitchen Set Aluminium",
-      description:
-        "Kabinet kitchen set aluminium dengan finishing hitam glossy. Ukuran dan tata letak kabinet dapat disesuaikan dengan dapur, serta permukaannya mudah dibersihkan.",
-      categoryLabel: "Kitchen Set",
-      finish: "Hitam Glossy",
+      title: "Pintu Sliding Swing 3 Daun",
+      description: "Tiga daun pintu aluminium berbingkai hitam dengan kaca berkisi dan gagang tarik pada daun terdepan.",
+      categoryLabel: "Pintu Sliding Swing",
+      finish: "Aluminium Hitam",
     },
     en: {
-      title: "Aluminium Kitchen Set",
-      description:
-        "Glossy black aluminium kitchen cabinets with easy-to-clean surfaces. Cabinet dimensions and layout can be customized to the kitchen.",
-      categoryLabel: "Kitchen Sets",
-      finish: "Glossy Black",
+      title: "3-Leaf Sliding Swing Door",
+      description: "A three-leaf sliding swing door with black aluminium frames, grid glazing, and a pull handle on the leading leaf.",
+      categoryLabel: "Sliding Swing Doors",
+      finish: "Black Aluminium",
+    },
+  },
+  {
+    category: "jendela",
+    image: "set-pintu-double-hitam.webp",
+    previewImage: "set-pintu-double-hitam-preview.webp",
+    id: {
+      title: "Set Pintu Double Hitam",
+      description: "Pintu dua daun hitam dengan jendela jungkit di kedua sisi dan panel kaca di atas.",
+      categoryLabel: "Jendela & Pintu",
+      finish: "Aluminium Hitam",
+    },
+    en: {
+      title: "Black Double Door Set",
+      description: "A black double door with an awning window on either side and transom glazing above.",
+      categoryLabel: "Windows & Doors",
+      finish: "Black Aluminium",
+    },
+  },
+  {
+    category: "pintu-sliding",
+    image: "pintu-sliding-tumpuk.webp",
+    previewImage: "pintu-sliding-tumpuk-preview.webp",
+    id: {
+      title: "Pintu Sliding Tumpuk Aluminium",
+      description: "Pintu kaca berbingkai aluminium hitam dengan daun yang bergeser dan berkumpul di satu sisi bukaan.",
+      categoryLabel: "Pintu Sliding",
+      finish: "Aluminium Hitam",
+    },
+    en: {
+      title: "Stacking Aluminium Sliding Door",
+      description: "A black aluminium-framed glass door with panels that slide and gather at one side of the opening.",
+      categoryLabel: "Sliding Doors",
+      finish: "Black Aluminium",
     },
   },
   {
@@ -247,21 +432,19 @@ const rawProducts: Array<{
   },
   {
     category: "pintu-sliding",
-    image: "sliding-swing-4pintu.webp",
-    previewImage: "sliding-swing-4pintu-preview.webp",
+    image: "sliding-swing-kaca-mati.webp",
+    previewImage: "sliding-swing-kaca-mati-preview.webp",
     id: {
-      title: "Pintu Aluminium Sliding Swing 4 Daun",
-      description:
-        "Sistem empat daun yang bisa digeser dan dibuka lebar penuh, dilengkapi bovenlight di atasnya agar cahaya masuk dari dua arah. Pilihan premium untuk ruang yang butuh fleksibilitas tinggi.",
+      title: "Pintu Sliding Swing dengan Kaca Mati",
+      description: "Pintu sliding swing rangka aluminium putih dengan kaca gelap berkisi dan panel kaca mati di bagian atas.",
       categoryLabel: "Pintu Sliding",
-      finish: "Putih Powder Coat",
+      finish: "Aluminium Putih",
     },
     en: {
-      title: "4-Panel Sliding Swing Door",
-      description:
-        "A four-panel sliding and swing door system topped with fixed transom windows to maximize natural light and wide-open room access.",
+      title: "Sliding Swing Door with Fixed Glazing",
+      description: "A white aluminium sliding swing door with dark grid glazing and fixed glass panels above.",
       categoryLabel: "Sliding Doors",
-      finish: "White Powder Coat",
+      finish: "White Aluminium",
     },
   },
   {
@@ -284,6 +467,23 @@ const rawProducts: Array<{
     },
   },
   {
+    category: "kitchen-set",
+    image: "kitchen-set-minimalis.webp",
+    previewImage: "kitchen-set-minimalis-preview.webp",
+    id: {
+      title: "Kitchen Set Minimalis",
+      description: "Kabinet bawah aluminium hitam dengan tiga pintu beralur dan pegangan perak.",
+      categoryLabel: "Kitchen Set",
+      finish: "Aluminium Hitam",
+    },
+    en: {
+      title: "Minimalist Kitchen Cabinet",
+      description: "A black aluminium base cabinet with three grooved doors and silver pulls.",
+      categoryLabel: "Kitchen Sets",
+      finish: "Black Aluminium",
+    },
+  },
+  {
     category: "pintu-sliding",
     image: "pintu-jendelasliding.webp",
     previewImage: "pintu-jendelasliding-preview.webp",
@@ -299,6 +499,25 @@ const rawProducts: Array<{
       description:
         "Three large sliding glass panels with black grid framing, suitable for connecting rooms while maintaining natural light.",
       categoryLabel: "Sliding Doors",
+      finish: "Matte Black",
+    },
+  },
+  {
+    category: "jendela",
+    image: "pintu-double-ornamen.webp",
+    previewImage: "pintu-double-ornamen-preview.webp",
+    id: {
+      title: "Pintu Double Ornamen Kaca",
+      description:
+        "Pintu double daun dengan motif grid kaca yang menciptakan permainan cahaya indah di dalam ruangan. Finishing hitam matte elegan tanpa terkesan berat, pilihan tepat untuk pintu belakang atau ruang santai.",
+      categoryLabel: "Jendela & Pintu",
+      finish: "Hitam Matte",
+    },
+    en: {
+      title: "Double Grid Glass Door",
+      description:
+        "French-style double glass doors framed in slim matte black aluminium, brightening interior rooms cleanly for patios or family spaces.",
+      categoryLabel: "Windows & Doors",
       finish: "Matte Black",
     },
   },
@@ -342,6 +561,76 @@ const rawProducts: Array<{
   },
   {
     category: "jendela",
+    image: "jendela-jungkit-kaca-mati.webp",
+    previewImage: "jendela-jungkit-kaca-mati-preview.webp",
+    id: {
+      title: "Jendela Jungkit Kaca Mati",
+      description: "Jendela aluminium hitam tiga bidang dengan dua daun jungkit di samping, panel kaca mati di tengah, dan kaca atas.",
+      categoryLabel: "Jendela",
+      finish: "Aluminium Hitam",
+    },
+    en: {
+      title: "Awning & Fixed Glass Window",
+      description: "A three-bay black aluminium window with two awning sashes on the sides, a fixed center glass panel, and upper transom glazing.",
+      categoryLabel: "Windows",
+      finish: "Black Aluminium",
+    },
+  },
+  {
+    category: "pintu-sliding",
+    image: "pintu-geser-kaca-ornamen.webp",
+    previewImage: "pintu-geser-kaca-ornamen-preview.webp",
+    id: {
+      title: "Pintu Geser Kaca Ornamen",
+      description: "Pintu geser satu daun dengan rangka putih, kaca bertekstur, dan kisi kotak.",
+      categoryLabel: "Pintu Sliding",
+      finish: "Aluminium Putih",
+    },
+    en: {
+      title: "Decorative Glass Sliding Door",
+      description: "A single sliding door with a white frame, textured glass, and a rectangular grid.",
+      categoryLabel: "Sliding Doors",
+      finish: "White Aluminium",
+    },
+  },
+  {
+    category: "pintu-sliding",
+    image: "sliding-swing-2pintu.webp",
+    previewImage: "sliding-swing-2pintu-preview.webp",
+    id: {
+      title: "Pintu Aluminium Sliding Swing 1 Daun",
+      description:
+        "Pintu aluminium satu daun dengan sistem geser dan ayun. Kaca motif grid pada rangka putih powder coat melengkapi desain interior rumah.",
+      categoryLabel: "Pintu Sliding",
+      finish: "Putih Powder Coat",
+    },
+    en: {
+      title: "Single-Leaf Sliding Swing Door",
+      description:
+        "Dual-action door that both slides and swings open for flexible access. Crisp white powder-coat grid glass fits seamlessly into modern interiors.",
+      categoryLabel: "Sliding Doors",
+      finish: "White Powder Coat",
+    },
+  },
+  {
+    category: "jendela",
+    image: "jendela-swing-ornamen.webp",
+    previewImage: "jendela-swing-ornamen-preview.webp",
+    id: {
+      title: "Jendela Aluminium Swing 2 Daun",
+      description: "Jendela aluminium berkisi dengan dua daun ayun di sisi kiri dan kanan serta satu bidang kaca di tengah.",
+      categoryLabel: "Jendela & Pintu",
+      finish: "Hitam Matte",
+    },
+    en: {
+      title: "2-Sash Aluminium Casement Window",
+      description: "A gridded aluminium window with two side casement sashes and a centre glazed section.",
+      categoryLabel: "Windows & Doors",
+      finish: "Matte Black",
+    },
+  },
+  {
+    category: "jendela",
     image: "pintu-utama.webp",
     previewImage: "pintu-utama-preview.webp",
     id: {
@@ -357,63 +646,6 @@ const rawProducts: Array<{
         "A minimalist solid aluminium main door with a flat panel and matte black finish. Dimensions can be matched to the entrance opening.",
       categoryLabel: "Windows & Doors",
       finish: "Solid Matte Black",
-    },
-  },
-  {
-    category: "jendela",
-    image: "pintu-double-ornamen.webp",
-    previewImage: "pintu-double-ornamen-preview.webp",
-    id: {
-      title: "Pintu Double Ornamen Kaca",
-      description:
-        "Pintu double daun dengan motif grid kaca yang menciptakan permainan cahaya indah di dalam ruangan. Finishing hitam matte elegan tanpa terkesan berat, pilihan tepat untuk pintu belakang atau ruang santai.",
-      categoryLabel: "Jendela & Pintu",
-      finish: "Hitam Matte",
-    },
-    en: {
-      title: "Double Grid Glass Door",
-      description:
-        "French-style double glass doors framed in slim matte black aluminium, brightening interior rooms cleanly for patios or family spaces.",
-      categoryLabel: "Windows & Doors",
-      finish: "Matte Black",
-    },
-  },
-  {
-    category: "jendela",
-    image: "jendela-swing-ornamen.webp",
-    previewImage: "jendela-swing-ornamen-preview.webp",
-    id: {
-      title: "Jendela Aluminium Swing 3 Daun",
-      description:
-        "Tiga daun jendela yang terbuka penuh ke kiri dan kanan. Di pagi hari hamparan cahaya dan angin segar langsung membanjiri ruangan. Motif grid menambah dimensi visual pada tampilan fasad.",
-      categoryLabel: "Jendela & Pintu",
-      finish: "Hitam Matte",
-    },
-    en: {
-      title: "3-Panel Casement Window",
-      description:
-        "Three outward-opening casement panels designed for maximum cross-ventilation and natural daylight, finished with clean architectural grids.",
-      categoryLabel: "Windows & Doors",
-      finish: "Matte Black",
-    },
-  },
-  {
-    category: "jendela",
-    image: "pintu-expanda.webp",
-    previewImage: "pintu-expanda-preview.webp",
-    id: {
-      title: "Pintu Expanda / Kasa",
-      description:
-        "Pintu kasa Expanda dengan rangka aluminium putih dan jaring bermotif bunga. Membantu ventilasi sambil mengurangi masuknya serangga.",
-      categoryLabel: "Jendela & Pintu",
-      finish: "Putih Powder Coat",
-    },
-    en: {
-      title: "Security Screen Door",
-      description:
-        "An aluminium screen door with white powder-coated framing and decorative mesh, designed to allow ventilation while helping keep insects out.",
-      categoryLabel: "Windows & Doors",
-      finish: "White Powder Coat",
     },
   },
   {
@@ -436,207 +668,56 @@ const rawProducts: Array<{
     },
   },
   {
-    category: "pintu-sliding",
-    image: "pintu-sliding-tumpuk.webp",
-    previewImage: "pintu-sliding-tumpuk-preview.webp",
-    id: {
-      title: "Pintu Sliding Tumpuk Aluminium",
-      description: "Pintu kaca berbingkai aluminium hitam dengan daun yang bergeser dan berkumpul di satu sisi bukaan.",
-      categoryLabel: "Pintu Sliding",
-      finish: "Aluminium Hitam",
-    },
-    en: {
-      title: "Stacking Aluminium Sliding Door",
-      description: "A black aluminium-framed glass door with panels that slide and gather at one side of the opening.",
-      categoryLabel: "Sliding Doors",
-      finish: "Black Aluminium",
-    },
-  },
-  {
-    category: "pintu-sliding",
-    image: "sliding-swing-kaca-mati.webp",
-    previewImage: "sliding-swing-kaca-mati-preview.webp",
-    id: {
-      title: "Pintu Sliding Swing dengan Kaca Mati",
-      description: "Pintu sliding swing rangka aluminium putih dengan kaca gelap berkisi dan panel kaca mati di bagian atas.",
-      categoryLabel: "Pintu Sliding",
-      finish: "Aluminium Putih",
-    },
-    en: {
-      title: "Sliding Swing Door with Fixed Glazing",
-      description: "A white aluminium sliding swing door with dark grid glazing and fixed glass panels above.",
-      categoryLabel: "Sliding Doors",
-      finish: "White Aluminium",
-    },
-  },
-  {
-    category: "partisi-kaca",
-    image: "partisi-kaca-kantor.webp",
-    previewImage: "partisi-kaca-kantor-preview.webp",
-    id: {
-      title: "Partisi Kaca Kantor",
-      description: "Sekat kantor berbingkai aluminium hitam dengan kaca bening di atas dan kaca buram bergaris di bagian bawah untuk privasi.",
-      categoryLabel: "Partisi Kaca",
-      finish: "Aluminium Hitam · Kaca Buram",
-    },
-    en: {
-      title: "Office Glass Partition",
-      description: "A black aluminium-framed office divider with clear upper glazing and striped frosted glass below for privacy.",
-      categoryLabel: "Glass Partitions",
-      finish: "Black Aluminium · Frosted Glass",
-    },
-  },
-  {
     category: "jendela",
-    image: "ventilasi-aluminium.webp",
-    previewImage: "ventilasi-aluminium-preview.webp",
+    image: "jendela-sliding-dapur.webp",
+    previewImage: "jendela-sliding-dapur-preview.webp",
     id: {
-      title: "Ventilasi Aluminium",
-      description: "Ventilasi dua bidang dengan rangka putih. Daun kiri memakai bukaan jungkit dan panel kanan berupa kaca tetap.",
-      categoryLabel: "Jendela & Ventilasi",
-      finish: "Aluminium Putih",
-    },
-    en: {
-      title: "Aluminium Ventilation Window",
-      description: "A two-section white aluminium ventilation window with an awning opening on the left and fixed glazing on the right.",
-      categoryLabel: "Windows & Ventilation",
-      finish: "White Aluminium",
-    },
-  },
-  {
-    category: "pintu-sliding",
-    image: "sliding-swing-spandrel-ornamen.webp",
-    previewImage: "sliding-swing-spandrel-ornamen-preview.webp",
-    id: {
-      title: "Sliding Swing Spandrel Mix Kaca Ornamen",
-      description: "Pintu sliding swing dengan kaca berkisi di bagian atas dan panel spandrel solid di bagian bawah.",
-      categoryLabel: "Pintu Sliding Swing",
+      title: "Jendela Sliding Dapur",
+      description: "Jendela geser dua panel berbingkai hitam dengan bentuk rendah dan memanjang untuk dapur minimalis.",
+      categoryLabel: "Jendela",
       finish: "Aluminium Hitam",
     },
     en: {
-      title: "Sliding Swing Door with Spandrel and Decorative Glass",
-      description: "A sliding swing door with decorative grid glazing above and solid spandrel panels below.",
-      categoryLabel: "Sliding Swing Doors",
-      finish: "Black Aluminium",
-    },
-  },
-  {
-    category: "pintu-sliding",
-    image: "sliding-swing-3-daun.webp",
-    previewImage: "sliding-swing-3-daun-preview.webp",
-    id: {
-      title: "Pintu Sliding Swing 3 Daun",
-      description: "Tiga daun pintu aluminium berbingkai hitam dengan kaca berkisi dan gagang tarik pada daun terdepan.",
-      categoryLabel: "Pintu Sliding Swing",
-      finish: "Aluminium Hitam",
-    },
-    en: {
-      title: "3-Leaf Sliding Swing Door",
-      description: "A three-leaf sliding swing door with black aluminium frames, grid glazing, and a pull handle on the leading leaf.",
-      categoryLabel: "Sliding Swing Doors",
+      title: "Kitchen Sliding Window",
+      description: "A low, wide two-panel sliding window with a black frame for compact kitchens.",
+      categoryLabel: "Windows",
       finish: "Black Aluminium",
     },
   },
   {
     category: "jendela",
-    image: "set-pintu-kupu-kupu.webp",
-    previewImage: "set-pintu-kupu-kupu-preview.webp",
+    image: "pintu-expanda.webp",
+    previewImage: "pintu-expanda-preview.webp",
     id: {
-      title: "Set Pintu Kupu-Kupu Aluminium",
-      description: "Set pintu utama dua daun dengan lebar berbeda, aksen garis metal, dan jendela ramping di kedua sisi.",
+      title: "Pintu Expanda / Kasa",
+      description:
+        "Pintu kasa Expanda dengan rangka aluminium putih dan jaring bermotif bunga. Membantu ventilasi sambil mengurangi masuknya serangga.",
+      categoryLabel: "Jendela & Pintu",
+      finish: "Putih Powder Coat",
+    },
+    en: {
+      title: "Security Screen Door",
+      description:
+        "An aluminium screen door with white powder-coated framing and decorative mesh, designed to allow ventilation while helping keep insects out.",
+      categoryLabel: "Windows & Doors",
+      finish: "White Powder Coat",
+    },
+  },
+  {
+    category: "jendela",
+    image: "pintu-aluminium-spandrel.webp",
+    previewImage: "pintu-aluminium-spandrel-preview.webp",
+    id: {
+      title: "Pintu Aluminium Spandrel",
+      description: "Pintu ayun aluminium hitam dengan panel spandrel bergaris horizontal.",
       categoryLabel: "Jendela & Pintu",
       finish: "Aluminium Hitam",
     },
     en: {
-      title: "Aluminium Double Door and Side Window Set",
-      description: "An unequal-leaf double entrance door with metal accents and a narrow window on either side.",
+      title: "Spandrel Aluminium Door",
+      description: "A black aluminium swing door with horizontal spandrel panels.",
       categoryLabel: "Windows & Doors",
       finish: "Black Aluminium",
-    },
-  },
-  {
-    category: "pintu-sliding",
-    image: "pintu-geser-kaca-ornamen.webp",
-    previewImage: "pintu-geser-kaca-ornamen-preview.webp",
-    id: {
-      title: "Pintu Geser Kaca Ornamen",
-      description: "Pintu geser satu daun dengan rangka putih, kaca bertekstur, dan kisi kotak.",
-      categoryLabel: "Pintu Sliding",
-      finish: "Aluminium Putih",
-    },
-    en: {
-      title: "Decorative Glass Sliding Door",
-      description: "A single sliding door with a white frame, textured glass, and a rectangular grid.",
-      categoryLabel: "Sliding Doors",
-      finish: "White Aluminium",
-    },
-  },
-  {
-    category: "jendela",
-    image: "set-pintu-double-hitam.webp",
-    previewImage: "set-pintu-double-hitam-preview.webp",
-    id: {
-      title: "Set Pintu Double Hitam",
-      description: "Pintu dua daun hitam dengan jendela jungkit di kedua sisi dan panel kaca di atas.",
-      categoryLabel: "Jendela & Pintu",
-      finish: "Aluminium Hitam",
-    },
-    en: {
-      title: "Black Double Door Set",
-      description: "A black double door with an awning window on either side and transom glazing above.",
-      categoryLabel: "Windows & Doors",
-      finish: "Black Aluminium",
-    },
-  },
-  {
-    category: "kitchen-set",
-    image: "kitchen-set-minimalis.webp",
-    previewImage: "kitchen-set-minimalis-preview.webp",
-    id: {
-      title: "Kitchen Set Minimalis",
-      description: "Kabinet bawah aluminium hitam dengan tiga pintu beralur dan pegangan perak.",
-      categoryLabel: "Kitchen Set",
-      finish: "Aluminium Hitam",
-    },
-    en: {
-      title: "Minimalist Kitchen Cabinet",
-      description: "A black aluminium base cabinet with three grooved doors and silver pulls.",
-      categoryLabel: "Kitchen Sets",
-      finish: "Black Aluminium",
-    },
-  },
-  {
-    category: "jendela",
-    image: "set-pintu-double-putih.webp",
-    previewImage: "set-pintu-double-putih-preview.webp",
-    id: {
-      title: "Set Pintu Double Putih",
-      description: "Set pintu putih dua daun dengan kaca vertikal dan jendela samping.",
-      categoryLabel: "Jendela & Pintu",
-      finish: "Aluminium Putih",
-    },
-    en: {
-      title: "White Double Door Set",
-      description: "A white double door set with narrow vertical glazing and windows on both sides.",
-      categoryLabel: "Windows & Doors",
-      finish: "White Aluminium",
-    },
-  },
-  {
-    category: "partisi-kaca",
-    image: "partisi-kaca-shower.webp",
-    previewImage: "partisi-kaca-shower-preview.webp",
-    id: {
-      title: "Partisi Kaca Shower",
-      description: "Pembatas area shower dari kaca bening dengan kisi aluminium hitam.",
-      categoryLabel: "Partisi Kaca",
-      finish: "Aluminium Hitam · Kaca Bening",
-    },
-    en: {
-      title: "Glass Shower Screen",
-      description: "A clear glass shower screen with a black aluminium grid.",
-      categoryLabel: "Glass Partitions",
-      finish: "Black Aluminium · Clear Glass",
     },
   },
   {
@@ -658,57 +739,6 @@ const rawProducts: Array<{
   },
   {
     category: "jendela",
-    image: "pintu-aluminium-spandrel.webp",
-    previewImage: "pintu-aluminium-spandrel-preview.webp",
-    id: {
-      title: "Pintu Aluminium Spandrel",
-      description: "Pintu ayun aluminium hitam dengan panel spandrel bergaris horizontal.",
-      categoryLabel: "Jendela & Pintu",
-      finish: "Aluminium Hitam",
-    },
-    en: {
-      title: "Spandrel Aluminium Door",
-      description: "A black aluminium swing door with horizontal spandrel panels.",
-      categoryLabel: "Windows & Doors",
-      finish: "Black Aluminium",
-    },
-  },
-  {
-    category: "kitchen-set",
-    image: "lemari-bawah-tangga-kaca.webp",
-    previewImage: "lemari-bawah-tangga-kaca-preview.webp",
-    id: {
-      title: "Lemari Bawah Tangga Kaca",
-      description: "Lemari mengikuti kemiringan tangga dan menyatu dengan lemari pakaian berpintu kaca serta rak di dalamnya.",
-      categoryLabel: "Lemari Aluminium",
-      finish: "Aluminium Hitam · Kaca",
-    },
-    en: {
-      title: "Under-Stair Glass Wardrobe",
-      description: "Under-stair storage connects to a glass-fronted wardrobe with interior shelves.",
-      categoryLabel: "Aluminium Cabinets",
-      finish: "Black Aluminium · Glass",
-    },
-  },
-  {
-    category: "pintu-sliding",
-    image: "sliding-swing-pintu-utama.webp",
-    previewImage: "sliding-swing-pintu-utama-preview.webp",
-    id: {
-      title: "Sliding Swing & Pintu Utama",
-      description: "Set tiga daun dengan pintu kaca sliding swing di kiri, pintu utama ayun di kanan, dan kaca tetap di atas.",
-      categoryLabel: "Pintu Sliding Swing",
-      finish: "Aluminium Hitam",
-    },
-    en: {
-      title: "Sliding Swing & Entry Door",
-      description: "A three-leaf set with sliding swing glass doors on the left, a hinged entry door on the right, and fixed glazing above.",
-      categoryLabel: "Sliding Swing Doors",
-      finish: "Black Aluminium",
-    },
-  },
-  {
-    category: "jendela",
     image: "jendela-sliding-hitam.webp",
     previewImage: "jendela-sliding-hitam-preview.webp",
     id: {
@@ -726,36 +756,38 @@ const rawProducts: Array<{
   },
   {
     category: "jendela",
-    image: "jendela-sliding-dapur.webp",
-    previewImage: "jendela-sliding-dapur-preview.webp",
+    image: "jendela-jungkit.webp",
+    previewImage: "jendela-jungkit-preview.webp",
     id: {
-      title: "Jendela Sliding Dapur",
-      description: "Jendela geser dua panel berbingkai hitam dengan bentuk rendah dan memanjang untuk dapur minimalis.",
-      categoryLabel: "Jendela",
-      finish: "Aluminium Hitam",
+      title: "Jendela Aluminium Jungkit / Awning",
+      description:
+        "Jendela aluminium dua panel dengan sistem bukaan jungkit dan ornamen grid hitam. Model ini dapat membantu ventilasi sambil menahan sebagian tampias hujan.",
+      categoryLabel: "Jendela & Pintu",
+      finish: "Hitam Matte",
     },
     en: {
-      title: "Kitchen Sliding Window",
-      description: "A low, wide two-panel sliding window with a black frame for compact kitchens.",
-      categoryLabel: "Windows",
-      finish: "Black Aluminium",
+      title: "Aluminium Awning Window",
+      description:
+        "A two-panel aluminium awning window with decorative black grid framing. The outward-opening design allows ventilation and can help shelter the opening from light rain.",
+      categoryLabel: "Windows & Doors",
+      finish: "Matte Black",
     },
   },
   {
     category: "jendela",
-    image: "jendela-jungkit-kaca-mati.webp",
-    previewImage: "jendela-jungkit-kaca-mati-preview.webp",
+    image: "ventilasi-aluminium.webp",
+    previewImage: "ventilasi-aluminium-preview.webp",
     id: {
-      title: "Jendela Jungkit Kaca Mati",
-      description: "Jendela aluminium hitam tiga bidang dengan dua daun jungkit di samping, panel kaca mati di tengah, dan kaca atas.",
-      categoryLabel: "Jendela",
-      finish: "Aluminium Hitam",
+      title: "Ventilasi Aluminium",
+      description: "Ventilasi dua bidang dengan rangka putih. Daun kiri memakai bukaan jungkit dan panel kanan berupa kaca tetap.",
+      categoryLabel: "Jendela & Ventilasi",
+      finish: "Aluminium Putih",
     },
     en: {
-      title: "Awning & Fixed Glass Window",
-      description: "A three-bay black aluminium window with two awning sashes on the sides, a fixed center glass panel, and upper transom glazing.",
-      categoryLabel: "Windows",
-      finish: "Black Aluminium",
+      title: "Aluminium Ventilation Window",
+      description: "A two-section white aluminium ventilation window with an awning opening on the left and fixed glazing on the right.",
+      categoryLabel: "Windows & Ventilation",
+      finish: "White Aluminium",
     },
   },
 ];
