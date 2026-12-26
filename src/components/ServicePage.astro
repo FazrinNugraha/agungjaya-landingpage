@@ -26,11 +26,15 @@ const relatedImageSources = new Set(relatedProducts.map((product) => product.ima
 if (relatedProducts.length !== 4 || relatedImageSources.size !== 4 || (leadImage && relatedImageSources.has(leadImage.src))) {
   throw new Error(`Expected four distinct related product images for ${slug}, excluding the hero image`);
 }
+const titleMatch = service.title.match(/^(.*?)(\s+(?:East Jakarta|Jakarta Timur|Jakarta))$/);
+const titleLead = titleMatch ? titleMatch[1] : service.title;
+const titleHighlight = titleMatch ? titleMatch[2] : "";
 const copy = lang === "id" ? {
   back: "Kembali ke Layanan",
   consult: "Konsultasi via WhatsApp",
   message: `Halo Agungjaya Aluminium, saya ingin konsultasi dan estimasi harga ${service.name.toLowerCase()} untuk pemasangan di lokasi saya.`,
-  info: "Informasi Layanan",
+  infoLead: "Informasi ",
+  infoHighlight: "Layanan",
   choices: "Pembuatan & Pemasangan",
   workNote: "Setiap pesanan dirakit manual di workshop dari material standar, sesuai ukuran dan kebutuhan pelanggan.",
   price: "Estimasi Biaya",
@@ -38,13 +42,15 @@ const copy = lang === "id" ? {
   serviceArea: "Area Pemasangan",
   serviceAreaText: "Jakarta Timur, Jakarta, dan Jabodetabek.",
   contact: "Kontak dan lokasi workshop",
-  related: "Produk Terkait",
+  relatedLead: "Produk ",
+  relatedHighlight: "Terkait",
   catalog: "Lihat Katalog",
 } : {
   back: "Back to Services",
   consult: "Consult via WhatsApp",
   message: `Hello Agungjaya Aluminium, I would like to discuss an installation and estimate for ${service.name.toLowerCase()}.`,
-  info: "Service Information",
+  infoLead: "Service ",
+  infoHighlight: "Information",
   choices: "Fabrication & Installation",
   workNote: "Each order is assembled by hand at our workshop using standard materials to suit your measurements and requirements.",
   price: "Cost Estimate",
@@ -52,7 +58,8 @@ const copy = lang === "id" ? {
   serviceArea: "Installation Area",
   serviceAreaText: "East Jakarta, Jakarta, and Greater Jakarta.",
   contact: "Contact and workshop location",
-  related: "Related Products",
+  relatedLead: "Related ",
+  relatedHighlight: "Products",
   catalog: "View Catalog",
 };
 ---
@@ -66,10 +73,10 @@ const copy = lang === "id" ? {
       <div class="grid gap-5 sm:gap-8 md:grid-cols-2 md:items-center lg:gap-12">
         <div class="contents md:block md:min-w-0">
           <header class="order-1 space-y-3 sm:space-y-4">
-            <h1 class="text-heading-1 font-bold text-[clamp(1.75rem,7.5vw+0.125rem,2rem)] sm:text-4xl md:text-[clamp(1.875rem,3.8vw,2.25rem)] lg:text-5xl leading-[1.1] lg:leading-[1.08] tracking-[-0.025em]">{service.title}</h1>
+            <h1 class="text-heading-1 font-bold text-[clamp(1.75rem,7.5vw+0.125rem,2rem)] sm:text-4xl md:text-[clamp(1.875rem,3.8vw,2.25rem)] lg:text-5xl leading-[1.1] lg:leading-[1.08] tracking-[-0.025em]">{titleLead}{titleHighlight && <span class="text-[#FBBF24]">{titleHighlight}</span>}</h1>
             <p class="text-heading-3 text-[0.9375rem] sm:text-base lg:text-lg leading-relaxed">{service.intro}</p>
           </header>
-          <a href={buildWaUrl(copy.message)} target="_blank" rel="noopener noreferrer" class="order-3 md:mt-4 inline-flex min-h-[48px] w-full md:w-auto items-center justify-center rounded-full bg-primary px-7 py-3 font-semibold text-white hover:bg-[#172554]/90 active:bg-[#172554]/80">{copy.consult}</a>
+          <a href={buildWaUrl(copy.message)} target="_blank" rel="noopener noreferrer" class="order-3 md:mt-4 inline-flex min-h-[48px] w-full md:w-auto items-center justify-center rounded-full bg-[#FBBF24] px-7 py-3 font-semibold text-[#172554] transition-colors hover:bg-[#FBBF24]/90 active:bg-[#FBBF24]/80 motion-reduce:transition-none">{copy.consult}</a>
         </div>
         {leadImage && <figure class="order-2 md:order-none relative w-full max-w-[320px] justify-self-center md:max-w-[360px]">
           <Image
@@ -82,12 +89,12 @@ const copy = lang === "id" ? {
             quality={85}
             loading="eager"
             fetchpriority="high"
-            class="block w-full aspect-[4/5] rounded-xl bg-slate-100 object-contain sm:rounded-2xl"
+            class="block w-full aspect-[4/5] rounded-xl bg-slate-100 object-cover sm:rounded-2xl"
           />
         </figure>}
       </div>
       <section aria-labelledby="service-info" class="mt-8 border-t border-slate-200 pt-6 sm:mt-12 sm:pt-9">
-        <h2 id="service-info" class="text-heading-1 text-2xl sm:text-3xl font-semibold tracking-tight">{copy.info}</h2>
+        <h2 id="service-info" class="text-heading-1 text-2xl sm:text-3xl font-semibold tracking-tight">{copy.infoLead}<span class="text-[#FBBF24]">{copy.infoHighlight}</span></h2>
         <div class="mt-5 sm:mt-6 grid gap-5 sm:gap-6 md:grid-cols-2 md:items-stretch lg:gap-12">
           <div class="flex min-w-0 flex-col gap-3 sm:gap-4">
             <h3 class="text-lg font-semibold text-heading-1">{copy.choices}</h3>
@@ -117,8 +124,8 @@ const copy = lang === "id" ? {
           </div>
         </div>
       </section>
-      <section aria-labelledby="related-products" class="mt-10 sm:mt-16 border-t border-slate-200 pt-7 sm:pt-10">
-        <h2 id="related-products" class="text-heading-1 text-2xl sm:text-3xl font-semibold tracking-tight">{copy.related}</h2>
+      <section id="related-products-section" aria-labelledby="related-products" class="mt-10 sm:mt-16 border-t border-slate-200 pt-7 sm:pt-10">
+        <h2 id="related-products" class="text-heading-1 text-2xl sm:text-3xl font-semibold tracking-tight">{copy.relatedLead}<span class="text-[#FBBF24]">{copy.relatedHighlight}</span></h2>
         <div class="mt-5 sm:mt-6 grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 md:grid-cols-4 lg:gap-x-5">
           {relatedProducts.map((product) => (
             <figure class="min-w-0 space-y-2 sm:space-y-3">
@@ -132,7 +139,7 @@ const copy = lang === "id" ? {
                 quality={75}
                 loading="lazy"
                 decoding="async"
-                class="block w-full aspect-[4/5] rounded-lg bg-slate-100 object-contain"
+                class="block w-full aspect-[4/5] rounded-lg bg-slate-100 object-cover"
               />
               <figcaption class="px-1 text-center text-sm sm:text-base font-semibold leading-snug text-heading-1">{product.title}</figcaption>
             </figure>
