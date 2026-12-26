@@ -16,8 +16,7 @@ interface ServiceCopy {
 interface ServiceDefinition {
   slug: string;
   images: readonly string[];
-  relatedSlugs: readonly string[];
-  referenceImages?: boolean;
+  relatedImages: readonly string[];
   id: ServiceCopy;
   en: ServiceCopy;
 }
@@ -25,8 +24,8 @@ interface ServiceDefinition {
 const definitions: ServiceDefinition[] = [
   {
     slug: "pintu-sliding-swing-aluminium",
-    images: ["sliding-swing-4pintu.webp", "sliding-swing-2pintu.webp"],
-    relatedSlugs: ["pintu-aluminium", "pintu-lipat-aluminium", "partisi-kaca", "pintu-expanda"],
+    images: ["sliding-swing-4pintu.webp", "sliding-swing-2pintu.webp", "sliding-swing-kaca-mati.webp"],
+    relatedImages: ["sliding-swing-3-daun.webp", "sliding-swing-2pintu.webp", "sliding-swing-spandrel-ornamen.webp", "sliding-swing-pintu-utama.webp"],
     id: {
       name: "Pintu Sliding & Swing Aluminium",
       summary: "Pintu geser dan ayun dalam satu sistem untuk bukaan yang fleksibel.",
@@ -63,7 +62,7 @@ const definitions: ServiceDefinition[] = [
   {
     slug: "pintu-aluminium",
     images: ["sliding-2pintu.webp", "pintu-utama.webp", "sliding-door-ornamen.webp", "pintu-double-ornamen.webp"],
-    relatedSlugs: ["pintu-sliding-swing-aluminium", "pintu-lipat-aluminium", "pintu-expanda", "partisi-kaca"],
+    relatedImages: ["pintu-geser-kaca-ornamen.webp", "set-pintu-double-hitam.webp", "pintu-aluminium-acp.webp", "pintu-aluminium-spandrel.webp"],
     id: {
       name: "Pintu Aluminium & Sliding Door",
       summary: "Pintu utama, pintu ayun, dan pintu geser custom sesuai ukuran.",
@@ -100,7 +99,7 @@ const definitions: ServiceDefinition[] = [
   {
     slug: "jendela-aluminium",
     images: ["jendela-jungkit.webp", "jendela-swing-ornamen.webp", "pintu-jendelasliding.webp"],
-    relatedSlugs: ["jendela-sliding-tumpuk", "pintu-aluminium", "partisi-kaca", "pintu-expanda"],
+    relatedImages: ["jendela-sliding-hitam.webp", "jendela-sliding-dapur.webp", "jendela-swing-ornamen.webp", "ventilasi-aluminium.webp"],
     id: {
       name: "Jendela Aluminium & Sliding",
       summary: "Jendela geser, ayun, dan jungkit sesuai bukaan dan ventilasi.",
@@ -136,11 +135,11 @@ const definitions: ServiceDefinition[] = [
   },
   {
     slug: "partisi-kaca",
-    images: ["pintu-kacaes.webp", "pintu-partisikaca.webp"],
-    relatedSlugs: ["pintu-aluminium", "pintu-sliding-swing-aluminium", "pintu-lipat-aluminium", "kitchen-set-aluminium"],
+    images: ["partisi-kaca-kantor.webp", "pintu-kacaes.webp", "pintu-partisikaca.webp"],
+    relatedImages: ["pintu-kacaes.webp", "pintu-partisikaca.webp", "partisi-kaca-shower.webp", "pintu-geser-kaca-ornamen.webp"],
     id: {
       name: "Partisi Kaca",
-      summary: "Sekat kaca, kaca buram, dan sistem geser untuk ruang interior.",
+      summary: "Sekat kaca untuk ruangan, kantor, dan area shower.",
       title: "Jasa Pasang Partisi Kaca Jakarta Timur",
       description: "Pembuatan dan pemasangan partisi kaca rangka aluminium, pintu kaca geser, serta kaca buram custom untuk rumah dan ruang usaha di Jakarta Timur dan Jakarta.",
       intro: "Partisi kaca membagi ruang tanpa menghalangi seluruh cahaya. Untuk ruang kerja atau ruang tamu, Agungjaya menyesuaikan letak pintu dan jenis kaca dengan kebutuhan akses dan privasi.",
@@ -148,6 +147,7 @@ const definitions: ServiceDefinition[] = [
         "Kaca bening untuk menjaga pandangan antarruang",
         "Kaca buram untuk membatasi pandangan",
         "Pintu geser untuk jalur masuk dengan ruang ayun terbatas",
+        "Pembatas shower kaca dengan rangka aluminium",
       ],
       considerations: "Pilih tingkat privasi, jenis kaca, tinggi sekat, jumlah panel, dan konfigurasi pintu. Untuk partisi geser, kondisi bidang pemasangan dan ruang untuk rel perlu diperiksa saat survei.",
       price: "Lebar dan tinggi sekat menentukan luas kaca. Jenis kaca, pembagian rangka, dan penambahan pintu geser ikut memengaruhi biaya pemasangan.",
@@ -156,7 +156,7 @@ const definitions: ServiceDefinition[] = [
     },
     en: {
       name: "Glass Partitions",
-      summary: "Framed glass dividers, frosted glazing and sliding room partitions.",
+      summary: "Framed glass dividers for rooms, offices and shower areas.",
       title: "Glass Partition Installation in East Jakarta",
       description: "Custom aluminium-framed glass partitions, sliding glass doors and frosted glazing for homes and business spaces in East Jakarta and Greater Jakarta.",
       intro: "Glass partitions separate rooms while letting light through. For offices and living areas, Agungjaya positions the doorway and selects glazing to suit access and privacy needs.",
@@ -164,6 +164,7 @@ const definitions: ServiceDefinition[] = [
         "Clear glass for an open view between rooms",
         "Frosted glass for privacy",
         "Sliding doors where swing clearance is limited",
+        "Glass shower screens with aluminium frames",
       ],
       considerations: "Choose the desired privacy, glass type, partition height, panel count and door configuration. Sliding partitions also need an assessment of the mounting surface and track space.",
       price: "Partition width and height determine the glass area. The type of glass, frame layout and addition of a sliding door also affect installation costs.",
@@ -172,9 +173,46 @@ const definitions: ServiceDefinition[] = [
     },
   },
   {
+    slug: "partisi-kaca-shower",
+    images: ["partisi-kaca-shower.webp"],
+    relatedImages: ["pintu-partisikaca.webp", "partisi-kaca-kantor.webp", "pintu-kacaes.webp", "pintu-aluminium-acp.webp"],
+    id: {
+      name: "Partisi Kaca Shower",
+      summary: "Pembatas kaca berbingkai aluminium yang dibuat sesuai ukuran kamar mandi.",
+      title: "Jasa Pasang Partisi Kaca Shower Jakarta Timur",
+      description: "Pembuatan dan pemasangan partisi kaca shower berbingkai aluminium sesuai ukuran kamar mandi di Jakarta Timur dan Jabodetabek.",
+      intro: "Partisi kaca shower membantu membatasi percikan air ke area kering. Agungjaya membuat pembatas berbingkai aluminium sesuai ukuran ruang dan posisi perlengkapan kamar mandi.",
+      workItems: [
+        "Ukur lebar dan tinggi area shower",
+        "Tentukan posisi panel dan jalur masuk",
+        "Sesuaikan rangka dengan kondisi dinding dan lantai",
+      ],
+      considerations: "Ukuran panel dan posisi pemasangan mengikuti tata letak kamar mandi. Foto area shower dan perkiraan ukuran membantu saat konsultasi awal.",
+      price: "Estimasi mengikuti ukuran panel, jenis kaca, kebutuhan rangka, dan kondisi lokasi pemasangan.",
+      question: "Apakah partisi shower bisa dibuat untuk kamar mandi kecil?",
+      answer: "Bisa. Lebar panel dan posisi akses disesuaikan dengan ukuran kamar mandi dan ruang gerak yang tersedia.",
+    },
+    en: {
+      name: "Glass Shower Screens",
+      summary: "Custom aluminium-framed glass screens sized to suit your bathroom.",
+      title: "Glass Shower Screen Installation in East Jakarta",
+      description: "Made-to-measure aluminium-framed glass shower screens fabricated and installed in East Jakarta and Greater Jakarta.",
+      intro: "A glass shower screen helps keep splashes away from the dry area. Agungjaya builds the aluminium frame to suit the bathroom dimensions and the position of existing fixtures.",
+      workItems: [
+        "Measure the width and height of the shower area",
+        "Plan the screen position and shower access",
+        "Fit the frame to the existing walls and floor",
+      ],
+      considerations: "The bathroom layout determines panel dimensions and placement. A photo of the shower area and approximate measurements help with the initial consultation.",
+      price: "The estimate depends on panel size, glass type, framing and site conditions.",
+      question: "Can you fit a shower screen in a small bathroom?",
+      answer: "Yes. The panel width and access position are planned around the bathroom dimensions and available clearance.",
+    },
+  },
+  {
     slug: "kitchen-set-aluminium",
     images: ["kitchen-set.webp", "pintu-bawah-tangga.webp"],
-    relatedSlugs: ["partisi-kaca", "jendela-aluminium", "pintu-aluminium", "jendela-sliding-tumpuk"],
+    relatedImages: ["kitchen-set-minimalis.webp", "pintu-bawah-tangga.webp", "lemari-bawah-tangga-kaca.webp", "jendela-sliding-dapur.webp"],
     id: {
       name: "Kitchen Set Aluminium",
       summary: "Kabinet dapur aluminium custom sesuai tata letak ruangan.",
@@ -211,7 +249,7 @@ const definitions: ServiceDefinition[] = [
   {
     slug: "pintu-lipat-aluminium",
     images: ["pintu-lipat.webp"],
-    relatedSlugs: ["pintu-sliding-swing-aluminium", "pintu-aluminium", "partisi-kaca", "pintu-expanda"],
+    relatedImages: ["pintu-sliding-tumpuk.webp", "sliding-swing-4pintu.webp", "sliding-door-ornamen.webp", "sliding-swing-3-daun.webp"],
     id: {
       name: "Pintu Lipat Aluminium",
       summary: "Pintu folding dengan beberapa daun untuk bukaan yang lebar.",
@@ -247,9 +285,8 @@ const definitions: ServiceDefinition[] = [
   },
   {
     slug: "jendela-sliding-tumpuk",
-    images: ["pintu-jendelasliding.webp"],
-    relatedSlugs: ["jendela-aluminium", "partisi-kaca", "kitchen-set-aluminium", "pintu-aluminium"],
-    referenceImages: true,
+    images: ["pintu-sliding-tumpuk.webp", "pintu-jendelasliding.webp"],
+    relatedImages: ["jendela-sliding-hitam.webp", "pintu-jendelasliding.webp", "jendela-sliding-dapur.webp", "sliding-2pintu.webp"],
     id: {
       name: "Jendela Sliding Tumpuk",
       summary: "Jendela geser dengan daun bertumpuk untuk kebutuhan bukaan lebih lebar.",
@@ -286,7 +323,7 @@ const definitions: ServiceDefinition[] = [
   {
     slug: "pintu-expanda",
     images: ["pintu-expanda.webp"],
-    relatedSlugs: ["pintu-aluminium", "jendela-aluminium", "pintu-lipat-aluminium", "pintu-sliding-swing-aluminium"],
+    relatedImages: ["pintu-utama.webp", "set-pintu-kupu-kupu.webp", "set-pintu-double-hitam.webp", "ventilasi-aluminium.webp"],
     id: {
       name: "Pintu Expanda Aluminium",
       summary: "Pintu kasa aluminium bermotif untuk sirkulasi udara dan akses rumah.",
@@ -320,6 +357,43 @@ const definitions: ServiceDefinition[] = [
       answer: "It can be used as a screen door to help maintain airflow and reduce insect entry. Mesh and door configurations can be discussed according to the opening.",
     },
   },
+  {
+    slug: "lemari-bawah-tangga-aluminium",
+    images: ["pintu-bawah-tangga.webp"],
+    relatedImages: ["lemari-bawah-tangga-kaca.webp", "kitchen-set-minimalis.webp", "kitchen-set.webp", "pintu-aluminium-spandrel.webp"],
+    id: {
+      name: "Lemari Bawah Tangga Aluminium",
+      summary: "Lemari custom yang mengikuti sudut tangga dan kebutuhan penyimpanan.",
+      title: "Lemari Bawah Tangga Aluminium Custom Jakarta Timur",
+      description: "Jasa pembuatan dan pemasangan lemari bawah tangga aluminium custom di Jakarta Timur dan Jabodetabek, sesuai ukuran ruang dan kebutuhan penyimpanan.",
+      intro: "Ruang di bawah tangga bisa dimanfaatkan untuk menyimpan sepatu, perlengkapan rumah, atau barang sehari-hari. Agungjaya membuat lemari aluminium mengikuti kemiringan tangga dan menyesuaikan bukaan pintu dengan ruang yang tersedia.",
+      workItems: [
+        "Ukur panjang, tinggi, dan kedalaman area bawah tangga",
+        "Tentukan kebutuhan rak dan barang yang akan disimpan",
+        "Sisakan ruang untuk membuka pintu dan mengakses barang",
+      ],
+      considerations: "Periksa kemiringan tangga dan posisi stopkontak sebelum membagi ruang menjadi beberapa bagian penyimpanan.",
+      price: "Estimasi dipengaruhi ukuran area, bentuk potongan mengikuti tangga, jumlah pintu dan rak, serta aksesori yang dipilih.",
+      question: "Apakah lemari bisa dibuat mengikuti kemiringan tangga?",
+      answer: "Ya. Ukuran rangka, pintu, dan pembagian ruang lemari disesuaikan dengan hasil pengukuran di lokasi.",
+    },
+    en: {
+      name: "Aluminium Under-Stair Cabinets",
+      summary: "Custom cabinets fitted to the slope of your staircase and storage needs.",
+      title: "Custom Aluminium Under-Stair Cabinets in East Jakarta",
+      description: "Custom aluminium under-stair cabinets measured, fabricated and installed by Agungjaya in East Jakarta and Greater Jakarta.",
+      intro: "Use the space under your stairs for shoes, household supplies or everyday items. Agungjaya builds aluminium cabinets to follow the stair slope, with doors sized to suit the space available.",
+      workItems: [
+        "Measure the length, height and depth under the staircase",
+        "Plan shelving around the items you want to store",
+        "Allow room for doors to open and for easy access",
+      ],
+      considerations: "Check the stair slope and any electrical outlets before planning the cabinet compartments.",
+      price: "The estimate depends on dimensions, cuts needed to fit the stair slope, the number of doors and shelves, and the hardware you choose.",
+      question: "Can the cabinet follow the slope of the stairs?",
+      answer: "Yes. Frame dimensions, doors and compartments are made to fit after measuring the space on site.",
+    },
+  },
 ];
 
 export const serviceSlugs = definitions.map((service) => service.slug);
@@ -328,8 +402,7 @@ export function getServices(locale: Locale) {
   return definitions.map((service) => ({
     slug: service.slug,
     images: service.images,
-    relatedSlugs: service.relatedSlugs,
-    referenceImages: service.referenceImages ?? false,
+    relatedImages: service.relatedImages,
     ...service[locale],
   }));
 }
