@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import Container from "../shared/Container.astro";
-import workshopPreview from "../../assets/images/workshop-kitchen.webp";
+import workshopPreview from "../../assets/images/workshop-agungjaya.webp";
 import { getDictionary } from "../../i18n/translations";
 import { mapsHref } from "../../utils/workshop";
 import { normalizeLocale, type Locale } from "../../i18n/utils";
@@ -23,14 +23,16 @@ const { className = "" } = Astro.props;
     >
       <Image
         src={workshopPreview}
-        alt={t.location.imageAlt}
+        alt={t.hero.imageAlt}
         width={1376}
         height={768}
+        widths={[480, 768, 1024, 1376]}
+        sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1279px) calc(100vw - 64px), 1200px"
         format="webp"
         quality={78}
         loading="lazy"
         decoding="async"
-        class="block w-full aspect-[16/9] h-auto object-cover object-left md:aspect-auto md:absolute md:inset-0 md:h-full md:w-full md:object-[left_52%]"
+        class="block w-full aspect-[16/9] h-auto object-cover object-center md:aspect-auto md:absolute md:inset-0 md:h-full md:w-full md:object-[left_35%]"
       />
       <div
         aria-hidden="true"

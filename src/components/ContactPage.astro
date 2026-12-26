@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import Container from "./shared/Container.astro";
-import kitchenPhoto from "../assets/images/workshop-kitchen.webp";
+import workshopFrontPhoto from "../assets/images/workshop-agungjaya.webp";
 import workshopPhoto from "../assets/images/fotohero-square.jpeg";
 import { buildWaUrl, getDictionary } from "../i18n/translations";
 import type { Locale } from "../i18n/utils";
@@ -74,8 +74,8 @@ const inputClass = "mt-2 block min-h-[48px] w-full min-w-0 rounded-lg border bor
       <div class="mx-auto grid max-w-2xl gap-6 sm:gap-8 lg:max-w-none lg:grid-cols-2 lg:gap-12 xl:gap-16 lg:items-stretch">
         <div class="order-2 lg:order-1 flex min-w-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white lg:gap-10 lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent">
           <Image
-            src={kitchenPhoto}
-            alt={t.location.imageAlt}
+            src={workshopFrontPhoto}
+            alt={t.hero.imageAlt}
             width={800}
             widths={[400, 640, 800]}
             sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 608px, (max-width: 1279px) 45vw, 568px"
