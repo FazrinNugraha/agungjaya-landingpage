@@ -7,6 +7,8 @@
 
 Landing page dan katalog produk digital untuk **Agungjaya Aluminium**. Website ini dirancang untuk menampilkan produk dan layanan aluminium premium, menjawab pertanyaan umum pelanggan (FAQ), serta mengarahkan pengunjung untuk melakukan pemesanan.
 
+Panduan menambahkan gambar model baru tersedia di [Blueprint Foto Katalog](docs/blueprint-foto-katalog.md).
+
 ---
 
 ## 🚀 Teknologi yang Digunakan
