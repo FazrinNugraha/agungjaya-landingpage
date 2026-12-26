@@ -767,6 +767,23 @@ const rawProducts: Array<{
       finish: "Black Aluminium",
     },
   },
+  {
+    category: "jendela",
+    image: "jendela-jungkit-kaca-mati.webp",
+    previewImage: "jendela-jungkit-kaca-mati-preview.webp",
+    id: {
+      title: "Jendela Jungkit Kaca Mati",
+      description: "Jendela aluminium hitam tiga bidang dengan dua daun jungkit di samping, panel kaca mati di tengah, dan kaca atas.",
+      categoryLabel: "Jendela",
+      finish: "Aluminium Hitam",
+    },
+    en: {
+      title: "Awning & Fixed Glass Window",
+      description: "A three-bay black aluminium window with two awning sashes on the sides, a fixed center glass panel, and upper transom glazing.",
+      categoryLabel: "Windows",
+      finish: "Black Aluminium",
+    },
+  },
 ];
 
 export function getFaqs(locale: Locale): FAQItem[] {
